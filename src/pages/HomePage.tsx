@@ -1,453 +1,323 @@
-import Hero3DWall from "@/components/sections/hero/Hero3DWall";
-import WorkReelSection from "@/components/sections/features/WorkReelSection";
-import TestimonialsQuoteSection from "@/components/sections/testimonials/TestimonialsQuoteSection";
-import InteractiveDemosSection from "@/components/sections/features/InteractiveDemosSection";
-import LiquidGlassCarousel, { type LiquidGlassItem } from "@/components/library/osmo/sliders/LiquidGlassCarousel";
-import LaptopScroll, { type LaptopDashboardData } from "@/components/showcase/LaptopScroll";
-import FeaturesFluidUseCases from "@/components/sections/features/FeaturesFluidUseCases";
-import ServicesBeforeAfterSection, { type ServiceComparisonItem } from "@/components/sections/features/ServicesBeforeAfterSection";
-import PricingFluidPlans from "@/components/sections/pricing/PricingFluidPlans";
-import ProcessFluidSteps from "@/components/sections/features/ProcessFluidSteps";
+import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
+import EditorialHero from "@/components/sections/hero/EditorialHero";
+import AboutStudioSection from "@/components/sections/about/AboutStudioSection";
+import IndustryLiquidGallery, { type IndustryGalleryItem } from "@/components/sections/features/IndustryLiquidGallery";
+import SelectedWorkSection, { type SelectedWorkItem } from "@/components/sections/features/SelectedWorkSection";
+import SolutionsEditorialSection, { type SolutionItem } from "@/components/sections/features/SolutionsEditorialSection";
+import PackagesEditorialSection, { type PackagePlan } from "@/components/sections/pricing/PackagesEditorialSection";
+import ProcessEditorialSection, { type ProcessStep } from "@/components/sections/features/ProcessEditorialSection";
 import FaqStickyAccordion from "@/components/sections/faq/FaqStickyAccordion";
 import ContactFluidForm from "@/components/sections/contact/ContactFluidForm";
 import { R_BUSINESS_LOGO_MARK } from "@/constants/brand";
 import { useLocale } from "@/contexts/locale";
 
-const INDUSTRY_CAROUSEL_COPY = {
-  en: {
-    label: "Industry Showcase",
-    title: "Whether you lead in any sector.",
-    mutedTitle: "any sector.",
-    description:
-      "Explore how custom digital experiences look across every industry we serve — crafted to elevate trust, bookings, and growth.",
-    prevLabel: "Previous industry",
-    nextLabel: "Next industry",
-    items: [
-      {
-        image: "https://img.b2bpic.net/free-photo/still-life-wireless-cyberpunk-headphones_23-2151072195.jpg",
-        title: "Real Estate",
-        subtitle: "Property showcases & booking portals",
-        alt: "Still life of wireless cyberpunk headphones",
-      },
-      {
-        image: "https://img.b2bpic.net/free-photo/customer-office-shopping-urban-abstract_1203-6481.jpg",
-        title: "Architecture & Engineering",
-        subtitle: "Portfolio platforms & client reviews",
-        alt: "customer office shopping urban abstract",
-      },
-      {
-        image: "https://img.b2bpic.net/free-photo/composition-tablet-starfish-cocktail-headphones-plant-leaves_23-2148182531.jpg",
-        title: "Corporate Businesses",
-        subtitle: "Enterprise portals & digital systems",
-        alt: "Composition of tablet starfish cocktail headphones and plant leaves",
-      },
-      {
-        image: "https://img.b2bpic.net/free-photo/team-technicians-working-server-farm-using-laptops-analyze-data_482257-125909.jpg",
-        title: "Consulting",
-        subtitle: "Credible presence & client scheduling",
-        alt: "Team of technicians working in server farm using laptops to analyze data",
-      },
-      {
-        image: "https://img.b2bpic.net/free-photo/rendering-smart-home-device_23-2151039368.jpg",
-        title: "Law Firms",
-        subtitle: "Authoritative design & inquiry flows",
-        alt: "Rendering of smart home device",
-      },
-      {
-        image: "https://storage.googleapis.com/webild/users/user_3O479PwAKCuEZNArBASw1gFojtp/uploaded-1798459999535-wvgued6z.png",
-        title: "Restaurants",
-        subtitle: "Smart QR menus & direct ordering",
-        alt: "Grilled spiced chicken and rice platter with hummus, flatbread, and warm lantern lighting on a dark wooden table",
-      },
-      {
-        image: "https://img.b2bpic.net/free-photo/border-from-retro-cameras-film-cassettes_23-2147852434.jpg",
-        title: "Cafés & Bakeries",
-        subtitle: "Interactive menus & pickup orders",
-        alt: "Border from retro cameras and film cassettes",
-      },
-      {
-        image: "https://img.b2bpic.net/free-photo/blur-hospital-clinic-interior_1203-8631.jpg",
-        title: "Fashion & Retail",
-        subtitle: "Bilingual e-commerce & inventory sync",
-        alt: "Blur hospital and clinic interior",
-      },
-    ] as LiquidGlassItem[],
-  },
-  ar: {
-    label: "نماذج القطاعات",
-    title: "سواء كان مجالك أي قطاع.",
-    mutedTitle: "أي قطاع.",
-    description:
-      "استعرض كيف تبدو التجارب الرقمية المصممة حسب الطلب لمختلف القطاعات التي نخدمها لتعزيز الثقة والحجوزات والنمو.",
-    prevLabel: "القطاع السابق",
-    nextLabel: "القطاع التالي",
-    items: [
-      {
-        image: "https://img.b2bpic.net/free-photo/modern-led-headlight-white-automobile_23-2147963070.jpg",
-        title: "العقارات",
-        subtitle: "واجهات عرض العقارات وبوابات الحجز",
-        alt: "Modern led headlight of white automobile",
-      },
-      {
-        image: "https://img.b2bpic.net/free-photo/two-beautiful-women-using-laptop-online-video-call-online-toasting-with-their-friends-online-party-friends_657921-178.jpg",
-        title: "العمارة والهندسة",
-        subtitle: "منصات الأعمال ومراجعة المشاريع",
-        alt: "Two beautiful women using laptop for an online video call and online toasting with their friends Online party for friend",
-      },
-      {
-        image: "https://img.b2bpic.net/free-photo/still-life-tech-device_23-2150722623.jpg",
-        title: "الشركات والمؤسسات",
-        subtitle: "بوابات المؤسسات والأنظمة الرقمية",
-        alt: "Still life of tech device",
-      },
-      {
-        image: "https://img.b2bpic.net/free-photo/empty-wooden-table-space-platform-with-blurred-shopping-mall-shopping-center-background-product-display-montage-wooden-desk-with-copy-space_1418-96.jpg",
-        title: "الاستشارات",
-        subtitle: "حضور رقمي موثوق وحجز الجلسات",
-        alt: "Empty wooden table space platform with blurred shopping mall or shopping center background for product display montage. ",
-      },
-      {
-        image: "https://img.b2bpic.net/free-photo/view-3d-car-interior_23-2151138892.jpg",
-        title: "مكاتب المحاماة",
-        subtitle: "تصميم رصين وتدفق استشارات منظم",
-        alt: "View of 3d car interior",
-      },
-      {
-        image: "https://storage.googleapis.com/webild/users/user_3O479PwAKCuEZNArBASw1gFojtp/uploaded-1798459999535-wvgued6z.png",
-        title: "المطاعم",
-        subtitle: "قوائم QR ذكية وطلب مباشر",
-        alt: "طبق دجاج مشوي متبل مع أرز وحمص وخبز طازج وإضاءة فانوس دافئة على طاولة خشبية داكنة",
-      },
-      {
-        image: "https://img.b2bpic.net/free-photo/happy-couple-choosing-wine-grocery-store_23-2148216095.jpg",
-        title: "المقاهي والمخابز",
-        subtitle: "قوائم تفاعلية وطلبات استلام سريعة",
-        alt: "Happy couple choosing wine in grocery store",
-      },
-      {
-        image: "https://img.b2bpic.net/free-photo/bright-colorful-neon-background_23-2150689414.jpg",
-        title: "الأزياء والتجزئة",
-        subtitle: "متاجر إلكترونية ثنائية اللغة ومزامنة مخزون",
-        alt: "Bright colorful neon background",
-      },
-    ] as LiquidGlassItem[],
-  },
-};
+const RESTAURANTS_UPLOADED_PHOTO =
+  "https://storage.googleapis.com/webild/users/user_3O479PwAKCuEZNArBASw1gFojtp/uploaded-1798459999535-wvgued6z.png";
 
-const STUDIO_DASHBOARD_EN: LaptopDashboardData = {
-  appName: "R Business",
-  menuLabel: "Menu",
-  navItems: [
-    { label: "Overview", icon: "overview" },
-    { label: "Projects", icon: "folder" },
-    { label: "Solutions", icon: "globe" },
-    { label: "Analytics", icon: "chart" },
-    { label: "Clients", icon: "users" },
-  ],
-  activeIndex: 0,
-  generalLabel: "Support",
-  generalItems: [
-    { label: "Settings", icon: "settings" },
-    { label: "Help Center", icon: "help" },
-  ],
-  pageTitle: "Studio Hub",
-  greeting: "Welcome to R Business",
-  subline: "Live client portals and deployment metrics.",
-  stats: [
-    { label: "Live Projects", value: "48 Active", delta: "+12%", points: [4, 6, 5, 8, 9, 11, 14] },
-    { label: "System Uptime", value: "99.9%", delta: "+0.2%", points: [9, 9, 10, 10, 10, 10] },
-  ],
-  chart: {
-    title: "Deployment Rate",
-    legend: ["Launches", "Target"],
-    bars: [
-      { label: "Q1", value: 14, target: 15 },
-      { label: "Q2", value: 18, target: 20 },
-      { label: "Q3", value: 22, target: 20 },
-      { label: "Q4", value: 25, target: 25 },
-    ],
-  },
-  table: {
-    title: "Recent Work",
-    columns: ["Client", "Status"],
-    rows: [
-      { title: "Global Trade Portal", meta: "E-Commerce", value: "Deployed" },
-      { title: "Horizon Hospitality", meta: "Web App", value: "In Review" },
-      { title: "Apex Retail Group", meta: "Smart System", value: "Live" },
-    ],
-  },
-  promo: {
-    title: "Custom Solutions",
-    text: "Request a tailored proposal.",
-    progress: 0.95,
-    button: { text: "Contact Us", href: "#contact" },
-  },
-};
+const REAL_ESTATE_COVER =
+  "https://img.b2bpic.net/free-photo/luxurious-modern-villa-nestled-mountain-gorge_23-2152008244.jpg";
 
-const STUDIO_DASHBOARD_AR: LaptopDashboardData = {
-  appName: "R Business",
-  menuLabel: "القائمة",
-  navItems: [
-    { label: "نظرة عامة", icon: "overview" },
-    { label: "المشاريع", icon: "folder" },
-    { label: "الحلول", icon: "globe" },
-    { label: "التحليلات", icon: "chart" },
-    { label: "العملاء", icon: "users" },
-  ],
-  activeIndex: 0,
-  generalLabel: "الدعم",
-  generalItems: [
-    { label: "الإعدادات", icon: "settings" },
-    { label: "مركز المساعدة", icon: "help" },
-  ],
-  pageTitle: "بوابة الاستوديو",
-  greeting: "مرحباً بك في R Business",
-  subline: "بوابات العملاء ومؤشرات الإطلاق المباشرة.",
-  stats: [
-    { label: "المشاريع النشطة", value: "48 مشروعاً", delta: "+12%", points: [4, 6, 5, 8, 9, 11, 14] },
-    { label: "استقرار الأنظمة", value: "99.9%", delta: "+0.2%", points: [9, 9, 10, 10, 10, 10] },
-  ],
-  chart: {
-    title: "معدل الإطلاقات",
-    legend: ["الإطلاقات", "المستهدف"],
-    bars: [
-      { label: "ر1", value: 14, target: 15 },
-      { label: "ر2", value: 18, target: 20 },
-      { label: "ر3", value: 22, target: 20 },
-      { label: "ر4", value: 25, target: 25 },
-    ],
-  },
-  table: {
-    title: "أحدث الأعمال",
-    columns: ["العميل", "الحالة"],
-    rows: [
-      { title: "بوابة التجارة العالمية", meta: "تجارة إلكترونية", value: "تم الإطلاق" },
-      { title: "ضيافة هورايزون", meta: "تطبيق ويب", value: "قيد المراجعة" },
-      { title: "مجموعة أبيكس للتجزئة", meta: "نظام ذكي", value: "مباشر" },
-    ],
-  },
-  promo: {
-    title: "حلول مخصصة",
-    text: "اطلب عرضاً مخصصاً لأعمالك.",
-    progress: 0.95,
-    button: { text: "تواصل معنا", href: "#contact" },
-  },
-};
+const CAFE_COVER =
+  "https://img.b2bpic.net/free-photo/ice-coffee_1339-3420.jpg";
 
-const SERVICE_ITEMS_EN: ServiceComparisonItem[] = [
-  {
-    title: "E-Commerce",
-    heading: "High-converting online stores.",
-    description: "Custom storefronts with multi-currency checkout and seamless bilingual flows worldwide.",
-    points: ["Global payment support", "Bilingual Arabic flow", "Inventory sync"],
-    panel: {
-      variant: "status",
-      icon: "shop",
-      title: "Store Orders",
-      meta: "Live Activity",
-      rows: [
-        { name: "Al Noor Craft", status: "Completed", tone: "done" },
-        { name: "Nova Luxury Shop", status: "Processing", tone: "pending" },
-        { name: "Artisan Collective", status: "Shipped", tone: "done" },
-      ],
-      note: "Real-time bilingual ordering active worldwide.",
-      action: "View store engine",
-    },
-  },
-  {
-    title: "Smart Ordering",
-    heading: "Digital ordering for dining.",
-    description: "QR menus, instant kitchen alerts, and digital receipts for modern hospitality.",
-    points: ["Instant QR menus", "Direct kitchen alerts", "Seamless checkout"],
-    panel: {
-      variant: "metrics",
-      icon: "tasks",
-      title: "Order Volume",
-      meta: "Today",
-      stats: [
-        { label: "Daily orders", value: "1,420", delta: "+14%" },
-        { label: "Prep speed", value: "4.2 min", delta: "-1.1 min" },
-      ],
-      chart: [45, 62, 88, 95, 110, 134, 150],
-      chartType: "bars",
-      action: "Explore system",
-    },
-  },
-  {
-    title: "Booking Systems",
-    heading: "Automated service reservations.",
-    description: "Calendar sync, booking rules, and automated reminders built to reduce no-shows.",
-    points: ["Automated reminders", "Bilingual flow", "Calendar sync"],
-    panel: {
-      variant: "timeline",
-      icon: "calendar",
-      title: "Booking Flow",
-      meta: "Schedule Sync",
-      steps: [
-        { name: "Slot selected", time: "10:00 AM", done: true },
-        { name: "Details verified", time: "10:01 AM", done: true },
-        { name: "Reminder sent", time: "10:02 AM", done: true },
-        { name: "Session ready", time: "11:00 AM" },
-      ],
-      action: "Check workflow",
-    },
-  },
-  {
-    title: "Web Portals",
-    heading: "Tailored enterprise portals.",
-    description: "Fast, secure corporate portals engineered with refined design and precision.",
-    points: ["Fluid visual identity", "Ultra-fast rendering", "Enterprise security"],
-    panel: {
-      variant: "metrics",
-      icon: "rocket",
-      title: "Performance",
-      meta: "Audit score",
-      stats: [
-        { label: "Speed score", value: "99/100", delta: "+12 pts" },
-        { label: "Uptime", value: "99.9%", delta: "100%" },
-      ],
-      chart: [92, 94, 96, 98, 99, 99, 100],
-      chartType: "line",
-      action: "Review metrics",
-    },
-  },
-];
+const AUTOMOTIVE_COVER =
+  "https://img.b2bpic.net/free-photo/silver-sport-coupe-driving-highway_114579-4002.jpg";
 
-const SERVICE_ITEMS_AR: ServiceComparisonItem[] = [
-  {
-    title: "التجارة الإلكترونية",
-    heading: "متاجر إلكترونية عالية التحويل.",
-    description: "واجهات مخصصة بدعم متعدد العملات وتجربة دفع سلسة للعلامات التجارية حول العالم.",
-    points: ["بوابات دفع عالمية", "واجهة عربية كاملة", "مزامنة المخزون"],
-    panel: {
-      variant: "status",
-      icon: "shop",
-      title: "طلبات المتجر",
-      meta: "نشاط مباشر",
-      rows: [
-        { name: "حرف النور", status: "مكتمل", tone: "done" },
-        { name: "متجر نوفا الفاخر", status: "قيد التجهيز", tone: "pending" },
-        { name: "مجمع الحرفيين", status: "تم الشحن", tone: "done" },
-      ],
-      note: "نظام طلبات ثنائي اللغة يعمل لحظياً حول العالم.",
-      action: "استكشف المتجر",
-    },
-  },
-  {
-    title: "الطلب الذكي",
-    heading: "طلب رقمي سلس للمطاعم والمقاهي.",
-    description: "قوائم QR وتنبيهات فورية للمطبخ وإيصالات رقمية سريعة.",
-    points: ["قوائم QR فورية", "تنبيهات مباشرة للمطبخ", "دفع إلكتروني سهل"],
-    panel: {
-      variant: "metrics",
-      icon: "tasks",
-      title: "حجم الطلبات",
-      meta: "اليوم",
-      stats: [
-        { label: "الطلبات اليومية", value: "1,420", delta: "+14%" },
-        { label: "سرعة التحضير", value: "4.2 د", delta: "-1.1 د" },
-      ],
-      chart: [45, 62, 88, 95, 110, 134, 150],
-      chartType: "bars",
-      action: "استعرض النظام",
-    },
-  },
-  {
-    title: "أنظمة الحجوزات",
-    heading: "حجوزات آلية متكاملة.",
-    description: "مزامنة التقويم وقواعد الحجز والتذكيرات التلقائية للمواعيد.",
-    points: ["تذكيرات تلقائية", "تجربة ثنائية اللغة", "مزامنة التقويم"],
-    panel: {
-      variant: "timeline",
-      icon: "calendar",
-      title: "مسار الحجز",
-      meta: "مزامنة المواعيد",
-      steps: [
-        { name: "تم اختيار الموعد", time: "10:00 ص", done: true },
-        { name: "تأكيد البيانات", time: "10:01 ص", done: true },
-        { name: "إرسال التذكير", time: "10:02 ص", done: true },
-        { name: "الجلسة جاهزة", time: "11:00 ص" },
-      ],
-      action: "عرض المسار",
-    },
-  },
-  {
-    title: "بوابات الويب",
-    heading: "بوابات رقمية للمؤسسات.",
-    description: "بوابات مؤسسية أنيقة تجمع بين السرعة والأمان والهوية الراقية.",
-    points: ["هوية بصرية سلسة", "سرعة تحميل فائقة", "أمان مؤسسي"],
-    panel: {
-      variant: "metrics",
-      icon: "rocket",
-      title: "الأداء",
-      meta: "نتيجة الفحص",
-      stats: [
-        { label: "مؤشر السرعة", value: "99/100", delta: "+12 نقطة" },
-        { label: "الاستقرار", value: "99.9%", delta: "100%" },
-      ],
-      chart: [92, 94, 96, 98, 99, 99, 100],
-      chartType: "line",
-      action: "مراجعة المؤشرات",
-    },
-  },
-];
+const ELECTRONICS_COVER =
+  "https://img.b2bpic.net/free-photo/levitating-product-display-with-headphones_23-2149670637.jpg";
 
 const HOME_COPY = {
   en: {
     hero: {
-      tag: "Premier Digital Studio",
-      title: "Digital Excellence",
-      mutedTitle: "Excellence",
-      description: "Bespoke websites and smart systems for ambitious brands worldwide.",
-      primaryButton: { text: "View Solutions", href: "#services" },
-      secondaryButton: { text: "Start Project", href: "#contact" },
-    },
-    integrations: {
-      label: "Interactive Demos",
-      title: "Custom Digital Experiences",
-      mutedTitle: "Digital Experiences",
-      description: "Tailored platforms and business systems built for modern industries worldwide.",
-      button: { text: "Request Custom Demo", href: "#contact" },
-      items: [
-        { name: "Luxury Dining", category: "F&B Systems", icon: "Coffee" },
-        { name: "Fashion Retail", category: "E-Commerce", icon: "cart" },
-        { name: "Health Studio", category: "Appointments", icon: "calendar" },
-        { name: "Real Estate", category: "Property Hubs", icon: "Building" },
-        { name: "Financial Hub", category: "Client Portals", icon: "bank" },
-        { name: "Hospitality", category: "Guest Management", icon: "Globe" },
-        { name: "Corporate Systems", category: "Enterprise Tools", icon: "Briefcase" },
-        { name: "Automotive Hub", category: "Showroom Booking", icon: "Car" },
-        { name: "Logistics Portal", category: "Fleet Tracking", icon: "Package" },
-        { name: "Education Hub", category: "Learning Portals", icon: "Book" },
-        { name: "Energy Dashboards", category: "Smart Analytics", icon: "Zap" },
-        { name: "Creative Media", category: "Digital Content", icon: "Camera" },
+      studioCaption: "R Business — Digital Design Studio",
+      title: "Exceptional websites.",
+      titleSecondLine: "Smarter businesses.",
+      description:
+        "We design and build bespoke websites, e-commerce storefronts, and intelligent digital systems for ambitious brands worldwide.",
+      primaryButton: { text: "Explore Selected Work", href: "#work" },
+      secondaryButton: { text: "Start a Project", href: "#contact" },
+      mockups: [
+        {
+          id: "real-estate",
+          label: "Real Estate",
+          brand: "Verdant Estates",
+          imageSrc: REAL_ESTATE_COVER,
+          imageAlt: "Luxury modern architectural villa website preview",
+          href: "/demos/real-estate",
+          surface: "#1f2a24",
+          ink: "#f5f4ef",
+          accent: "#c5f4a4",
+        },
+        {
+          id: "cafe",
+          label: "Café & Drinks",
+          brand: "Kora Fizz",
+          imageSrc: CAFE_COVER,
+          imageAlt: "Chilled artisanal iced coffee website preview",
+          href: "/demos/cafe",
+          surface: "#1e3028",
+          ink: "#f5f4ef",
+          accent: "#c5f4a4",
+        },
+        {
+          id: "electronics",
+          label: "Audio & Tech",
+          brand: "Vektor Audio",
+          imageSrc: ELECTRONICS_COVER,
+          imageAlt: "Studio-lit wireless over-ear headphones website preview",
+          href: "/demos/electronics",
+          surface: "#0d1012",
+          ink: "#f5f4ef",
+          accent: "#c5f4a4",
+        },
       ],
     },
-    laptop: {
-      label: "Studio Hub",
-      title: "Active portals and live metrics.",
-      mutedTitle: "live metrics.",
-      description: "Scroll to explore deployment rates, uptime, and global launches.",
+    about: {
+      label: "About the Studio",
+      title: "Clarity, craft, and digital systems built to last.",
+      statement:
+        "R Business partners with founders, hospitality groups, retailers, and modern enterprises to replace cluttered templates with purposeful digital platforms — designed with editorial discipline in both English and Arabic.",
+      principles: [
+        {
+          number: "01",
+          title: "Art-Directed Design",
+          description:
+            "Every interface is composed from first principles with balanced typography, calm whitespace, and intentional hierarchy.",
+        },
+        {
+          number: "02",
+          title: "Native Bilingual Craft",
+          description:
+            "Full English LTR and Arabic RTL experiences engineered side by side so neither language feels like an afterthought.",
+        },
+        {
+          number: "03",
+          title: "Smart Business Utility",
+          description:
+            "Ordering flows, interactive catalogues, bookings, and portals that remove friction for both customers and teams.",
+        },
+      ],
     },
-    services: {
-      label: "Our Expertise",
-      title: "Comprehensive Solutions",
-      mutedTitle: "Solutions",
-      description: "E-commerce, smart ordering, and web portals built for scale.",
+    industries: {
+      label: "Industry Showcase",
+      title: "Tailored digital presence across sectors.",
+      description:
+        "Hover any panel on desktop or swipe on mobile to see how we adapt structure, imagery, and digital tools for each industry.",
+      prevLabel: "Previous industry",
+      nextLabel: "Next industry",
+      items: [
+        {
+          id: "real-estate",
+          number: "01",
+          title: "Real Estate",
+          subtitle: "Property Showcases",
+          description:
+            "Architectural listing platforms with curated dossiers, interactive filtering, and private viewing inquiries.",
+          capabilities: ["Listing Dossiers", "Private Viewings", "Bilingual Search"],
+          image: "photo://modern luxury architectural residential villa exterior warm daylight",
+          alt: "Modern luxury architectural villa exterior in warm daylight",
+        },
+        {
+          id: "architecture",
+          number: "02",
+          title: "Architecture & Engineering",
+          subtitle: "Portfolio Platforms",
+          description:
+            "Minimal monograph websites that let spatial photography, drawings, and project stories take center stage.",
+          capabilities: ["Project Monographs", "Client Briefs", "Press Archives"],
+          image: "photo://minimalist contemporary architectural building facade concrete glass natural light",
+          alt: "Minimalist contemporary architectural building facade in natural light",
+        },
+        {
+          id: "corporate",
+          number: "03",
+          title: "Corporate Businesses",
+          subtitle: "Enterprise Presence",
+          description:
+            "Composed corporate websites and client portals designed to project institutional credibility across markets.",
+          capabilities: ["Company Portals", "Investor Pages", "Multi-Language"],
+          image: "photo://modern minimalist corporate executive office interior warm wood glass",
+          alt: "Modern minimalist corporate office interior with warm wood and glass",
+        },
+        {
+          id: "consulting",
+          number: "04",
+          title: "Consulting",
+          subtitle: "Advisory & Scheduling",
+          description:
+            "Focused digital homes for advisory practices with structured service explanations and seamless call booking.",
+          capabilities: ["Session Booking", "Service Scope", "Lead Intake"],
+          image: "photo://calm minimalist business strategy meeting room architectural table daylight",
+          alt: "Calm minimalist business consulting meeting room in daylight",
+        },
+        {
+          id: "law",
+          number: "05",
+          title: "Law Firms",
+          subtitle: "Authoritative Design",
+          description:
+            "Quiet, restrained websites structured for practice areas, partner profiles, and confidential client inquiries.",
+          capabilities: ["Practice Areas", "Partner Profiles", "Secure Inquiries"],
+          image: "photo://refined modern law firm library interior dark wood warm architectural lighting",
+          alt: "Refined modern law firm library interior with warm lighting",
+        },
+        {
+          id: "restaurants",
+          number: "06",
+          title: "Restaurants",
+          subtitle: "Smart QR Menus",
+          description:
+            "Editorial dining websites with rich dish photography, smart QR menus, table reservations, and direct ordering.",
+          capabilities: ["Smart QR Menus", "Direct Ordering", "Reservations"],
+          image: RESTAURANTS_UPLOADED_PHOTO,
+          alt: "Grilled spiced chicken and rice platter with hummus, flatbread, and warm lantern lighting on a dark wooden table",
+        },
+        {
+          id: "cafes",
+          number: "07",
+          title: "Cafés & Bakeries",
+          subtitle: "Menus & Pickup",
+          description:
+            "Warm, tactile storefronts pairing seasonal menus with pickup ordering and effortless product discovery.",
+          capabilities: ["Interactive Menu", "Pickup Orders", "Brand Storytelling"],
+          image: "photo://specialty artisan coffee shop pour over latte ceramic cup sunlit minimalist table",
+          alt: "Specialty artisan coffee shop table with ceramic cup in sunlight",
+        },
+        {
+          id: "retail",
+          number: "08",
+          title: "Fashion & Retail",
+          subtitle: "Curated E-Commerce",
+          description:
+            "Lookbook-driven online stores with fluid product browsing, variant selection, and smooth bilingual checkout.",
+          capabilities: ["Variant Catalog", "Cart & Checkout", "Inventory Ready"],
+          image: "photo://minimalist luxury fashion boutique interior neutral linen garments natural light",
+          alt: "Minimalist luxury fashion boutique interior in soft natural light",
+        },
+      ] as IndustryGalleryItem[],
     },
-    comparison: {
-      label: "Before & After",
-      title: "Legacy workflows vs. tailored platforms.",
-      mutedTitle: "tailored platforms.",
-      description: "Drag to compare standard templates with tailored digital platforms.",
-      beforeLabel: "Before",
-      afterLabel: "After",
+    work: {
+      label: "Selected Work",
+      title: "Interactive demos, each with its own identity.",
+      description:
+        "Every demo opens as a dedicated full-screen website tailored to the visual language and customer flow of its industry.",
+      items: [
+        {
+          id: "real-estate",
+          number: "01",
+          brandName: "Verdant Estates",
+          industry: "Real Estate",
+          tagline: "Luxury property showcase",
+          description:
+            "An editorial architectural showcase with residence filters, detailed property dossiers, shortlist saving, and private viewing scheduling.",
+          href: "/demos/real-estate",
+          imageSrc: REAL_ESTATE_COVER,
+          imageAlt: "Verdant Estates luxury villa showcase preview",
+          surface: "#1f2a24",
+          accent: "#c5f4a4",
+          highlights: ["Multi-view navigation", "Property dossier", "Viewing booking"],
+          ctaLabel: "Open full demo",
+        },
+        {
+          id: "cafe",
+          number: "02",
+          brandName: "Kora Fizz",
+          industry: "Café & Drinks",
+          tagline: "Botanical beverage storefront",
+          description:
+            "A vivid yet calm drinks experience featuring an interactive 3D flavour can, café bar menu, and complete online shopping cart.",
+          href: "/demos/cafe",
+          imageSrc: CAFE_COVER,
+          imageAlt: "Kora Fizz iced beverage storefront preview",
+          surface: "#23362e",
+          accent: "#b5f0c8",
+          highlights: ["3D flavour stage", "Bar menu", "Online cart"],
+          ctaLabel: "Open full demo",
+        },
+        {
+          id: "automotive",
+          number: "03",
+          brandName: "Veloce Atelier",
+          industry: "Automotive",
+          tagline: "Studio-lit 3D showroom",
+          description:
+            "A dark performance showroom with studio-lit 3D sports cars, aerodynamic airflow mode, paint finishes, and model comparisons.",
+          href: "/demos/automotive",
+          imageSrc: AUTOMOTIVE_COVER,
+          imageAlt: "Veloce Atelier sports coupe showroom preview",
+          surface: "#101216",
+          accent: "#f5f5f7",
+          highlights: ["3D car studio", "Paint finishes", "Model comparison"],
+          ctaLabel: "Open full demo",
+        },
+        {
+          id: "electronics",
+          number: "04",
+          brandName: "Vektor Audio",
+          industry: "Electronics Store",
+          tagline: "Dark audio product flagship",
+          description:
+            "A precision hardware storefront featuring scroll-turning 3D headphones, five synced anodised finishes, specifications, and bag checkout.",
+          href: "/demos/electronics",
+          imageSrc: ELECTRONICS_COVER,
+          imageAlt: "Vektor Audio wireless headphones storefront preview",
+          surface: "#0c0e11",
+          accent: "#c5f4a4",
+          highlights: ["Scroll 3D turn", "Synced finishes", "Buy configurator"],
+          ctaLabel: "Open full demo",
+        },
+      ] as SelectedWorkItem[],
     },
-    pricing: {
-      label: "Website Packages",
-      title: "Website Packages",
-      mutedTitle: "Packages",
-      description: "Three tailored solutions for every stage of growth.",
+    solutions: {
+      label: "Solutions",
+      title: "Focused capabilities built around real outcomes.",
+      description:
+        "From refined brand websites to full ordering ecosystems, every build is tailored to how your business actually operates.",
+      ctaText: "Discuss your scope",
+      ctaHref: "#contact",
+      items: [
+        {
+          number: "01",
+          title: "E-Commerce Platforms",
+          headline: "Bilingual stores designed to convert calmly.",
+          description:
+            "Custom product catalogues, smooth variant selection, intuitive carts, and secure checkout experiences crafted to match your brand aesthetic.",
+          deliverables: ["Custom Catalogues", "Product Variants", "Online Payments", "Order Management"],
+        },
+        {
+          number: "02",
+          title: "Smart Ordering Systems",
+          headline: "Effortless ordering for dining, cafés, and retail.",
+          description:
+            "Interactive QR menus, delivery and pickup options, automatic totals, and WhatsApp order confirmation built to speed up everyday service.",
+          deliverables: ["Smart QR Menus", "Pickup & Delivery", "WhatsApp Integration", "Instant Totals"],
+        },
+        {
+          number: "03",
+          title: "Booking & Inquiries",
+          headline: "Structured scheduling without back-and-forth.",
+          description:
+            "Clear service scoping, private viewing requests, consultation forms, and automated confirmation flows tailored to high-trust businesses.",
+          deliverables: ["Appointment Flows", "Inquiry Capture", "Calendar Sync", "Bilingual Forms"],
+        },
+        {
+          number: "04",
+          title: "Web Portals & Brand Sites",
+          headline: "Fast, editorial websites that elevate authority.",
+          description:
+            "Responsive multi-page websites and client portals built with refined typography, smooth motion, clean SEO structure, and lasting maintainability.",
+          deliverables: ["UI/UX Direction", "Responsive Build", "Core SEO", "Motion Polish"],
+        },
+      ] as SolutionItem[],
+    },
+    packages: {
+      label: "Packages",
+      title: "Three tailored tiers. Built around your scope.",
+      description:
+        "Transparent deliverables without rigid templates. Expand any package to review what is included.",
+      expandLabel: "View included features",
+      collapseLabel: "Hide features",
       items: [
         {
           number: "01",
@@ -456,15 +326,15 @@ const HOME_COPY = {
           tagline: "Establish your digital presence.",
           description: "A refined online presence for companies, offices, and consultants.",
           features: [
-            "1–3 custom-designed pages.",
-            "Premium UI/UX design.",
-            "Smooth animations & transitions.",
-            "Arabic & English support.",
-            "Fully responsive layout.",
-            "Services & portfolio showcase.",
-            "Contact & enquiry forms.",
-            "WhatsApp, Maps & social links.",
-            "Core SEO & speed optimization.",
+            "1–3 custom-designed pages",
+            "Bespoke UI/UX direction",
+            "Smooth animations & transitions",
+            "Arabic & English support",
+            "Fully responsive layout",
+            "Services & portfolio showcase",
+            "Contact & inquiry forms",
+            "WhatsApp, maps & social links",
+            "Core SEO & speed optimization",
           ],
           featured: false,
           button: { text: "Build Your Presence", href: "#contact" },
@@ -476,17 +346,17 @@ const HOME_COPY = {
           tagline: "Simplify your customer experience.",
           description: "Showcase products and streamline customer orders with ease.",
           features: [
-            "3–5 custom-designed pages.",
-            "All Essential features.",
-            "Interactive product catalogue.",
-            "Categories, filters & variants.",
-            "Advanced product animations.",
-            "Customer information collection.",
-            "Shopping cart & auto totals.",
-            "Delivery & pickup options.",
-            "Smart order submission.",
-            "WhatsApp order integration.",
-            "Custom order confirmation.",
+            "3–5 custom-designed pages",
+            "All Essential features included",
+            "Interactive product catalogue",
+            "Categories, filters & variants",
+            "Refined product interactions",
+            "Customer details collection",
+            "Shopping cart & automatic totals",
+            "Delivery & pickup options",
+            "Smart order submission",
+            "WhatsApp order integration",
+            "Custom order confirmation",
           ],
           featured: true,
           button: { text: "Simplify Your Business", href: "#contact" },
@@ -498,191 +368,114 @@ const HOME_COPY = {
           tagline: "Transform the way you do business.",
           description: "A complete ecosystem connecting experience, sales, and operations.",
           features: [
-            "Flexible page count.",
-            "All Business features.",
-            "Advanced custom UI/UX.",
-            "Premium interactive animations.",
-            "Complete e-commerce engine.",
-            "Secure online payments.",
-            "Inventory, order & client management.",
-            "Sales analytics & reporting.",
-            "Shipping & delivery control.",
-            "Automated notifications & promos.",
-            "Admin dashboard & handover training.",
+            "Flexible page architecture",
+            "All Business features included",
+            "Advanced custom UI/UX system",
+            "Bespoke interactive motion",
+            "Complete e-commerce engine",
+            "Secure online payments",
+            "Inventory, order & client management",
+            "Sales overview & reporting",
+            "Shipping & delivery control",
+            "Automated notifications & promos",
+            "Admin handover & team training",
           ],
           featured: false,
           button: { text: "Transform Your Business", href: "#contact" },
         },
-      ],
-      comparison: {
-        title: "Package Comparison",
-        featureLabel: "Features",
-        columns: ["Essential", "Business", "Signature"],
-        rows: [
-          { feature: "Custom website design", values: [true, true, true] },
-          { feature: "Premium animations", values: [true, true, true] },
-          { feature: "Arabic & English", values: [true, true, true] },
-          { feature: "Responsive design", values: [true, true, true] },
-          { feature: "SEO optimization", values: [true, true, true] },
-          { feature: "Contact & enquiries", values: [true, true, true] },
-          { feature: "Interactive catalogue", values: [false, true, true] },
-          { feature: "Shopping cart", values: [false, true, true] },
-          { feature: "Smart ordering system", values: [false, true, true] },
-          { feature: "Online payments", values: [false, false, true] },
-          { feature: "Inventory management", values: [false, false, true] },
-          { feature: "Sales analytics", values: [false, false, true] },
-          { feature: "Business dashboard", values: [false, false, true] },
-        ],
-      },
+      ] as PackagePlan[],
       closingCta: {
         title: "Every business is different. Your website should be too.",
-        description: "Share your goals. We'll craft the right digital solution.",
+        description: "Share your goals and we'll shape the right digital scope together.",
         button: { text: "Let's Build Together", href: "#contact" },
       },
     },
     process: {
-      tag: "The Process",
-      title: "How We Work",
-      mutedTitle: "We Work",
-      description: "Clear execution from discovery to launch.",
-      items: [
+      label: "Process",
+      title: "Clear steps from brief to launch.",
+      description: "A calm, structured collaboration designed to keep decisions sharp and launches smooth.",
+      steps: [
         {
+          number: "01",
           title: "Discovery & Strategy",
-          description: "Align goals, audience, and roadmap before we build.",
-          ui: {
-            kind: "connect" as const,
-            variant: "stack" as const,
-            title: "Inputs",
-            sources: [
-              { label: "Goals", icon: "chart" },
-              { label: "Scope", icon: "file" },
-              { label: "Users", icon: "users" },
-            ],
-          },
+          description: "We align on your audience, positioning, and core site structure before design begins.",
         },
         {
+          number: "02",
           title: "UX & UI Design",
-          description: "Sleek prototypes and fluid bilingual interfaces.",
-          ui: {
-            kind: "ranked" as const,
-            variant: "bars" as const,
-            title: "Design Stages",
-            badge: "Phase 2",
-            rows: [
-              { label: "Wireframes", value: 0.9 },
-              { label: "Prototypes", value: 0.75 },
-              { label: "Visual Polish", value: 0.6 },
-            ],
-          },
+          description: "Clean editorial layouts, typography pairing, and fluid bilingual prototypes.",
         },
         {
-          title: "Frontend Build",
-          description: "Fast, responsive interfaces with refined typography.",
-          ui: {
-            kind: "approve" as const,
-            variant: "card" as const,
-            title: "Build Review",
-            badge: "Phase 3",
-            tasks: ["Frontend UI", "Bilingual Setup", "Design Polish"],
-            primary: "Approve Build",
-            secondary: "Review",
-          },
+          number: "03",
+          title: "Frontend Craft",
+          description: "Fast, responsive interfaces built with precision motion and accessible markup.",
         },
         {
-          title: "Smart Solutions",
-          description: "Ordering flows, interactive demos, and client tools.",
-          ui: {
-            kind: "connect" as const,
-            variant: "flow" as const,
-            sources: [
-              { label: "Catalog", icon: "folder" },
-              { label: "Inquiry", icon: "mail" },
-              { label: "Schedule", icon: "calendar" },
-            ],
-          },
+          number: "04",
+          title: "Smart Systems",
+          description: "Ordering flows, catalogues, booking tools, and inquiry integrations tailored to your team.",
         },
         {
-          title: "Performance Audit",
-          description: "Speed, mobile, and bilingual QA before release.",
-          ui: {
-            kind: "ranked" as const,
-            variant: "list" as const,
-            title: "Audit Checks",
-            badge: "Phase 5",
-            rows: [
-              { label: "Speed Test", value: 0.95 },
-              { label: "Mobile UX", value: 0.85 },
-              { label: "Bilingual QA", value: 0.7 },
-            ],
-          },
+          number: "05",
+          title: "Quality & Bilingual QA",
+          description: "Careful testing across mobile screens, English LTR, and Arabic RTL layouts.",
         },
         {
+          number: "06",
           title: "Launch & Support",
-          description: "Seamless deployment with ongoing optimization worldwide.",
-          ui: {
-            kind: "approve" as const,
-            variant: "checklist" as const,
-            title: "Go Live",
-            badge: "Phase 6",
-            tasks: ["Domain Setup", "Final Check", "Launch Site"],
-            primary: "Deploy Site",
-            secondary: "Inspect",
-          },
+          description: "Smooth release, handover guidance, and ongoing refinement as your brand grows.",
         },
-      ],
+      ] as ProcessStep[],
     },
     faq: {
-      label: "Questions?",
+      label: "FAQ",
       title: "Clear answers before you launch.",
-      mutedTitle: "before you launch.",
       description: "Key details about our process, platforms, and timelines.",
       items: [
-        { question: "Where do you work with clients?", answer: "We partner with brands worldwide." },
-        { question: "Do you support bilingual sites?", answer: "Yes, every platform supports Arabic and English." },
+        { question: "Where do you work with clients?", answer: "We partner with brands and businesses worldwide." },
+        { question: "Do you support bilingual sites?", answer: "Yes. Every platform is built to support both Arabic and English seamlessly." },
         {
           question: "What solutions do you build?",
-          answer: "Custom websites, e-commerce, smart ordering, and payment integrations.",
+          answer: "Custom websites, e-commerce storefronts, smart ordering systems, and payment integrations.",
         },
         {
           question: "How long does a project take?",
-          answer: "Typically 4 to 8 weeks, depending on scope.",
+          answer: "Typically 4 to 8 weeks, depending on scope and features.",
         },
         {
           question: "Can we integrate online payments?",
-          answer: "Yes, we integrate secure global and regional payment gateways.",
+          answer: "Yes. We connect secure global and regional payment gateways suited to your market.",
         },
         {
           question: "How do we start?",
-          answer: "Send an inquiry to book a brief strategy call.",
+          answer: "Send an inquiry below to arrange a brief strategy call.",
         },
       ],
       contactCard: {
-        title: "Need help?",
-        description: "Speak directly with our studio.",
-        button: { text: "Contact Support", href: "#contact" },
-        imageSrc: "https://img.b2bpic.net/free-photo/woman-with-headset-using-laptop_23-2148860621.jpg",
-        imageAlt: "Woman with headset using laptop",
+        title: "Need a direct answer?",
+        description: "Speak with our studio about your project.",
+        button: { text: "Contact R Business", href: "#contact" },
       },
     },
     contact: {
-      tag: "Start Today",
-      title: "Connect with R Business",
-      mutedTitle: "R Business",
+      tag: "Contact",
+      title: "Start a conversation with R Business.",
+      description: "Share a brief outline of your project and we will respond promptly with clear next steps.",
       companyLabel: "Company / Business Name",
-      emailLabel: "Work email",
+      emailLabel: "Business Email",
       whatsappLabel: "WhatsApp Number",
       countryCodeLabel: "Country code",
-      instagramLabel: "Instagram page",
+      instagramLabel: "Instagram Page",
       websiteLabel: "Website URL",
       optionalText: "Optional",
-      messageLabel: "Project scope",
-      submitText: "Start Project",
-      note: "Replies within 2 hours",
+      messageLabel: "Project Scope",
+      submitText: "Send Inquiry",
+      note: "Worldwide studio collaboration",
       successText: "Inquiry sent successfully",
       sendingText: "Sending inquiry...",
-      errorText: "Failed to send, please try again",
+      errorText: "Unable to send, please try again",
       placeholders: {
-        company: "Your company or business name",
+        company: "Your company or brand name",
         email: "you@email.com",
         whatsapp: "Phone number",
         instagram: "@yourbrand",
@@ -705,98 +498,333 @@ const HOME_COPY = {
   },
   ar: {
     hero: {
-      tag: "استوديو رقمي متميز",
-      title: "التميّز الرقمي",
-      mutedTitle: "الرقمي",
-      description: "مواقع مخصصة وأنظمة ذكية لعلامات تجارية طموحة حول العالم.",
-      primaryButton: { text: "استعرض الحلول", href: "#services" },
+      studioCaption: "R Business — استوديو تصميم رقمي",
+      title: "مواقع استثنائية.",
+      titleSecondLine: "أعمال أذكى.",
+      description:
+        "نصمم ونبني مواقع مخصصة، ومتاجر إلكترونية، وأنظمة رقمية ذكية للعلامات التجارية الطموحة حول العالم.",
+      primaryButton: { text: "استعرض الأعمال المختارة", href: "#work" },
       secondaryButton: { text: "ابدأ مشروعك", href: "#contact" },
-    },
-    integrations: {
-      label: "نماذج تفاعلية",
-      title: "تجارب رقمية مخصصة",
-      mutedTitle: "مخصصة",
-      description: "منصات وأنظمة أعمال ذكية مصممة لمختلف القطاعات حول العالم.",
-      button: { text: "اطلب نموذجاً مخصصاً", href: "#contact" },
-      items: [
-        { name: "المطاعم الفاخرة", category: "أنظمة الضيافة", icon: "Coffee" },
-        { name: "أزياء وتجزئة", category: "تجارة إلكترونية", icon: "cart" },
-        { name: "العيادات الصحية", category: "إدارة المواعيد", icon: "calendar" },
-        { name: "العقارات", category: "منصات عقارية", icon: "Building" },
-        { name: "القطاع المالي", category: "بوابات العملاء", icon: "bank" },
-        { name: "الضيافة والفنادق", category: "إدارة الضيوف", icon: "Globe" },
-        { name: "أنظمة الشركات", category: "أدوات المؤسسات", icon: "Briefcase" },
-        { name: "قطاع السيارات", category: "حجز المعارض", icon: "Car" },
-        { name: "اللوجستيات", category: "تتبع الأساطيل", icon: "Package" },
-        { name: "التعليم", category: "منصات تعليمية", icon: "Book" },
-        { name: "لوحات الطاقة", category: "تحليلات ذكية", icon: "Zap" },
-        { name: "الإعلام الإبداعي", category: "محتوى رقمي", icon: "Camera" },
+      mockups: [
+        {
+          id: "real-estate",
+          label: "العقارات",
+          brand: "فيردانت العقارية",
+          imageSrc: REAL_ESTATE_COVER,
+          imageAlt: "معاينة موقع فيلا معمارية فاخرة",
+          href: "/demos/real-estate",
+          surface: "#1f2a24",
+          ink: "#f5f4ef",
+          accent: "#c5f4a4",
+        },
+        {
+          id: "cafe",
+          label: "المقاهي والمشروبات",
+          brand: "كورا فيز",
+          imageSrc: CAFE_COVER,
+          imageAlt: "معاينة متجر مشروبات مثلجة",
+          href: "/demos/cafe",
+          surface: "#1e3028",
+          ink: "#f5f4ef",
+          accent: "#c5f4a4",
+        },
+        {
+          id: "electronics",
+          label: "الصوتيات والتقنية",
+          brand: "فيكتور أوديو",
+          imageSrc: ELECTRONICS_COVER,
+          imageAlt: "معاينة متجر سماعات لاسلكية فاخرة",
+          href: "/demos/electronics",
+          surface: "#0d1012",
+          ink: "#f5f4ef",
+          accent: "#c5f4a4",
+        },
       ],
     },
-    laptop: {
-      label: "بوابة الاستوديو",
-      title: "بوابات نشطة ومؤشرات مباشرة.",
-      mutedTitle: "مؤشرات مباشرة.",
-      description: "مرّر لاستعراض معدلات الإطلاق والاستقرار وأحدث المشاريع العالمية.",
+    about: {
+      label: "عن الاستوديو",
+      title: "وضوح، وحرفية، وأنظمة رقمية مصممة لتدوم.",
+      statement:
+        "نتعاون في R Business مع المؤسسين ومجموعات الضيافة وتجار التجزئة والشركات الحديثة لاستبدال القوالب المزدحمة بمنصات رقمية هادفة بتصميم تحريري متقن باللغتين العربية والإنجليزية.",
+      principles: [
+        {
+          number: "01",
+          title: "تصميم بإخراج فني",
+          description:
+            "نكوّن كل واجهة بعناية مع توازن طباعي، ومساحات بيضاء مريحة، وتسلسل بصري واضح.",
+        },
+        {
+          number: "02",
+          title: "إتقان ثنائي اللغة",
+          description:
+            "تجربة عربية RTL وإنجليزية LTR متكاملة تُصمم جنباً إلى جنب بجودة متساوية.",
+        },
+        {
+          number: "03",
+          title: "فائدة عملية ذكية",
+          description:
+            "مسارات طلب وكتالوجات تفاعلية وحجوزات وبوابات تسهل التجربة على عملائك وفريقك.",
+        },
+      ],
     },
-    services: {
-      label: "خبراتنا",
-      title: "حلول رقمية متكاملة",
-      mutedTitle: "متكاملة",
-      description: "تجارة إلكترونية، وطلب ذكي، وبوابات ويب مصممة للنمو.",
+    industries: {
+      label: "معرض القطاعات",
+      title: "حضور رقمي مخصص لمختلف القطاعات.",
+      description:
+        "مرّر المؤشر فوق أي بطاقة أو اسحب على الجوال لاستكشاف كيف نكيّف التصميم والصور والأدوات الرقمية لكل قطاع.",
+      prevLabel: "القطاع السابق",
+      nextLabel: "القطاع التالي",
+      items: [
+        {
+          id: "real-estate",
+          number: "01",
+          title: "العقارات",
+          subtitle: "عرض المشاريع والعقارات",
+          description:
+            "منصات معمارية لعرض العقارات مع ملفات تفصيلية وفلاتر ذكية وحجز معاينات خاصة.",
+          capabilities: ["ملفات العقارات", "حجز معاينة", "بحث ثنائي اللغة"],
+          image: "photo://modern luxury architectural residential villa exterior warm daylight",
+          alt: "واجهة فيلا معمارية حديثة فاخرة في ضوء النهار الدافئ",
+        },
+        {
+          id: "architecture",
+          number: "02",
+          title: "العمارة والهندسة",
+          subtitle: "منصات الأعمال",
+          description:
+            "مواقع هادئة تبرز جمال التصوير المعماري والمخططات وقصص المشاريع بوضوح.",
+          capabilities: ["ملفات المشاريع", "طلبات العملاء", "أرشيف الأعمال"],
+          image: "photo://minimalist contemporary architectural building facade concrete glass natural light",
+          alt: "واجهة مبنى معماري حديث من الخرسانة والزجاج",
+        },
+        {
+          id: "corporate",
+          number: "03",
+          title: "الشركات والمؤسسات",
+          subtitle: "حضور مؤسسي",
+          description:
+            "مواقع وبوابات مؤسسية رصينة تعكس المصداقية والاحترافية في مختلف الأسواق.",
+          capabilities: ["بوابات الشركات", "صفحات التعريف", "متعدد اللغات"],
+          image: "photo://modern minimalist corporate executive office interior warm wood glass",
+          alt: "مكتب شركات حديث بتصميم هادئ من الخشب والزجاج",
+        },
+        {
+          id: "consulting",
+          number: "04",
+          title: "الاستشارات",
+          subtitle: "جدولة الجلسات",
+          description:
+            "منصات رقمية واضحة للمكاتب الاستشارية مع شرح منظم للخدمات وحجز سلس للمكالمات.",
+          capabilities: ["حجز الجلسات", "نطاق الخدمات", "استقبال الطلبات"],
+          image: "photo://calm minimalist business strategy meeting room architectural table daylight",
+          alt: "قاعة اجتماعات استشارية هادئة ومضاءة طبيعياً",
+        },
+        {
+          id: "law",
+          number: "05",
+          title: "مكاتب المحاماة",
+          subtitle: "تصميم رصين",
+          description:
+            "مواقع متزنة وواضحة تضم مجالات الممارسة وملفات الشركاء وقنوات تواصل سرية.",
+          capabilities: ["مجالات الممارسة", "ملفات الشركاء", "استفسارات آمنة"],
+          image: "photo://refined modern law firm library interior dark wood warm architectural lighting",
+          alt: "مكتبة مكتب محاماة حديث بتصميم راقٍ وإضاءة دافئة",
+        },
+        {
+          id: "restaurants",
+          number: "06",
+          title: "المطاعم",
+          subtitle: "قوائم QR ذكية",
+          description:
+            "مواقع ضيافة غنية بالصور مع قوائم QR ذكية وحجز طاولات وطلب مباشر سلس.",
+          capabilities: ["قوائم QR ذكية", "طلب مباشر", "حجز طاولات"],
+          image: RESTAURANTS_UPLOADED_PHOTO,
+          alt: "طبق دجاج مشوي متبل مع أرز وحمص وخبز طازج وإضاءة فانوس دافئة على طاولة خشبية داكنة",
+        },
+        {
+          id: "cafes",
+          number: "07",
+          title: "المقاهي والمخابز",
+          subtitle: "القوائم والاستلام",
+          description:
+            "واجهات دافئة تجمع بين القوائم الموسمية وطلبات الاستلام وتصفح المنتجات بسهولة.",
+          capabilities: ["قائمة تفاعلية", "طلبات الاستلام", "قصة العلامة"],
+          image: "photo://specialty artisan coffee shop pour over latte ceramic cup sunlit minimalist table",
+          alt: "مقهى مختص بأكواب سيراميك وإضاءة شمس هادئة",
+        },
+        {
+          id: "retail",
+          number: "08",
+          title: "الأزياء والتجزئة",
+          subtitle: "تجارة إلكترونية راقية",
+          description:
+            "متاجر إلكترونية أنيقة مع تصفح سلس للمجموعات وخيارات المقاسات وسلة دفع ثنائية اللغة.",
+          capabilities: ["كتالوج بالخيارات", "سلة ودفع", "إدارة المخزون"],
+          image: "photo://minimalist luxury fashion boutique interior neutral linen garments natural light",
+          alt: "متجر أزياء فاخر بتصميم بسيط وإضاءة طبيعية",
+        },
+      ] as IndustryGalleryItem[],
     },
-    comparison: {
-      label: "قبل وبعد",
-      title: "الأنظمة التقليدية مقابل المنصات المخصصة.",
-      mutedTitle: "المنصات المخصصة.",
-      description: "اسحب للمقارنة بين القوالب التقليدية والمنصات المخصصة.",
-      beforeLabel: "قبل",
-      afterLabel: "بعد",
+    work: {
+      label: "أعمال مختارة",
+      title: "نماذج تفاعلية، لكل منها هويته الخاصة.",
+      description:
+        "يفتح كل نموذج كصفحة كاملة مستقلة بتصميم ولغة بصرية مخصصة لطبيعة القطاع ورحلة العميل.",
+      items: [
+        {
+          id: "real-estate",
+          number: "01",
+          brandName: "فيردانت العقارية",
+          industry: "العقارات",
+          tagline: "واجهة عقارات فاخرة",
+          description:
+            "تجربة معمارية راقية تضم فلاتر للعقارات وملفات تفصيلية وحفظ المفضلة وحجز معاينة خاصة.",
+          href: "/demos/real-estate",
+          imageSrc: REAL_ESTATE_COVER,
+          imageAlt: "معاينة نموذج فيردانت العقارية",
+          surface: "#1f2a24",
+          accent: "#c5f4a4",
+          highlights: ["تصفح متعدد", "ملف العقار", "حجز معاينة"],
+          ctaLabel: "افتح النموذج الكامل",
+        },
+        {
+          id: "cafe",
+          number: "02",
+          brandName: "كورا فيز",
+          industry: "المقاهي والمشروبات",
+          tagline: "متجر مشروبات نباتية",
+          description:
+            "متجر مشروبات هادئ وزاهٍ يضم عبوة ثلاثية الأبعاد تفاعلية وقائمة مقهى وسلة تسوق كاملة.",
+          href: "/demos/cafe",
+          imageSrc: CAFE_COVER,
+          imageAlt: "معاينة نموذج كورا فيز للمشروبات",
+          surface: "#23362e",
+          accent: "#b5f0c8",
+          highlights: ["عبوة 3D متغيرة", "قائمة المقهى", "متجر إلكتروني"],
+          ctaLabel: "افتح النموذج الكامل",
+        },
+        {
+          id: "automotive",
+          number: "03",
+          brandName: "فيلوتشي أتيليه",
+          industry: "السيارات",
+          tagline: "صالة عرض ثلاثية الأبعاد",
+          description:
+            "معرض داكن للسيارات الرياضية بإضاءة استوديو مع نفق هواء حي وتغيير الألوان ومقارنة الطرازات.",
+          href: "/demos/automotive",
+          imageSrc: AUTOMOTIVE_COVER,
+          imageAlt: "معاينة نموذج فيلوتشي أتيليه للسيارات",
+          surface: "#101216",
+          accent: "#f5f5f7",
+          highlights: ["استوديو 3D", "خيارات الطلاء", "مقارنة الطرازات"],
+          ctaLabel: "افتح النموذج الكامل",
+        },
+        {
+          id: "electronics",
+          number: "04",
+          brandName: "فيكتور أوديو",
+          industry: "متجر الإلكترونيات",
+          tagline: "متجر صوتيات وتقنية فاخر",
+          description:
+            "متجر دقيق يضم سماعة ثلاثية الأبعاد تدور مع التمرير وخمسة ألوان مؤكسدة متزامنة وقسم شراء متكامل.",
+          href: "/demos/electronics",
+          imageSrc: ELECTRONICS_COVER,
+          imageAlt: "معاينة نموذج فيكتور أوديو للصوتيات",
+          surface: "#0c0e11",
+          accent: "#c5f4a4",
+          highlights: ["دوران 3D بالتمرير", "ألوان متزامنة", "تهيئة وشراء"],
+          ctaLabel: "افتح النموذج الكامل",
+        },
+      ] as SelectedWorkItem[],
     },
-    pricing: {
-      label: "باقات المواقع",
-      title: "باقات المواقع الإلكترونية",
-      mutedTitle: "المواقع الإلكترونية",
-      description: "ثلاثة حلول مصممة لكل مرحلة من مراحل نمو أعمالك.",
+    solutions: {
+      label: "الحلول",
+      title: "قدرات مركزة مصممة لنتائج حقيقية.",
+      description:
+        "من المواقع التعريفية الراقية إلى أنظمة الطلب المتكاملة، نبني كل مشروع وفق أسلوب عملك الفعلي.",
+      ctaText: "ناقش نطاق مشروعك",
+      ctaHref: "#contact",
+      items: [
+        {
+          number: "01",
+          title: "منصات التجارة الإلكترونية",
+          headline: "متاجر ثنائية اللغة مصممة للتحويل الهادئ.",
+          description:
+            "كتالوجات مخصصة وخيارات منتجات واضحة وسلة تسوق سلسة وتجربة دفع آمنة تنسجم مع هوية علامتك.",
+          deliverables: ["كتالوجات مخصصة", "خيارات المنتجات", "دفع إلكتروني", "إدارة الطلبات"],
+        },
+        {
+          number: "02",
+          title: "أنظمة الطلب الذكية",
+          headline: "طلب سهل للمطاعم والمقاهي والتجزئة.",
+          description:
+            "قوائم QR تفاعلية وخيارات التوصيل والاستلام وحساب تلقائي وتأكيد فوري عبر واتساب.",
+          deliverables: ["قوائم QR ذكية", "توصيل واستلام", "ربط واتساب", "حساب تلقائي"],
+        },
+        {
+          number: "03",
+          title: "الحجوزات والاستفسارات",
+          headline: "جدولة منظمة دون تعقيد.",
+          description:
+            "نماذج استشارة واضحة وطلبات معاينة خاصة وتدفقات تأكيد تلقائية تناسب الأعمال عالية الثقة.",
+          deliverables: ["مسار المواعيد", "نماذج الاستفسار", "مزامنة التقويم", "نماذج ثنائية اللغة"],
+        },
+        {
+          number: "04",
+          title: "مواقع العلامات والبوابات",
+          headline: "مواقع سريعة وتحريرية تعزز الحضور.",
+          description:
+            "مواقع متعددة الصفحات وبوابات عملاء متجاوبة بخطوط دقيقة وحركة سلسة وبنية SEO واضحة.",
+          deliverables: ["توجيه UI/UX", "بناء متجاوب", "أساسيات SEO", "حركة متقنة"],
+        },
+      ] as SolutionItem[],
+    },
+    packages: {
+      label: "الباقات",
+      title: "ثلاث باقات مصممة حسب نطاق عملك.",
+      description:
+        "مخرجات واضحة بعيداً عن القوالب الجاهزة. افتح أي باقة للاطلاع على التفاصيل الكاملة.",
+      expandLabel: "عرض التفاصيل والمميزات",
+      collapseLabel: "إخفاء التفاصيل",
       items: [
         {
           number: "01",
           name: "ESSENTIAL",
           subtitle: "موقع أعمال احترافي",
-          tagline: "رسّخ حضورك الرقمي.",
-          description: "حضور رقمي راقٍ للشركات والمكاتب والمستشارين.",
+          tagline: "أسّس حضورك الرقمي.",
+          description: "حضور إلكتروني راقٍ للشركات والمكاتب والمستشارين.",
           features: [
-            "1 إلى 3 صفحات مصممة خصيصاً.",
-            "تصميم UI/UX فاخر.",
-            "حركات وانتقالات سلسة.",
-            "دعم العربية والإنجليزية.",
-            "متجاوب على جميع الأجهزة.",
-            "عرض الخدمات والأعمال.",
-            "نماذج تواصل واستفسار.",
-            "ربط واتساب والخرائط والتواصل.",
-            "تحسين SEO والسرعة الأساسية.",
+            "1–3 صفحات مصممة حسب الطلب",
+            "توجيه UI/UX مخصص",
+            "حركات وانتقالات سلسة",
+            "دعم العربية والإنجليزية",
+            "تصميم متجاوب بالكامل",
+            "عرض الخدمات والأعمال",
+            "نماذج التواصل والاستفسار",
+            "روابط واتساب والخرائط والحسابات",
+            "تحسين أساسي للسرعة ومحركات البحث",
           ],
           featured: false,
-          button: { text: "ابنِ حضورك الرقمي", href: "#contact" },
+          button: { text: "ابدأ حضورك الرقمي", href: "#contact" },
         },
         {
           number: "02",
           name: "BUSINESS",
           subtitle: "موقع تفاعلي ونظام طلب ذكي",
           tagline: "بسّط تجربة عملائك.",
-          description: "اعرض منتجاتك ونظّم طلبات عملائك بكل سهولة.",
+          description: "اعرض منتجاتك ونظّم طلبات العملاء بسهولة تامة.",
           features: [
-            "3 إلى 5 صفحات مصممة خصيصاً.",
-            "جميع مزايا باقة Essential.",
-            "كتالوج تفاعلي للمنتجات.",
-            "تصنيفات وفلاتر وخيارات.",
-            "حركات متقدمة للمنتجات.",
-            "سلة تسوق وحساب تلقائي.",
-            "جمع بيانات العملاء بشكل منظم.",
-            "خيارات التوصيل والاستلام.",
-            "نظام طلب ذكي.",
-            "ربط الطلبات عبر واتساب.",
-            "تأكيد طلب مخصص.",
+            "3–5 صفحات مصممة حسب الطلب",
+            "تشمل جميع مميزات باقة Essential",
+            "كتالوج منتجات تفاعلي",
+            "تصنيفات وفلاتر وخيارات",
+            "تفاعلات أنيقة للمنتجات",
+            "جمع بيانات العملاء",
+            "سلة تسوق وحساب تلقائي",
+            "خيارات التوصيل والاستلام",
+            "إرسال ذكي للطلبات",
+            "ربط الطلبات عبر واتساب",
+            "صفحة تأكيد طلب مخصصة",
           ],
           featured: true,
           button: { text: "بسّط أعمالك", href: "#contact" },
@@ -804,179 +832,103 @@ const HOME_COPY = {
         {
           number: "03",
           name: "SIGNATURE",
-          subtitle: "حل متكامل للتجارة الإلكترونية والأعمال الرقمية",
+          subtitle: "حل متجر إلكتروني ورقمي متكامل",
           tagline: "ارتقِ بطريقة إدارة أعمالك.",
-          description: "منظومة رقمية شاملة تربط التجربة والمبيعات والتشغيل.",
+          description: "منظومة متكاملة تربط بين التجربة والمبيعات والعمليات.",
           features: [
-            "عدد مرن من الصفحات.",
-            "جميع مزايا باقة Business.",
-            "تصميم UI/UX متقدم.",
-            "متجر إلكتروني متكامل.",
-            "بوابات دفع إلكتروني آمنة.",
-            "إدارة المخزون والطلبات والعملاء.",
-            "تقارير وتحليلات المبيعات.",
-            "إدارة الشحن والتوصيل.",
-            "إشعارات تلقائية وأكواد خصم.",
-            "لوحة تحكم وتدريب وتسليم.",
+            "هيكلة صفحات مرنة",
+            "تشمل جميع مميزات باقة Business",
+            "نظام UI/UX مخصص متقدم",
+            "حركات تفاعلية مخصصة",
+            "محرك تجارة إلكترونية متكامل",
+            "بوابات دفع إلكتروني آمنة",
+            "إدارة المخزون والطلبات والعملاء",
+            "نظرة عامة وتقارير المبيعات",
+            "إدارة الشحن والتوصيل",
+            "إشعارات تلقائية وعروض ترويجية",
+            "تسليم لوحة الإدارة وتدريب الفريق",
           ],
           featured: false,
           button: { text: "حوّل أعمالك رقمياً", href: "#contact" },
         },
-      ],
-      comparison: {
-        title: "مقارنة الباقات",
-        featureLabel: "المزايا",
-        columns: ["Essential", "Business", "Signature"],
-        rows: [
-          { feature: "تصميم موقع مخصص", values: [true, true, true] },
-          { feature: "حركات وانتقالات فاخرة", values: [true, true, true] },
-          { feature: "العربية والإنجليزية", values: [true, true, true] },
-          { feature: "تصميم متجاوب", values: [true, true, true] },
-          { feature: "تحسين محركات البحث (SEO)", values: [true, true, true] },
-          { feature: "التواصل والاستفسارات", values: [true, true, true] },
-          { feature: "كتالوج تفاعلي", values: [false, true, true] },
-          { feature: "سلة تسوق", values: [false, true, true] },
-          { feature: "نظام طلب ذكي", values: [false, true, true] },
-          { feature: "الدفع الإلكتروني", values: [false, false, true] },
-          { feature: "إدارة المخزون", values: [false, false, true] },
-          { feature: "تحليلات المبيعات", values: [false, false, true] },
-          { feature: "لوحة تحكم الأعمال", values: [false, false, true] },
-        ],
-      },
+      ] as PackagePlan[],
       closingCta: {
-        title: "كل مشروع مختلف. وموقعك الإلكتروني يجب أن يكون كذلك.",
-        description: "شاركنا أهدافك لنصمّم لك الحل الرقمي الأنسب.",
-        button: { text: "لنبنِ مشروعك معاً", href: "#contact" },
+        title: "كل عمل فريد بطبيعته. وموقعك يجب أن يكون كذلك.",
+        description: "شاركنا أهدافك لنصوغ معاً الحل الرقمي الأنسب لك.",
+        button: { text: "لنبني مشروعك معاً", href: "#contact" },
       },
     },
     process: {
-      tag: "آلية العمل",
-      title: "كيف نعمل",
-      mutedTitle: "نعمل",
-      description: "تنفيذ واضح ومنظّم من الفكرة حتى الإطلاق.",
-      items: [
+      label: "آلية العمل",
+      title: "خطوات واضحة من الفكرة إلى الإطلاق.",
+      description: "تعاون منظم وهادئ يضمن وضوح القرارات وسلاسة التسليم.",
+      steps: [
         {
-          title: "الاكتشاف والاستراتيجية",
-          description: "تحديد الأهداف والجمهور وخارطة الطريق قبل التنفيذ.",
-          ui: {
-            kind: "connect" as const,
-            variant: "stack" as const,
-            title: "المدخلات",
-            sources: [
-              { label: "الأهداف", icon: "chart" },
-              { label: "النطاق", icon: "file" },
-              { label: "المستخدمون", icon: "users" },
-            ],
-          },
+          number: "01",
+          title: "الاستكشاف والاستراتيجية",
+          description: "نحدد الجمهور والتموضع والهيكل الأساسي للموقع قبل بدء التصميم.",
         },
         {
-          title: "تصميم الواجهات وتجربة المستخدم",
-          description: "نماذج أنيقة وواجهات ثنائية اللغة سلسة.",
-          ui: {
-            kind: "ranked" as const,
-            variant: "bars" as const,
-            title: "مراحل التصميم",
-            badge: "المرحلة 2",
-            rows: [
-              { label: "الهياكل الأولية", value: 0.9 },
-              { label: "النماذج التفاعلية", value: 0.75 },
-              { label: "اللمسات البصرية", value: 0.6 },
-            ],
-          },
+          number: "02",
+          title: "تصميم UX & UI",
+          description: "تصاميم تحريرية نظيفة وتناغم طباعي ونماذج تفاعلية ثنائية اللغة.",
         },
         {
-          title: "التطوير والبرمجة",
-          description: "واجهات سريعة ومتجاوبة بخطوط وتصميم دقيق.",
-          ui: {
-            kind: "approve" as const,
-            variant: "card" as const,
-            title: "مراجعة البناء",
-            badge: "المرحلة 3",
-            tasks: ["الواجهة الأمامية", "الإعداد ثنائي اللغة", "جودة التصميم"],
-            primary: "اعتماد البناء",
-            secondary: "مراجعة",
-          },
+          number: "03",
+          title: "تطوير الواجهة",
+          description: "واجهات سريعة ومتجاوبة بحركة دقيقة وكود منظم سهل الوصول.",
         },
         {
-          title: "الحلول الذكية",
-          description: "أنظمة طلب ونماذج تفاعلية وأدوات عرض متقدمة.",
-          ui: {
-            kind: "connect" as const,
-            variant: "flow" as const,
-            sources: [
-              { label: "الكتالوج", icon: "folder" },
-              { label: "الاستفسارات", icon: "mail" },
-              { label: "الجدولة", icon: "calendar" },
-            ],
-          },
+          number: "04",
+          title: "الأنظمة الذكية",
+          description: "مسارات طلب وكتالوجات وأدوات حجز واستفسار مصممة لفريقك.",
         },
         {
-          title: "فحص الأداء والجودة",
-          description: "اختبار السرعة والجوال ودقة اللغتين قبل الإطلاق.",
-          ui: {
-            kind: "ranked" as const,
-            variant: "list" as const,
-            title: "اختبارات الجودة",
-            badge: "المرحلة 5",
-            rows: [
-              { label: "اختبار السرعة", value: 0.95 },
-              { label: "تجربة الجوال", value: 0.85 },
-              { label: "فحص ثنائي اللغة", value: 0.7 },
-            ],
-          },
+          number: "05",
+          title: "فحص الجودة واللغتين",
+          description: "اختبار دقيق على شاشات الجوال وفي وضعي العربية RTL والإنجليزية LTR.",
         },
         {
+          number: "06",
           title: "الإطلاق والدعم",
-          description: "إطلاق سلس وتحسين مستمر لأعمالك حول العالم.",
-          ui: {
-            kind: "approve" as const,
-            variant: "checklist" as const,
-            title: "جاهزية الإطلاق",
-            badge: "المرحلة 6",
-            tasks: ["ربط النطاق", "الفحص النهائي", "إطلاق الموقع"],
-            primary: "إطلاق الموقع",
-            secondary: "معاينة",
-          },
+          description: "إطلاق سلس مع إرشادات التسليم وتحسين مستمر مع نمو علامتك.",
         },
-      ],
+      ] as ProcessStep[],
     },
     faq: {
-      label: "لديك سؤال؟",
+      label: "الأسئلة الشائعة",
       title: "إجابات واضحة قبل الإطلاق.",
-      mutedTitle: "قبل الإطلاق.",
-      description: "أبرز المعلومات حول آلية العمل والمنصات ومدة التنفيذ.",
+      description: "أهم التفاصيل حول آلية العمل والمنصات ومدة التنفيذ.",
       items: [
-        { question: "أين تقدمون خدماتكم؟", answer: "نتعاون مع العلامات التجارية حول العالم." },
-        { question: "هل تدعمون المواقع ثنائية اللغة؟", answer: "نعم، جميع المنصات تدعم العربية والإنجليزية." },
+        { question: "أين تقدمون خدماتكم؟", answer: "نتعاون مع العلامات التجارية والشركات حول العالم." },
+        { question: "هل تدعمون المواقع ثنائية اللغة؟", answer: "نعم، تُبنى جميع المنصات لدعم العربية والإنجليزية بسلاسة." },
         {
           question: "ما الحلول التي تقدمونها؟",
-          answer: "مواقع مخصصة، متاجر إلكترونية، أنظمة طلب ذكية، وحلول دفع.",
+          answer: "مواقع مخصصة، متاجر إلكترونية، أنظمة طلب ذكية، وربط بوابات الدفع.",
         },
         {
           question: "كم يستغرق تنفيذ المشروع؟",
-          answer: "عادةً من 4 إلى 8 أسابيع حسب نطاق العمل.",
+          answer: "عادةً من 4 إلى 8 أسابيع حسب نطاق العمل والمميزات.",
         },
         {
           question: "هل تدعمون بوابات الدفع الإلكتروني؟",
-          answer: "نعم، نربط بوابات دفع عالمية وإقليمية آمنة.",
+          answer: "نعم، نربط بوابات دفع عالمية وإقليمية آمنة تناسب سوقك.",
         },
         {
           question: "كيف نبدأ؟",
-          answer: "أرسل استفسارك لحجز مكالمة استراتيجية سريعة.",
+          answer: "أرسل استفسارك أدناه لحجز مكالمة استراتيجية سريعة.",
         },
       ],
       contactCard: {
-        title: "تحتاج مساعدة؟",
-        description: "تحدث مباشرة مع فريقنا.",
-        button: { text: "تواصل مع الدعم", href: "#contact" },
-        imageSrc: "https://img.b2bpic.net/free-photo/customer-service-representative_23-2151933144.jpg",
-        imageAlt: "Customer service representative",
+        title: "تحتاج إلى إجابة مباشرة؟",
+        description: "تحدث مع فريق الاستوديو حول مشروعك.",
+        button: { text: "تواصل مع R Business", href: "#contact" },
       },
     },
     contact: {
-      tag: "ابدأ اليوم",
-      title: "تواصل مع R Business",
-      mutedTitle: "R Business",
+      tag: "تواصل معنا",
+      title: "ابدأ محادثة مع R Business.",
+      description: "شاركنا لمحة موجزة عن مشروعك وسنرد عليك سريعاً بخطوات واضحة.",
       companyLabel: "اسم الشركة / النشاط التجاري",
       emailLabel: "البريد الإلكتروني للعمل",
       whatsappLabel: "رقم الواتساب",
@@ -985,8 +937,8 @@ const HOME_COPY = {
       websiteLabel: "رابط الموقع الإلكتروني",
       optionalText: "اختياري",
       messageLabel: "نطاق المشروع",
-      submitText: "ابدأ المشروع",
-      note: "نرد خلال ساعتين",
+      submitText: "إرسال الاستفسار",
+      note: "تعاون عالمي مع عملائنا",
       successText: "تم إرسال الاستفسار بنجاح",
       sendingText: "جارٍ إرسال الاستفسار...",
       errorText: "تعذر الإرسال، يرجى المحاولة مرة أخرى",
@@ -1014,413 +966,110 @@ const HOME_COPY = {
   },
 } as const;
 
-const HERO_WALL_ITEMS = [
-  {
-    imageSrc: "https://img.b2bpic.net/free-photo/ebook-reader-isolated-white-background-being-held-by-male-hand_58702-6385.jpg",
-    imageAlt: "Ebook reader over isolated white background being held by a male hand",
-  },
-  {
-    imageSrc: "https://img.b2bpic.net/free-photo/still-life-wireless-cyberpunk-headphones_23-2151072195.jpg",
-    imageAlt: "Still life of wireless cyberpunk headphones",
-  },
-  {
-    imageSrc: "https://img.b2bpic.net/free-photo/smiling-young-woman-with-headphones-outdoor_624325-1848.jpg",
-    imageAlt: "smiling young woman with headphones outdoor",
-  },
-  {
-    imageSrc: "https://img.b2bpic.net/free-photo/customer-office-shopping-urban-abstract_1203-6481.jpg",
-    imageAlt: "customer office shopping urban abstract",
-  },
-  {
-    imageSrc: "https://img.b2bpic.net/free-photo/glass-cup-coffee-latte-piece-fabric-pampas-grass-blue-background_114579-74480.jpg",
-    imageAlt: "Glass cup of coffee latte on piece of fabric next to pampas grass , on the blue background.",
-  },
-  {
-    imageSrc: "https://img.b2bpic.net/free-photo/emotional-portrait-man-with-beard-wearing-virtual-reality-glasses-studio-pink-orange-background_343596-4656.jpg",
-    imageAlt: "Emotional portrait of a man with a beard wearing virtual reality glasses in the studio on a pink orange background",
-  },
-  {
-    imageSrc: "https://storage.googleapis.com/webild/users/user_3O479PwAKCuEZNArBASw1gFojtp/uploaded-1798459999535-wvgued6z.png",
-    imageAlt: "Hospitality and restaurant smart ordering preview",
-  },
-  {
-    imageSrc: "https://img.b2bpic.net/free-photo/composition-tablet-starfish-cocktail-headphones-plant-leaves_23-2148182531.jpg",
-    imageAlt: "Composition of tablet starfish cocktail headphones and plant leaves",
-  },
-  {
-    imageSrc: "https://img.b2bpic.net/free-photo/team-technicians-working-server-farm-using-laptops-analyze-data_482257-125909.jpg",
-    imageAlt: "Team of technicians working in server farm using laptops to analyze data",
-  },
-  {
-    imageSrc: "https://img.b2bpic.net/free-photo/colorful-light-prisms-reflection_23-2148898145.jpg",
-    imageAlt: "Colorful light prisms reflection",
-  },
-  {
-    imageSrc: "https://img.b2bpic.net/free-photo/female-holding-smartphone-with-lighting-control-application_482257-8728.jpg",
-    imageAlt: "Female holding smartphone with lighting control application",
-  },
-  {
-    imageSrc: "https://img.b2bpic.net/free-photo/teleworker-home-office-editing-documents-mockup-laptop_482257-121888.jpg",
-    imageAlt: "Teleworker in home office editing documents on mockup laptop",
-  },
-];
-
-const WORK_REEL_COPY = {
-  en: {
-    tag: "Work Reel",
-    title: "Craft in motion across every screen.",
-    mutedTitle: "every screen.",
-    description:
-      "A closer look at how R Business turns brand ambition into bespoke web experiences, e-commerce storefronts, and connected digital systems.",
-    reelBadge: "2026 Studio Reel",
-    playLabel: "Play",
-    pauseLabel: "Pause",
-    muteLabel: "Mute",
-    unmuteLabel: "Unmute",
-    ctaButton: { text: "Explore live demos", href: "#integrations" },
-    chapters: [
-      {
-        index: "01",
-        label: "Brand & Direction",
-        title: "Strategic identity built for digital trust",
-        caption: "From positioning and typography to luminous visual systems that stand out in crowded markets.",
-        duration: "0:18",
-        posterSrc: "https://img.b2bpic.net/free-photo/low-angle-photography-grey-concrete-building_250224-362.jpg",
-        posterAlt: "Architecture and brand direction showcase",
-      },
-      {
-        index: "02",
-        label: "Web Experiences",
-        title: "Bespoke sites engineered to convert",
-        caption: "High-speed responsive websites pairing editorial craft with intuitive user journeys.",
-        duration: "0:34",
-        posterSrc: "https://img.b2bpic.net/free-photo/luxurious-modern-villa-nestled-mountain-gorge_23-2152008244.jpg",
-        posterAlt: "Luxury villa web experience preview",
-      },
-      {
-        index: "03",
-        label: "Smart Systems",
-        title: "Ordering, booking, and client portals",
-        caption: "Custom workflows that streamline operations across hospitality, retail, and enterprise teams.",
-        duration: "0:52",
-        posterSrc: "https://img.b2bpic.net/free-photo/modern-minimalist-office_23-2151958901.jpg",
-        posterAlt: "Smart business portal system preview",
-      },
-      {
-        index: "04",
-        label: "Launch & Scale",
-        title: "Continuous polish after day one",
-        caption: "Performance tuning, bilingual localization, and ongoing support as your business grows.",
-        duration: "1:08",
-        posterSrc: "https://img.b2bpic.net/free-photo/abstract-store-with-futuristic-concept_23-2150861874.jpg",
-        posterAlt: "Futuristic digital storefront preview",
-      },
-    ],
-  },
-  ar: {
-    tag: "عرض الأعمال",
-    title: "الإبداع في حركة على كل شاشة.",
-    mutedTitle: "على كل شاشة.",
-    description:
-      "نظرة عن قرب على كيفية تحويل R Business لطموح العلامات التجارية إلى تجارب رقمية غامرة ومتاجر إلكترونية وأنظمة متكاملة.",
-    reelBadge: "عرض استوديو 2026",
-    playLabel: "تشغيل",
-    pauseLabel: "إيقاف",
-    muteLabel: "كتم",
-    unmuteLabel: "تفعيل الصوت",
-    ctaButton: { text: "استكشف النماذج الحية", href: "#integrations" },
-    chapters: [
-      {
-        index: "01",
-        label: "الهوية والتوجيه",
-        title: "هوية استراتيجية تبني الثقة الرقمية",
-        caption: "من التموضع والخطوط إلى أنظمة بصرية متماسكة تمنح علامتك حضوراً استثنائياً.",
-        duration: "0:18",
-        posterSrc: "https://img.b2bpic.net/free-photo/low-angle-photography-grey-concrete-building_250224-362.jpg",
-        posterAlt: "معاينة الهوية والتوجه الإبداعي",
-      },
-      {
-        index: "02",
-        label: "تجارب الويب",
-        title: "مواقع مخصصة مصممة للتحويل",
-        caption: "مواقع فائقة السرعة ومتجاوبة تجمع بين الجمال التحريري وسهولة الاستخدام.",
-        duration: "0:34",
-        posterSrc: "https://img.b2bpic.net/free-photo/luxurious-modern-villa-nestled-mountain-gorge_23-2152008244.jpg",
-        posterAlt: "معاينة منصة عقارية فاخرة",
-      },
-      {
-        index: "03",
-        label: "الأنظمة الذكية",
-        title: "أنظمة طلب وحجز وبوابات عملاء",
-        caption: "مسارات عمل رقمية تبسّط العمليات في الضيافة والتجزئة والشركات.",
-        duration: "0:52",
-        posterSrc: "https://img.b2bpic.net/free-photo/modern-minimalist-office_23-2151958901.jpg",
-        posterAlt: "معاينة نظام أعمال ذكي",
-      },
-      {
-        index: "04",
-        label: "الإطلاق والنمو",
-        title: "تطوير مستمر بعد اليوم الأول",
-        caption: "تحسين الأداء ودعم اللغتين العربية والإنجليزية ومرافقة نمو مشروعك باستمرار.",
-        duration: "1:08",
-        posterSrc: "https://img.b2bpic.net/free-photo/abstract-store-with-futuristic-concept_23-2150861874.jpg",
-        posterAlt: "معاينة متجر رقمي متطور",
-      },
-    ],
-  },
-} as const;
-
-const TESTIMONIALS_COPY = {
-  en: {
-    tag: "Client Quotes",
-    title: "Trusted by ambitious founders & teams.",
-    mutedTitle: "founders & teams.",
-    description:
-      "Words from partners we collaborate with across real estate, hospitality, automotive, and digital commerce.",
-    summary: "Ready to elevate your digital presence?",
-    summaryHighlight: "Start your project with R Business.",
-    linkLabel: "Book a consultation →",
-    linkHref: "#contact",
-    prevLabel: "Previous quote",
-    nextLabel: "Next quote",
-    items: [
-      {
-        quote:
-          "R Business reshaped how clients experience our brand online. The new site feels sharper, faster, and turned casual visitors into qualified inquiries from the first week.",
-        name: "Tariq Al-Harthi",
-      },
-      {
-        quote:
-          "Their attention to both bilingual typography and real business workflows made the entire launch effortless.",
-        name: "Layla Mansour",
-      },
-      {
-        quote:
-          "We asked for a digital showroom that matched the precision of our vehicles. They delivered an interactive experience that exceeded every expectation across desktop and mobile.",
-        name: "Omar Haddad",
-      },
-      {
-        quote:
-          "Clear communication, thoughtful design decisions, and zero clutter — our customers immediately noticed the upgrade.",
-        name: "Noura Al-Kindi",
-      },
-    ],
-  },
-  ar: {
-    tag: "آراء العملاء",
-    title: "شراكات يثق بها المؤسسون والفرق الطموحة.",
-    mutedTitle: "المؤسسون والفرق الطموحة.",
-    description:
-      "كلمات من شركائنا في قطاعات العقارات والضيافة والسيارات والتجارة الرقمية.",
-    summary: "هل أنت مستعد للارتقاء بحضورك الرقمي؟",
-    summaryHighlight: "ابدأ مشروعك مع R Business.",
-    linkLabel: "احجز استشارة ←",
-    linkHref: "#contact",
-    prevLabel: "الاقتباس السابق",
-    nextLabel: "الاقتباس التالي",
-    items: [
-      {
-        quote:
-          "أعادت R Business صياغة طريقة تفاعل عملائنا مع علامتنا عبر الإنترنت. أصبح الموقع أسرع وأكثر فخامة، وحوّل الزيارات إلى استفسارات فعلية منذ الأسبوع الأول.",
-        name: "طارق الحارثي",
-      },
-      {
-        quote:
-          "اهتمامهم بالتصميم ثنائي اللغة وبساطة تدفق العمل جعل إطلاق المتجر تجربة سلسة للغاية.",
-        name: "ليلى منصور",
-      },
-      {
-        quote:
-          "طلبنا صالة عرض رقمية تعكس دقة سياراتنا، فقدموا لنا تجربة تفاعلية تجاوزت كل التوقعات على الحاسوب والهاتف.",
-        name: "عمر حداد",
-      },
-      {
-        quote:
-          "تواصل واضح وقرارات تصميم مدروسة دون أي تعقيد — لاحظ عملاؤنا الفرق فور الإطلاق.",
-        name: "نورة الكندي",
-      },
-    ],
-  },
-} as const;
-
 export default function HomePage() {
   const { locale } = useLocale();
+  const { hash } = useLocation();
   const c = HOME_COPY[locale];
-  const reel = WORK_REEL_COPY[locale];
-  const testimonials = TESTIMONIALS_COPY[locale];
-  const dashboard = locale === "ar" ? STUDIO_DASHBOARD_AR : STUDIO_DASHBOARD_EN;
-  const serviceItems = locale === "ar" ? SERVICE_ITEMS_AR : SERVICE_ITEMS_EN;
+
+  useEffect(() => {
+    if (!hash) return;
+    const target = document.getElementById(hash.slice(1));
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }, [hash]);
 
   return (
     <>
-      <div id="hero" data-webild-section="Hero3DWall" data-webild-section-id="Hero3DWall-1" data-section="hero">
-        <Hero3DWall
-          key={`hero-${locale}`}
-          brand="R Business"
-          logoMarkSrc={R_BUSINESS_LOGO_MARK}
-          tag={c.hero.tag}
+      <div id="hero" data-webild-section="EditorialHero" data-section="hero">
+        <EditorialHero
+          studioCaption={c.hero.studioCaption}
           title={c.hero.title}
-          mutedTitle={c.hero.mutedTitle}
+          titleSecondLine={c.hero.titleSecondLine}
           description={c.hero.description}
           primaryButton={c.hero.primaryButton}
           secondaryButton={c.hero.secondaryButton}
-          scrollHint={locale === "ar" ? "شاهد عرض الأعمال" : "Watch our work reel"}
-          wallItems={HERO_WALL_ITEMS}
+          mockups={[...c.hero.mockups]}
         />
       </div>
 
-      <div id="reel" data-webild-section="WorkReelSection" data-webild-section-id="WorkReelSection-1" data-section="reel">
-        <WorkReelSection
-          tag={reel.tag}
-          title={reel.title}
-          mutedTitle={reel.mutedTitle}
-          description={reel.description}
-          reelBadge={reel.reelBadge}
-          playLabel={reel.playLabel}
-          pauseLabel={reel.pauseLabel}
-          muteLabel={reel.muteLabel}
-          unmuteLabel={reel.unmuteLabel}
-          ctaButton={reel.ctaButton}
-          chapters={reel.chapters.map((chapter) => ({ ...chapter }))}
+      <div id="about" data-webild-section="AboutStudioSection" data-section="about">
+        <AboutStudioSection
+          label={c.about.label}
+          title={c.about.title}
+          statement={c.about.statement}
+          logoMarkSrc={R_BUSINESS_LOGO_MARK}
+          principles={[...c.about.principles]}
         />
       </div>
 
-      <div id="integrations" data-webild-section="InteractiveDemosSection" data-webild-section-id="InteractiveDemosSection-1" data-section="integrations">
-        <InteractiveDemosSection
-          locale={locale}
-          label={c.integrations.label}
-          title={c.integrations.title}
-          mutedTitle={c.integrations.mutedTitle}
-          description={c.integrations.description}
-          button={c.integrations.button}
+      <div id="industries" data-webild-section="IndustryLiquidGallery" data-section="industries">
+        <IndustryLiquidGallery
+          label={c.industries.label}
+          title={c.industries.title}
+          description={c.industries.description}
+          prevLabel={c.industries.prevLabel}
+          nextLabel={c.industries.nextLabel}
+          items={c.industries.items}
         />
       </div>
 
-      <div id="industries-carousel" data-webild-section="LiquidGlassCarousel" data-webild-section-id="LiquidGlassCarousel-1" data-section="industries-carousel">
-        <LiquidGlassCarousel
-          label={INDUSTRY_CAROUSEL_COPY[locale].label}
-          title={INDUSTRY_CAROUSEL_COPY[locale].title}
-          mutedTitle={INDUSTRY_CAROUSEL_COPY[locale].mutedTitle}
-          description={INDUSTRY_CAROUSEL_COPY[locale].description}
-          prevLabel={INDUSTRY_CAROUSEL_COPY[locale].prevLabel}
-          nextLabel={INDUSTRY_CAROUSEL_COPY[locale].nextLabel}
-          items={INDUSTRY_CAROUSEL_COPY[locale].items}
+      <div id="work" data-webild-section="SelectedWorkSection" data-section="work">
+        <SelectedWorkSection
+          label={c.work.label}
+          title={c.work.title}
+          description={c.work.description}
+          items={c.work.items}
         />
       </div>
 
-      <div id="features" data-webild-section="LaptopScroll" data-webild-section-id="LaptopScroll-1" data-section="features">
-        <LaptopScroll
-          label={c.laptop.label}
-          title={c.laptop.title}
-          mutedTitle={c.laptop.mutedTitle}
-          description={c.laptop.description}
-          dashboard={dashboard}
+      <div id="services" data-webild-section="SolutionsEditorialSection" data-section="services">
+        <SolutionsEditorialSection
+          label={c.solutions.label}
+          title={c.solutions.title}
+          description={c.solutions.description}
+          ctaText={c.solutions.ctaText}
+          ctaHref={c.solutions.ctaHref}
+          items={c.solutions.items}
         />
       </div>
 
-      <div id="services" data-webild-section="FeaturesFluidUseCases" data-webild-section-id="FeaturesFluidUseCases-1" data-section="services">
-        <FeaturesFluidUseCases
-          label={c.services.label}
-          variant="metrics"
-          title={c.services.title}
-          mutedTitle={c.services.mutedTitle}
-          description={c.services.description}
-          items={serviceItems}
+      <div id="pricing" data-webild-section="PackagesEditorialSection" data-section="pricing">
+        <PackagesEditorialSection
+          label={c.packages.label}
+          title={c.packages.title}
+          description={c.packages.description}
+          expandLabel={c.packages.expandLabel}
+          collapseLabel={c.packages.collapseLabel}
+          items={c.packages.items}
+          closingCta={c.packages.closingCta}
         />
       </div>
 
-      <div id="services-comparison" data-webild-section="BeforeAfterSplitSlider" data-webild-section-id="BeforeAfterSplitSlider-1" data-section="services-comparison">
-        <ServicesBeforeAfterSection
-          label={c.comparison.label}
-          title={c.comparison.title}
-          mutedTitle={c.comparison.mutedTitle}
-          description={c.comparison.description}
-          beforeLabel={c.comparison.beforeLabel}
-          afterLabel={c.comparison.afterLabel}
-          items={serviceItems}
-        />
-      </div>
-
-      <div id="pricing" data-webild-section="PricingFluidPlans" data-webild-section-id="PricingFluidPlans-1" data-section="pricing">
-        <PricingFluidPlans
-          label={c.pricing.label}
-          title={c.pricing.title}
-          mutedTitle={c.pricing.mutedTitle}
-          description={c.pricing.description}
-          items={c.pricing.items.map((item) => ({
-            number: item.number,
-            name: item.name,
-            subtitle: item.subtitle,
-            tagline: item.tagline,
-            description: item.description,
-            features: [...item.features],
-            featured: item.featured,
-            button: item.button,
-          }))}
-          comparison={{
-            title: c.pricing.comparison.title,
-            featureLabel: c.pricing.comparison.featureLabel,
-            columns: [...c.pricing.comparison.columns],
-            rows: c.pricing.comparison.rows.map((row) => ({
-              feature: row.feature,
-              values: [...row.values],
-            })),
-          }}
-          closingCta={c.pricing.closingCta}
-        />
-      </div>
-
-      <div id="process" data-webild-section="ProcessFluidSteps" data-webild-section-id="ProcessFluidSteps-1" data-section="process">
-        <ProcessFluidSteps
-          tag={c.process.tag}
+      <div id="process" data-webild-section="ProcessEditorialSection" data-section="process">
+        <ProcessEditorialSection
+          label={c.process.label}
           title={c.process.title}
-          mutedTitle={c.process.mutedTitle}
           description={c.process.description}
-          items={c.process.items.map((step) => ({
-            ...step,
-            ui:
-              step.ui.kind === "connect"
-                ? { ...step.ui, sources: [...step.ui.sources] }
-                : step.ui.kind === "ranked"
-                  ? { ...step.ui, rows: [...step.ui.rows] }
-                  : { ...step.ui, tasks: [...step.ui.tasks] },
-          }))}
+          steps={c.process.steps}
         />
       </div>
 
-      <div id="testimonials" data-webild-section="TestimonialsQuoteSection" data-webild-section-id="TestimonialsQuoteSection-1" data-section="testimonials">
-        <TestimonialsQuoteSection
-          key={`testimonials-${locale}`}
-          tag={testimonials.tag}
-          title={testimonials.title}
-          mutedTitle={testimonials.mutedTitle}
-          description={testimonials.description}
-          summary={testimonials.summary}
-          summaryHighlight={testimonials.summaryHighlight}
-          linkLabel={testimonials.linkLabel}
-          linkHref={testimonials.linkHref}
-          prevLabel={testimonials.prevLabel}
-          nextLabel={testimonials.nextLabel}
-          items={testimonials.items.map((item) => ({ ...item }))}
-        />
-      </div>
-
-      <div id="faq" data-webild-section="FaqStickyAccordion" data-webild-section-id="FaqStickyAccordion-1" data-section="faq">
+      <div id="faq" data-webild-section="FaqStickyAccordion" data-section="faq">
         <FaqStickyAccordion
           label={c.faq.label}
           title={c.faq.title}
-          mutedTitle={c.faq.mutedTitle}
           description={c.faq.description}
           items={[...c.faq.items]}
           contactCard={c.faq.contactCard}
         />
       </div>
 
-      <div id="contact" data-webild-section="ContactFluidForm" data-webild-section-id="ContactFluidForm-1" data-section="contact">
+      <div id="contact" data-webild-section="ContactFluidForm" data-section="contact">
         <ContactFluidForm
           tag={c.contact.tag}
           title={c.contact.title}
-          mutedTitle={c.contact.mutedTitle}
+          description={c.contact.description}
           companyLabel={c.contact.companyLabel}
           emailLabel={c.contact.emailLabel}
           whatsappLabel={c.contact.whatsappLabel}
@@ -1430,24 +1079,6 @@ export default function HomePage() {
           optionalText={c.contact.optionalText}
           messageLabel={c.contact.messageLabel}
           submitText={c.contact.submitText}
-          variant="reply"
-          avatars={[
-            {
-              imageSrc: "https://img.b2bpic.net/free-photo/young-business-typing-netbook-keyboard-listening-music_8353-5973.jpg",
-              imageAlt: "Young business typing on the netbook keyboard and listening the music.",
-              initials: "JH",
-            },
-            {
-              imageSrc: "https://img.b2bpic.net/free-photo/couple-watching-movie-streaming-service_23-2149026153.jpg",
-              imageAlt: "Couple watching a movie on streaming service",
-              initials: "MP",
-            },
-            {
-              imageSrc: "https://img.b2bpic.net/free-photo/office-desk-with-computer-screen_23-2148821885.jpg",
-              imageAlt: "Office desk with computer screen",
-              initials: "PK",
-            },
-          ]}
           note={c.contact.note}
           contactInfo={c.contact.info}
           successText={c.contact.successText}

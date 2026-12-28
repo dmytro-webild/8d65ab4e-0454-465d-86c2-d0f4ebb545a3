@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Montserrat:wght@400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap");
 @import "tailwindcss";
 @import "./styles/animations.css";
 @import "./styles/masks.css";
@@ -9,61 +9,61 @@
 
 /* webild:theme-ai */
 :root {
-  /* Approved R Business dark immersive palette */
-  --primary-cta: #c5f4a4;          /* Signature Lime */
-  --primary-cta-text: #08110c;     /* Deep Obsidian on Lime */
+  /* R Business refined editorial palette */
+  --primary-cta: #142820;          /* Forest Green */
+  --primary-cta-text: #f5f4ef;     /* Soft Ivory on Forest Green */
   --secondary-cta: #c5f4a4;        /* Signature Lime */
-  --secondary-cta-text: #08110c;   /* Deep Obsidian on Lime */
-  --background-accent: #0b1611;    /* Deep Forest Surface */
+  --secondary-cta-text: #142820;   /* Forest Green on Lime */
+  --background-accent: #ecebe4;    /* Subtle Warm Ivory Surface */
 
-  --background: #060b08;           /* Obsidian Forest */
-  --foreground: #f2f5ef;           /* Soft Ivory Ink */
-  --card: #0c1611;                 /* Elevated Dark Forest Card */
-  --card-foreground: var(--foreground);
-  --popover: #0f1c16;
-  --popover-foreground: var(--foreground);
+  --background: #f5f4ef;           /* Soft Ivory (dominant) */
+  --foreground: #142820;           /* Forest Green Ink */
+  --card: #faf9f5;                 /* Elevated Soft Ivory Card */
+  --card-foreground: #142820;
+  --popover: #faf9f5;
+  --popover-foreground: #142820;
   --primary: var(--primary-cta);
   --primary-foreground: var(--primary-cta-text);
   --secondary: var(--secondary-cta);
   --secondary-foreground: var(--secondary-cta-text);
-  --muted: #112018;                /* Dark Forest Muted Surface */
-  --muted-foreground: #94ada1;     /* Readable Sage Muted Ink */
-  --accent: #1d573d;               /* Rich Emerald Glow (FluidPanel) */
-  --accent-foreground: #f2f5ef;    /* Soft Ivory */
-  --deep: #0b1611;                 /* Deep Forest Green (dark surface token) */
-  --deep-foreground: #c5f4a4;      /* Signature Lime */
-  --brand-amber: #ffc66d;          /* Soft Amber (illustrations) */
-  --brand-sky: #6cb9f3;            /* Sky Blue (illustrations) */
-  --destructive: #d9534f;
+  --muted: #eae8e0;                /* Warm Muted Ivory */
+  --muted-foreground: #506158;     /* Readable Forest Sage Ink */
+  --accent: #c5f4a4;               /* Signature Lime Accent */
+  --accent-foreground: #142820;
+  --deep: #142820;                 /* Forest Green (contrasting sections) */
+  --deep-foreground: #f5f4ef;      /* Soft Ivory on Forest Green */
+  --deep-muted: #b6c5bc;           /* Muted Ivory/Sage on Forest Green */
+  --deep-border: rgba(245, 244, 239, 0.14);
+  --destructive: #c44536;
   --destructive-foreground: #ffffff;
-  --border: rgba(197, 244, 164, 0.14);
-  --input: rgba(197, 244, 164, 0.22);
-  --ring: #c5f4a4;
+  --border: rgba(20, 40, 32, 0.12);
+  --input: rgba(20, 40, 32, 0.18);
+  --ring: #142820;
 
-  /* Typography — English (Manrope) with Montserrat Arabic fallback */
-  --font-heading: "Manrope", "Montserrat Arabic", "IBM Plex Sans Arabic", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-body: "Manrope", "Montserrat Arabic", "IBM Plex Sans Arabic", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-label: "Manrope", "Montserrat Arabic", "IBM Plex Sans Arabic", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-accent: "Manrope", "Montserrat Arabic", "IBM Plex Sans Arabic", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --heading-weight: 800;
+  /* Typography — Manrope (English) */
+  --font-heading: "Manrope", "IBM Plex Sans Arabic", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-body: "Manrope", "IBM Plex Sans Arabic", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-label: "Manrope", "IBM Plex Sans Arabic", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-accent: "Manrope", "IBM Plex Sans Arabic", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --heading-weight: 700;
   --heading-tracking: -0.035em;
-  --heading-leading: 1.05;
-  --text-display: clamp(2.85rem, 1.9rem + 3.8vw, 5.25rem);
-  --text-h1: clamp(2.125rem, 1.55rem + 2.3vw, 3.75rem);
-  --text-h2: clamp(1.5rem, 1.28rem + 0.95vw, 2.25rem);
+  --heading-leading: 1.04;
+  --text-display: clamp(2.85rem, 1.85rem + 4vw, 5.4rem);
+  --text-h1: clamp(2.125rem, 1.5rem + 2.4vw, 3.65rem);
+  --text-h2: clamp(1.5rem, 1.25rem + 1vw, 2.25rem);
   --text-h3: clamp(1.125rem, 1.06rem + 0.3vw, 1.375rem);
-  --text-body-lg: clamp(1rem, 0.96rem + 0.22vw, 1.125rem);
-  --text-body: 0.9375rem;
+  --text-body-lg: clamp(1.02rem, 0.96rem + 0.24vw, 1.18rem);
+  --text-body: 0.95rem;
   --text-small: 0.875rem;
   --text-label: 0.8125rem;
-  --label-tracking: 0em;
+  --label-tracking: 0.01em;
   --label-case: none;
 
-  --gutter: clamp(1rem, 0.4rem + 2.4vw, 2.75rem);
+  --gutter: clamp(1.15rem, 0.5rem + 2.6vw, 3.25rem);
   --max-w: 1320px;
   --container: min(100% - 2 * var(--gutter), var(--max-w));
-  --section-space: clamp(5rem, 3.8rem + 4.4vw, 8.75rem);
-  --gap: clamp(0.875rem, 0.65rem + 0.55vw, 1.25rem);
+  --section-space: clamp(5rem, 3.75rem + 4.8vw, 9rem);
+  --gap: clamp(1rem, 0.7rem + 0.8vw, 1.75rem);
   --grid-columns: 12;
 
   --radius: 0.875rem;
@@ -73,72 +73,22 @@
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --dur-fast: 0.28s;
-  --dur-base: 0.65s;
-  --dur-slow: 1.05s;
+  --dur-fast: 0.26s;
+  --dur-base: 0.6s;
+  --dur-slow: 0.95s;
   --reveal-distance: 1.5rem;
 }
 
-@font-face {
-  font-family: "Montserrat Arabic";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src:
-    url("https://cdn.jsdelivr.net/gh/typeagm/Montserrat-Arabic@master/fonts/WEB/Montserrat-Arabic-Regular.woff2") format("woff2"),
-    url("https://cdn.jsdelivr.net/gh/typeagm/Montserrat-Arabic@master/fonts/WEB/Montserrat-Arabic-Regular.woff") format("woff");
-}
-
-@font-face {
-  font-family: "Montserrat Arabic";
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src:
-    url("https://cdn.jsdelivr.net/gh/typeagm/Montserrat-Arabic@master/fonts/WEB/Montserrat-Arabic-Medium.woff2") format("woff2"),
-    url("https://cdn.jsdelivr.net/gh/typeagm/Montserrat-Arabic@master/fonts/WEB/Montserrat-Arabic-Medium.woff") format("woff");
-}
-
-@font-face {
-  font-family: "Montserrat Arabic";
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src:
-    url("https://cdn.jsdelivr.net/gh/typeagm/Montserrat-Arabic@master/fonts/WEB/Montserrat-Arabic-SemiBold.woff2") format("woff2"),
-    url("https://cdn.jsdelivr.net/gh/typeagm/Montserrat-Arabic@master/fonts/WEB/Montserrat-Arabic-SemiBold.woff") format("woff");
-}
-
-@font-face {
-  font-family: "Montserrat Arabic";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src:
-    url("https://cdn.jsdelivr.net/gh/typeagm/Montserrat-Arabic@master/fonts/WEB/Montserrat-Arabic-Bold.woff2") format("woff2"),
-    url("https://cdn.jsdelivr.net/gh/typeagm/Montserrat-Arabic@master/fonts/WEB/Montserrat-Arabic-Bold.woff") format("woff");
-}
-
-@font-face {
-  font-family: "Montserrat Arabic";
-  font-style: normal;
-  font-weight: 800;
-  font-display: swap;
-  src:
-    url("https://cdn.jsdelivr.net/gh/typeagm/Montserrat-Arabic@master/fonts/WEB/Montserrat-Arabic-ExtraBold.woff2") format("woff2"),
-    url("https://cdn.jsdelivr.net/gh/typeagm/Montserrat-Arabic@master/fonts/WEB/Montserrat-Arabic-ExtraBold.woff") format("woff");
-}
-
-/* Typography — Arabic (Montserrat Arabic) */
+/* Typography — IBM Plex Sans Arabic (Arabic) */
 html[dir="rtl"],
 html[lang="ar"] {
-  --font-heading: "Montserrat Arabic", "Montserrat", "IBM Plex Sans Arabic", "Manrope", "Helvetica Neue", Arial, sans-serif;
-  --font-body: "Montserrat Arabic", "Montserrat", "IBM Plex Sans Arabic", "Manrope", "Helvetica Neue", Arial, sans-serif;
-  --font-label: "Montserrat Arabic", "Montserrat", "IBM Plex Sans Arabic", "Manrope", "Helvetica Neue", Arial, sans-serif;
-  --font-accent: "Montserrat Arabic", "Montserrat", "IBM Plex Sans Arabic", "Manrope", "Helvetica Neue", Arial, sans-serif;
+  --font-heading: "IBM Plex Sans Arabic", "Manrope", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "IBM Plex Sans Arabic", "Manrope", "Helvetica Neue", Arial, sans-serif;
+  --font-label: "IBM Plex Sans Arabic", "Manrope", "Helvetica Neue", Arial, sans-serif;
+  --font-accent: "IBM Plex Sans Arabic", "Manrope", "Helvetica Neue", Arial, sans-serif;
   --heading-weight: 700;
   --heading-tracking: 0em;
-  --heading-leading: 1.26;
+  --heading-leading: 1.24;
 }
 
 @theme inline {
@@ -158,8 +108,7 @@ html[lang="ar"] {
   --color-accent-foreground: var(--accent-foreground);
   --color-deep: var(--deep);
   --color-deep-foreground: var(--deep-foreground);
-  --color-brand-amber: var(--brand-amber);
-  --color-brand-sky: var(--brand-sky);
+  --color-deep-muted: var(--deep-muted);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
@@ -188,7 +137,7 @@ html[lang="ar"] {
   }
 
   ::selection {
-    background: var(--secondary);
+    background: var(--accent);
     color: var(--deep);
   }
 
@@ -210,14 +159,11 @@ html[lang="ar"] {
     line-height: var(--heading-leading);
   }
 
-  h2 {
-    font-weight: 700;
+  h2, h3, h4 {
+    font-weight: 600;
   }
 
-  h3, h4 {
-    font-weight: 700;
-  }
-
+  html[dir="rtl"] h1,
   html[dir="rtl"] h2,
   html[dir="rtl"] h3,
   html[dir="rtl"] h4 {
@@ -229,30 +175,27 @@ html[lang="ar"] {
   .liquid-glass {
     background: linear-gradient(
       145deg,
-      rgba(16, 30, 23, 0.78) 0%,
-      rgba(9, 18, 14, 0.62) 100%
+      rgba(250, 249, 245, 0.84) 0%,
+      rgba(245, 244, 239, 0.72) 100%
     );
-    border: 1px solid rgba(197, 244, 164, 0.2);
-    box-shadow:
-      0 14px 40px -12px rgba(0, 0, 0, 0.62),
-      0 1px 0 0 rgba(255, 255, 255, 0.14) inset,
-      0 0 0 1px rgba(197, 244, 164, 0.06);
-    backdrop-filter: blur(22px) saturate(165%);
-    -webkit-backdrop-filter: blur(22px) saturate(165%);
+    border: 1px solid rgba(20, 40, 32, 0.08);
+    box-shadow: 0 8px 30px -16px rgba(20, 40, 32, 0.14);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
   }
 
   .liquid-glass-dark {
     background: linear-gradient(
       145deg,
-      rgba(14, 28, 21, 0.84) 0%,
-      rgba(8, 15, 11, 0.72) 100%
+      rgba(20, 40, 32, 0.74) 0%,
+      rgba(13, 27, 21, 0.62) 100%
     );
-    border: 1px solid rgba(197, 244, 164, 0.22);
+    border: 1px solid rgba(245, 244, 239, 0.18);
     box-shadow:
-      0 18px 46px -12px rgba(0, 0, 0, 0.72),
+      0 14px 36px -14px rgba(8, 18, 14, 0.45),
       0 1px 0 0 rgba(255, 255, 255, 0.14) inset;
-    backdrop-filter: blur(22px) saturate(165%);
-    -webkit-backdrop-filter: blur(22px) saturate(165%);
+    backdrop-filter: blur(20px) saturate(150%);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
   }
 
   .btn-primary,
@@ -261,8 +204,8 @@ html[lang="ar"] {
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    min-height: 2.85rem;
-    padding: 0 1.4rem;
+    min-height: 3rem;
+    padding: 0 1.55rem;
     border-radius: var(--radius-button);
     font-family: var(--font-body);
     font-size: var(--text-small);
@@ -275,8 +218,7 @@ html[lang="ar"] {
       background-color var(--dur-fast) var(--ease-out),
       color var(--dur-fast) var(--ease-out),
       border-color var(--dur-fast) var(--ease-out),
-      transform var(--dur-fast) cubic-bezier(0.34, 1.56, 0.64, 1),
-      box-shadow var(--dur-fast) var(--ease-out);
+      transform var(--dur-fast) var(--ease-out);
   }
 
   html[dir="rtl"] .btn-primary,
@@ -288,55 +230,69 @@ html[lang="ar"] {
     background: var(--primary);
     color: var(--primary-foreground);
     border: 1px solid var(--primary);
-    box-shadow: 0 8px 26px -6px rgba(197, 244, 164, 0.32);
   }
 
   .btn-primary:hover,
   .btn-primary:focus-visible {
-    background: color-mix(in srgb, var(--primary) 90%, #ffffff);
-    box-shadow: 0 12px 32px -6px rgba(197, 244, 164, 0.44);
+    background: #1f3c30;
+    border-color: #1f3c30;
     outline: none;
   }
 
   .btn-primary:active {
-    filter: brightness(0.95);
+    opacity: 0.92;
   }
 
   .btn-secondary {
-    background: rgba(197, 244, 164, 0.08);
+    background: transparent;
     color: var(--foreground);
-    border: 1px solid rgba(197, 244, 164, 0.28);
-    box-shadow: 0 6px 20px -8px rgba(0, 0, 0, 0.45);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(20, 40, 32, 0.22);
   }
 
   .btn-secondary:hover,
   .btn-secondary:focus-visible {
-    background: rgba(197, 244, 164, 0.16);
-    border-color: rgba(197, 244, 164, 0.5);
-    color: var(--secondary);
-    box-shadow: 0 10px 26px -8px rgba(197, 244, 164, 0.22);
+    background: rgba(20, 40, 32, 0.05);
+    border-color: rgba(20, 40, 32, 0.45);
     outline: none;
   }
 
   .btn-secondary:active {
-    filter: brightness(0.96);
+    opacity: 0.85;
   }
 
-  .magnetic-btn {
-    transition-property: background-color, color, border-color, box-shadow, opacity, filter;
+  .btn-accent {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0 1.55rem;
+    border-radius: var(--radius-button);
+    font-family: var(--font-body);
+    font-size: var(--text-small);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    cursor: pointer;
+    background: var(--accent);
+    color: var(--accent-foreground);
+    border: 1px solid var(--accent);
+    transition:
+      background-color var(--dur-fast) var(--ease-out),
+      transform var(--dur-fast) var(--ease-out);
   }
 
-  [data-button="pill"] .btn-primary,
-  [data-button="pill"] .btn-secondary {
-    border-radius: 999px;
+  .btn-accent:hover,
+  .btn-accent:focus-visible {
+    background: #b6ea91;
+    outline: none;
   }
 
   .btn-link {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.45rem;
     font-family: var(--font-body);
     font-size: var(--text-small);
     font-weight: 600;
@@ -359,50 +315,32 @@ html[lang="ar"] {
   .card {
     background: var(--card);
     border: 1px solid var(--border);
-    box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.65);
   }
 
   .kit-card {
     background: var(--card);
     color: var(--card-foreground);
     border-radius: var(--radius-card);
-    border: 1px solid rgba(197, 244, 164, 0.12);
-    box-shadow:
-      0 1px 0 rgba(255, 255, 255, 0.04) inset,
-      0 18px 42px -22px rgba(0, 0, 0, 0.72);
+    border: 1px solid var(--border);
   }
 
-  [data-card="outline"] .kit-card {
-    background: transparent;
-    box-shadow: none;
+  .eyebrow {
+    font-size: var(--text-label);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
   }
 
-  .kit-pattern {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-  }
-
-  main:has(> .kit-pattern) {
-    position: relative;
-    isolation: isolate;
-  }
-
-  [data-pattern="grid"] .kit-pattern {
-    display: block;
-    background-image:
-      linear-gradient(rgba(197, 244, 164, 0.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(197, 244, 164, 0.05) 1px, transparent 1px);
-    background-size: 4rem 4rem;
-    mask-image: radial-gradient(ellipse at 50% 0%, #000 0%, transparent 70%);
+  html[dir="rtl"] .eyebrow {
+    letter-spacing: 0em;
+    text-transform: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .btn-primary,
   .btn-secondary,
+  .btn-accent,
   .btn-link {
     transition: none;
   }
