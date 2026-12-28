@@ -1398,7 +1398,7 @@ export default function ServicesBeforeAfterSection({
           <motion.div
             {...rise(0.16)}
             role="tablist"
-            aria-label="Compare services"
+            aria-label={label || title}
             className="mt-[clamp(1.75rem,3vw,2.5rem)] flex flex-wrap gap-2"
           >
             {items.map((item, index) => {
@@ -1437,7 +1437,7 @@ export default function ServicesBeforeAfterSection({
             afterLabelClassName={chrome.afterBadge}
             handleBarClassName={chrome.handleBar}
             handleKnobClassName={chrome.handleKnob}
-            ariaLabel={`Compare ${current.title} before and after`}
+            ariaLabel={`${current.title} — ${beforeLabel} / ${afterLabel}`}
             beforeContent={renderDemoLayer(current, currentTheme, "before")}
             afterContent={renderDemoLayer(current, currentTheme, "after")}
           />

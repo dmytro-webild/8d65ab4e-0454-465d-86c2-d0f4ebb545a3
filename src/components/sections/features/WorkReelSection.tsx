@@ -234,7 +234,7 @@ export default function WorkReelSection({
             <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-center justify-between gap-4 bg-gradient-to-b from-black/70 via-black/25 to-transparent p-4 sm:p-6">
               <div className="liquid-glass-dark inline-flex items-center gap-2 rounded-full px-3.5 py-1.5">
                 <span
-                  className={`size-1.5 rounded-full bg-secondary ${paused ? "opacity-50" : "animate-pulse"}`}
+                  className={`size-1.5 rounded-full bg-secondary ${paused ? "opacity-45" : "shadow-[0_0_8px_rgba(197,244,164,0.85)]"}`}
                   aria-hidden="true"
                 />
                 <span className="text-[length:var(--text-label)] font-semibold tracking-[0.02em] text-foreground">

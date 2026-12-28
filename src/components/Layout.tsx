@@ -9,6 +9,10 @@ const COPY = {
   en: {
     brand: "R Business",
     languageLabel: "عربي",
+    languageAriaLabel: "Switch language to Arabic",
+    navLabel: "Main navigation",
+    footerAriaLabel: "Footer",
+    socialsAriaLabel: "Social links",
     menuText: "Menu",
     closeText: "Close",
     navItems: [
@@ -16,7 +20,6 @@ const COPY = {
       { name: "Services", href: "#services" },
       { name: "Industries", href: "#integrations" },
       { name: "Packages", href: "#pricing" },
-      { name: "Testimonials", href: "#testimonials" },
       { name: "FAQ", href: "#faq" },
     ],
     primaryButton: { text: "Start Project", href: "#contact" },
@@ -39,7 +42,6 @@ const COPY = {
         title: "Studio",
         links: [
           { text: "Our Process", href: "#process" },
-          { text: "Client Quotes", href: "#testimonials" },
           { text: "Client FAQ", href: "#faq" },
           { text: "Get in Touch", href: "#contact" },
         ],
@@ -81,6 +83,10 @@ const COPY = {
   ar: {
     brand: "R Business",
     languageLabel: "EN",
+    languageAriaLabel: "تغيير اللغة إلى الإنجليزية",
+    navLabel: "التنقل الرئيسي",
+    footerAriaLabel: "تذييل الصفحة",
+    socialsAriaLabel: "روابط التواصل",
     menuText: "القائمة",
     closeText: "إغلاق",
     navItems: [
@@ -88,7 +94,6 @@ const COPY = {
       { name: "الخدمات", href: "#services" },
       { name: "القطاعات", href: "#integrations" },
       { name: "الباقات", href: "#pricing" },
-      { name: "آراء العملاء", href: "#testimonials" },
       { name: "الأسئلة", href: "#faq" },
     ],
     primaryButton: { text: "ابدأ مشروعك", href: "#contact" },
@@ -111,7 +116,6 @@ const COPY = {
         title: "الاستوديو",
         links: [
           { text: "آلية العمل", href: "#process" },
-          { text: "آراء العملاء", href: "#testimonials" },
           { text: "الأسئلة الشائعة", href: "#faq" },
           { text: "تواصل معنا", href: "#contact" },
         ],
@@ -167,7 +171,9 @@ export default function Layout() {
           secondaryButton={c.secondaryButton}
           menuText={c.menuText}
           closeText={c.closeText}
+          navLabel={c.navLabel}
           languageLabel={c.languageLabel}
+          languageAriaLabel={c.languageAriaLabel}
           onToggleLanguage={toggleLocale}
         />
       </header>
@@ -186,6 +192,7 @@ export default function Layout() {
           successText={c.successText}
           sendingText={c.sendingText}
           errorText={c.errorText}
+          ariaLabel={c.footerAriaLabel}
         />
       </footer>
       <FloatingSocials
@@ -193,6 +200,7 @@ export default function Layout() {
         instagramLabel={c.socials[0].text}
         whatsappHref={c.socials[1].href}
         whatsappLabel={c.socials[1].text}
+        ariaLabel={c.socialsAriaLabel}
       />
     </div>
   );

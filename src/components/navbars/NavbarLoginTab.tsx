@@ -18,7 +18,9 @@ type NavbarLoginTabProps = {
   secondaryButton?: Button;
   menuText?: string;
   closeText?: string;
+  navLabel?: string;
   languageLabel?: string;
+  languageAriaLabel?: string;
   onToggleLanguage?: () => void;
 };
 
@@ -38,7 +40,9 @@ export default function NavbarLoginTab({
   secondaryButton = { text: "Log in", href: "#" },
   menuText = "Menu",
   closeText = "Close",
+  navLabel = "Main navigation",
   languageLabel,
+  languageAriaLabel,
   onToggleLanguage,
 }: NavbarLoginTabProps) {
   const reduce = useReducedMotion();
@@ -70,7 +74,7 @@ export default function NavbarLoginTab({
 
   return (
     <>
-      <motion.nav aria-label="Main" style={{ y }} className="fixed inset-x-0 top-0 z-50 px-[var(--gutter)] pt-3">
+      <motion.nav aria-label={navLabel} style={{ y }} className="fixed inset-x-0 top-0 z-50 px-[var(--gutter)] pt-3">
         <div
           ref={plateRef}
           data-solid="false"
@@ -121,7 +125,7 @@ export default function NavbarLoginTab({
                 <ButtonMagnetic
                   type="button"
                   onClick={onToggleLanguage}
-                  ariaLabel={`Switch language to ${languageLabel}`}
+                  ariaLabel={languageAriaLabel ?? `Switch language to ${languageLabel}`}
                   className="inline-flex h-10 items-center gap-1.5 rounded-full border border-border bg-white/[0.06] px-3 text-[length:var(--text-label)] font-semibold text-foreground transition-colors duration-200 hover:border-secondary/45 hover:bg-secondary/15 hover:text-secondary"
                 >
                   <Globe size={14} aria-hidden="true" className="text-muted-foreground" />

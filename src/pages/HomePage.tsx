@@ -1,6 +1,5 @@
 import Hero3DWall from "@/components/sections/hero/Hero3DWall";
 import WorkReelSection from "@/components/sections/features/WorkReelSection";
-import TestimonialsQuoteSection from "@/components/sections/testimonials/TestimonialsQuoteSection";
 import InteractiveDemosSection from "@/components/sections/features/InteractiveDemosSection";
 import LiquidGlassCarousel, { type LiquidGlassItem } from "@/components/library/osmo/sliders/LiquidGlassCarousel";
 import LaptopScroll, { type LaptopDashboardData } from "@/components/showcase/LaptopScroll";
@@ -24,34 +23,34 @@ const INDUSTRY_CAROUSEL_COPY = {
     nextLabel: "Next industry",
     items: [
       {
-        image: "https://img.b2bpic.net/free-photo/still-life-wireless-cyberpunk-headphones_23-2151072195.jpg",
+        image: "https://img.b2bpic.net/free-photo/luxurious-modern-villa-nestled-mountain-gorge_23-2152008244.jpg",
         title: "Real Estate",
         subtitle: "Property showcases & booking portals",
-        alt: "Still life of wireless cyberpunk headphones",
+        alt: "Luxury modern hillside villa architecture",
       },
       {
-        image: "https://img.b2bpic.net/free-photo/customer-office-shopping-urban-abstract_1203-6481.jpg",
+        image: "https://img.b2bpic.net/free-photo/glass-facade-office-building_1127-2077.jpg",
         title: "Architecture & Engineering",
         subtitle: "Portfolio platforms & client reviews",
-        alt: "customer office shopping urban abstract",
+        alt: "Modern glass office building facade",
       },
       {
-        image: "https://img.b2bpic.net/free-photo/composition-tablet-starfish-cocktail-headphones-plant-leaves_23-2148182531.jpg",
+        image: "https://img.b2bpic.net/free-photo/modern-minimalist-office_23-2151958901.jpg",
         title: "Corporate Businesses",
         subtitle: "Enterprise portals & digital systems",
-        alt: "Composition of tablet starfish cocktail headphones and plant leaves",
+        alt: "Minimalist executive workspace interior",
       },
       {
-        image: "https://img.b2bpic.net/free-photo/team-technicians-working-server-farm-using-laptops-analyze-data_482257-125909.jpg",
+        image: "https://img.b2bpic.net/free-photo/modern-minimalist-office_23-2151780730.jpg",
         title: "Consulting",
         subtitle: "Credible presence & client scheduling",
-        alt: "Team of technicians working in server farm using laptops to analyze data",
+        alt: "Refined consulting studio office space",
       },
       {
-        image: "https://img.b2bpic.net/free-photo/rendering-smart-home-device_23-2151039368.jpg",
+        image: "https://img.b2bpic.net/free-photo/low-angle-photography-grey-concrete-building_250224-362.jpg",
         title: "Law Firms",
         subtitle: "Authoritative design & inquiry flows",
-        alt: "Rendering of smart home device",
+        alt: "Architectural grey concrete building facade",
       },
       {
         image: "https://storage.googleapis.com/webild/users/user_3O479PwAKCuEZNArBASw1gFojtp/uploaded-1798459999535-wvgued6z.png",
@@ -60,16 +59,16 @@ const INDUSTRY_CAROUSEL_COPY = {
         alt: "Grilled spiced chicken and rice platter with hummus, flatbread, and warm lantern lighting on a dark wooden table",
       },
       {
-        image: "https://img.b2bpic.net/free-photo/border-from-retro-cameras-film-cassettes_23-2147852434.jpg",
+        image: "https://img.b2bpic.net/free-photo/elegant-coffee-concept_23-2148093902.jpg",
         title: "Cafés & Bakeries",
         subtitle: "Interactive menus & pickup orders",
-        alt: "Border from retro cameras and film cassettes",
+        alt: "Artisan specialty coffee presentation",
       },
       {
-        image: "https://img.b2bpic.net/free-photo/blur-hospital-clinic-interior_1203-8631.jpg",
+        image: "https://img.b2bpic.net/free-photo/rack-clothes-store_23-2148929538.jpg",
         title: "Fashion & Retail",
         subtitle: "Bilingual e-commerce & inventory sync",
-        alt: "Blur hospital and clinic interior",
+        alt: "Curated fashion boutique clothing rack",
       },
     ] as LiquidGlassItem[],
   },
@@ -83,34 +82,34 @@ const INDUSTRY_CAROUSEL_COPY = {
     nextLabel: "القطاع التالي",
     items: [
       {
-        image: "https://img.b2bpic.net/free-photo/modern-led-headlight-white-automobile_23-2147963070.jpg",
+        image: "https://img.b2bpic.net/free-photo/luxurious-modern-villa-nestled-mountain-gorge_23-2152008244.jpg",
         title: "العقارات",
         subtitle: "واجهات عرض العقارات وبوابات الحجز",
-        alt: "Modern led headlight of white automobile",
+        alt: "فيلا حديثة فاخرة وسط الطبيعة الجبلية",
       },
       {
-        image: "https://img.b2bpic.net/free-photo/two-beautiful-women-using-laptop-online-video-call-online-toasting-with-their-friends-online-party-friends_657921-178.jpg",
+        image: "https://img.b2bpic.net/free-photo/glass-facade-office-building_1127-2077.jpg",
         title: "العمارة والهندسة",
         subtitle: "منصات الأعمال ومراجعة المشاريع",
-        alt: "Two beautiful women using laptop for an online video call and online toasting with their friends Online party for friend",
+        alt: "واجهة مبنى مكتبي زجاجي حديث",
       },
       {
-        image: "https://img.b2bpic.net/free-photo/still-life-tech-device_23-2150722623.jpg",
+        image: "https://img.b2bpic.net/free-photo/modern-minimalist-office_23-2151958901.jpg",
         title: "الشركات والمؤسسات",
         subtitle: "بوابات المؤسسات والأنظمة الرقمية",
-        alt: "Still life of tech device",
+        alt: "مساحة عمل تنفيذية بتصميم معماري هادئ",
       },
       {
-        image: "https://img.b2bpic.net/free-photo/empty-wooden-table-space-platform-with-blurred-shopping-mall-shopping-center-background-product-display-montage-wooden-desk-with-copy-space_1418-96.jpg",
+        image: "https://img.b2bpic.net/free-photo/modern-minimalist-office_23-2151780730.jpg",
         title: "الاستشارات",
         subtitle: "حضور رقمي موثوق وحجز الجلسات",
-        alt: "Empty wooden table space platform with blurred shopping mall or shopping center background for product display montage. ",
+        alt: "مكتب استشارات بتصميم عصري بسيط",
       },
       {
-        image: "https://img.b2bpic.net/free-photo/view-3d-car-interior_23-2151138892.jpg",
+        image: "https://img.b2bpic.net/free-photo/low-angle-photography-grey-concrete-building_250224-362.jpg",
         title: "مكاتب المحاماة",
         subtitle: "تصميم رصين وتدفق استشارات منظم",
-        alt: "View of 3d car interior",
+        alt: "تصوير معماري لمبنى خرساني رمادي حديث",
       },
       {
         image: "https://storage.googleapis.com/webild/users/user_3O479PwAKCuEZNArBASw1gFojtp/uploaded-1798459999535-wvgued6z.png",
@@ -119,16 +118,16 @@ const INDUSTRY_CAROUSEL_COPY = {
         alt: "طبق دجاج مشوي متبل مع أرز وحمص وخبز طازج وإضاءة فانوس دافئة على طاولة خشبية داكنة",
       },
       {
-        image: "https://img.b2bpic.net/free-photo/happy-couple-choosing-wine-grocery-store_23-2148216095.jpg",
+        image: "https://img.b2bpic.net/free-photo/elegant-coffee-concept_23-2148093902.jpg",
         title: "المقاهي والمخابز",
         subtitle: "قوائم تفاعلية وطلبات استلام سريعة",
-        alt: "Happy couple choosing wine in grocery store",
+        alt: "عرض أنيق للقهوة المختصة",
       },
       {
-        image: "https://img.b2bpic.net/free-photo/bright-colorful-neon-background_23-2150689414.jpg",
+        image: "https://img.b2bpic.net/free-photo/rack-clothes-store_23-2148929538.jpg",
         title: "الأزياء والتجزئة",
         subtitle: "متاجر إلكترونية ثنائية اللغة ومزامنة مخزون",
-        alt: "Bright colorful neon background",
+        alt: "معرض أزياء راقٍ بتصميم بسيط",
       },
     ] as LiquidGlassItem[],
   },
@@ -396,8 +395,8 @@ const HOME_COPY = {
   en: {
     hero: {
       tag: "Premier Digital Studio",
-      title: "Digital Excellence",
-      mutedTitle: "Excellence",
+      title: "Exceptional websites. Smarter businesses.",
+      mutedTitle: "Smarter businesses.",
       description: "Bespoke websites and smart systems for ambitious brands worldwide.",
       primaryButton: { text: "View Solutions", href: "#services" },
       secondaryButton: { text: "Start Project", href: "#contact" },
@@ -706,8 +705,8 @@ const HOME_COPY = {
   ar: {
     hero: {
       tag: "استوديو رقمي متميز",
-      title: "التميّز الرقمي",
-      mutedTitle: "الرقمي",
+      title: "مواقع استثنائية. أعمال أذكى.",
+      mutedTitle: "أعمال أذكى.",
       description: "مواقع مخصصة وأنظمة ذكية لعلامات تجارية طموحة حول العالم.",
       primaryButton: { text: "استعرض الحلول", href: "#services" },
       secondaryButton: { text: "ابدأ مشروعك", href: "#contact" },
@@ -970,7 +969,7 @@ const HOME_COPY = {
         description: "تحدث مباشرة مع فريقنا.",
         button: { text: "تواصل مع الدعم", href: "#contact" },
         imageSrc: "https://img.b2bpic.net/free-photo/customer-service-representative_23-2151933144.jpg",
-        imageAlt: "Customer service representative",
+        imageAlt: "فريق خدمة العملاء والدعم",
       },
     },
     contact: {
@@ -1016,52 +1015,52 @@ const HOME_COPY = {
 
 const HERO_WALL_ITEMS = [
   {
-    imageSrc: "https://img.b2bpic.net/free-photo/ebook-reader-isolated-white-background-being-held-by-male-hand_58702-6385.jpg",
-    imageAlt: "Ebook reader over isolated white background being held by a male hand",
-  },
-  {
-    imageSrc: "https://img.b2bpic.net/free-photo/still-life-wireless-cyberpunk-headphones_23-2151072195.jpg",
-    imageAlt: "Still life of wireless cyberpunk headphones",
-  },
-  {
-    imageSrc: "https://img.b2bpic.net/free-photo/smiling-young-woman-with-headphones-outdoor_624325-1848.jpg",
-    imageAlt: "smiling young woman with headphones outdoor",
-  },
-  {
-    imageSrc: "https://img.b2bpic.net/free-photo/customer-office-shopping-urban-abstract_1203-6481.jpg",
-    imageAlt: "customer office shopping urban abstract",
-  },
-  {
-    imageSrc: "https://img.b2bpic.net/free-photo/glass-cup-coffee-latte-piece-fabric-pampas-grass-blue-background_114579-74480.jpg",
-    imageAlt: "Glass cup of coffee latte on piece of fabric next to pampas grass , on the blue background.",
-  },
-  {
-    imageSrc: "https://img.b2bpic.net/free-photo/emotional-portrait-man-with-beard-wearing-virtual-reality-glasses-studio-pink-orange-background_343596-4656.jpg",
-    imageAlt: "Emotional portrait of a man with a beard wearing virtual reality glasses in the studio on a pink orange background",
-  },
-  {
     imageSrc: "https://storage.googleapis.com/webild/users/user_3O479PwAKCuEZNArBASw1gFojtp/uploaded-1798459999535-wvgued6z.png",
     imageAlt: "Hospitality and restaurant smart ordering preview",
   },
   {
-    imageSrc: "https://img.b2bpic.net/free-photo/composition-tablet-starfish-cocktail-headphones-plant-leaves_23-2148182531.jpg",
-    imageAlt: "Composition of tablet starfish cocktail headphones and plant leaves",
+    imageSrc: "https://img.b2bpic.net/free-photo/luxurious-modern-villa-nestled-mountain-gorge_23-2152008244.jpg",
+    imageAlt: "Luxury modern hillside villa web showcase",
   },
   {
-    imageSrc: "https://img.b2bpic.net/free-photo/team-technicians-working-server-farm-using-laptops-analyze-data_482257-125909.jpg",
-    imageAlt: "Team of technicians working in server farm using laptops to analyze data",
+    imageSrc: "https://img.b2bpic.net/free-photo/glass-facade-office-building_1127-2077.jpg",
+    imageAlt: "Modern glass architectural office facade",
   },
   {
-    imageSrc: "https://img.b2bpic.net/free-photo/colorful-light-prisms-reflection_23-2148898145.jpg",
-    imageAlt: "Colorful light prisms reflection",
+    imageSrc: "https://img.b2bpic.net/free-photo/modern-minimalist-office_23-2151958901.jpg",
+    imageAlt: "Minimalist executive workspace interior",
   },
   {
-    imageSrc: "https://img.b2bpic.net/free-photo/female-holding-smartphone-with-lighting-control-application_482257-8728.jpg",
-    imageAlt: "Female holding smartphone with lighting control application",
+    imageSrc: "https://img.b2bpic.net/free-photo/elegant-coffee-concept_23-2148093902.jpg",
+    imageAlt: "Specialty café branding and menu showcase",
+  },
+  {
+    imageSrc: "https://img.b2bpic.net/free-photo/rack-clothes-store_23-2148929538.jpg",
+    imageAlt: "Curated fashion retail e-commerce aesthetic",
+  },
+  {
+    imageSrc: "https://img.b2bpic.net/free-photo/abstract-store-with-futuristic-concept_23-2150861874.jpg",
+    imageAlt: "Modern digital storefront environment",
+  },
+  {
+    imageSrc: "https://img.b2bpic.net/free-photo/low-angle-photography-grey-concrete-building_250224-362.jpg",
+    imageAlt: "Minimalist architectural concrete geometry",
+  },
+  {
+    imageSrc: "https://img.b2bpic.net/free-photo/silver-sport-coupe-driving-highway_114579-4002.jpg",
+    imageAlt: "Silver sports coupe automotive showcase",
+  },
+  {
+    imageSrc: "https://img.b2bpic.net/free-photo/levitating-product-display-with-headphones_23-2149670637.jpg",
+    imageAlt: "Studio-lit audio product display",
+  },
+  {
+    imageSrc: "https://img.b2bpic.net/free-photo/modern-minimalist-office_23-2151780730.jpg",
+    imageAlt: "Consulting studio interior design",
   },
   {
     imageSrc: "https://img.b2bpic.net/free-photo/teleworker-home-office-editing-documents-mockup-laptop_482257-121888.jpg",
-    imageAlt: "Teleworker in home office editing documents on mockup laptop",
+    imageAlt: "Laptop web platform design mockup",
   },
 ];
 
@@ -1170,84 +1169,10 @@ const WORK_REEL_COPY = {
   },
 } as const;
 
-const TESTIMONIALS_COPY = {
-  en: {
-    tag: "Client Quotes",
-    title: "Trusted by ambitious founders & teams.",
-    mutedTitle: "founders & teams.",
-    description:
-      "Words from partners we collaborate with across real estate, hospitality, automotive, and digital commerce.",
-    summary: "Ready to elevate your digital presence?",
-    summaryHighlight: "Start your project with R Business.",
-    linkLabel: "Book a consultation →",
-    linkHref: "#contact",
-    prevLabel: "Previous quote",
-    nextLabel: "Next quote",
-    items: [
-      {
-        quote:
-          "R Business reshaped how clients experience our brand online. The new site feels sharper, faster, and turned casual visitors into qualified inquiries from the first week.",
-        name: "Tariq Al-Harthi",
-      },
-      {
-        quote:
-          "Their attention to both bilingual typography and real business workflows made the entire launch effortless.",
-        name: "Layla Mansour",
-      },
-      {
-        quote:
-          "We asked for a digital showroom that matched the precision of our vehicles. They delivered an interactive experience that exceeded every expectation across desktop and mobile.",
-        name: "Omar Haddad",
-      },
-      {
-        quote:
-          "Clear communication, thoughtful design decisions, and zero clutter — our customers immediately noticed the upgrade.",
-        name: "Noura Al-Kindi",
-      },
-    ],
-  },
-  ar: {
-    tag: "آراء العملاء",
-    title: "شراكات يثق بها المؤسسون والفرق الطموحة.",
-    mutedTitle: "المؤسسون والفرق الطموحة.",
-    description:
-      "كلمات من شركائنا في قطاعات العقارات والضيافة والسيارات والتجارة الرقمية.",
-    summary: "هل أنت مستعد للارتقاء بحضورك الرقمي؟",
-    summaryHighlight: "ابدأ مشروعك مع R Business.",
-    linkLabel: "احجز استشارة ←",
-    linkHref: "#contact",
-    prevLabel: "الاقتباس السابق",
-    nextLabel: "الاقتباس التالي",
-    items: [
-      {
-        quote:
-          "أعادت R Business صياغة طريقة تفاعل عملائنا مع علامتنا عبر الإنترنت. أصبح الموقع أسرع وأكثر فخامة، وحوّل الزيارات إلى استفسارات فعلية منذ الأسبوع الأول.",
-        name: "طارق الحارثي",
-      },
-      {
-        quote:
-          "اهتمامهم بالتصميم ثنائي اللغة وبساطة تدفق العمل جعل إطلاق المتجر تجربة سلسة للغاية.",
-        name: "ليلى منصور",
-      },
-      {
-        quote:
-          "طلبنا صالة عرض رقمية تعكس دقة سياراتنا، فقدموا لنا تجربة تفاعلية تجاوزت كل التوقعات على الحاسوب والهاتف.",
-        name: "عمر حداد",
-      },
-      {
-        quote:
-          "تواصل واضح وقرارات تصميم مدروسة دون أي تعقيد — لاحظ عملاؤنا الفرق فور الإطلاق.",
-        name: "نورة الكندي",
-      },
-    ],
-  },
-} as const;
-
 export default function HomePage() {
   const { locale } = useLocale();
   const c = HOME_COPY[locale];
   const reel = WORK_REEL_COPY[locale];
-  const testimonials = TESTIMONIALS_COPY[locale];
   const dashboard = locale === "ar" ? STUDIO_DASHBOARD_AR : STUDIO_DASHBOARD_EN;
   const serviceItems = locale === "ar" ? SERVICE_ITEMS_AR : SERVICE_ITEMS_EN;
 
@@ -1265,6 +1190,7 @@ export default function HomePage() {
           primaryButton={c.hero.primaryButton}
           secondaryButton={c.hero.secondaryButton}
           scrollHint={locale === "ar" ? "شاهد عرض الأعمال" : "Watch our work reel"}
+          wallAriaLabel={locale === "ar" ? "معرض مشاريع R Business" : "R Business project showcase"}
           wallItems={HERO_WALL_ITEMS}
         />
       </div>
@@ -1367,6 +1293,8 @@ export default function HomePage() {
             })),
           }}
           closingCta={c.pricing.closingCta}
+          includedLabel={locale === "ar" ? "مشمول" : "Included"}
+          notIncludedLabel={locale === "ar" ? "غير مشمول" : "Not included"}
         />
       </div>
 
@@ -1385,23 +1313,6 @@ export default function HomePage() {
                   ? { ...step.ui, rows: [...step.ui.rows] }
                   : { ...step.ui, tasks: [...step.ui.tasks] },
           }))}
-        />
-      </div>
-
-      <div id="testimonials" data-webild-section="TestimonialsQuoteSection" data-webild-section-id="TestimonialsQuoteSection-1" data-section="testimonials">
-        <TestimonialsQuoteSection
-          key={`testimonials-${locale}`}
-          tag={testimonials.tag}
-          title={testimonials.title}
-          mutedTitle={testimonials.mutedTitle}
-          description={testimonials.description}
-          summary={testimonials.summary}
-          summaryHighlight={testimonials.summaryHighlight}
-          linkLabel={testimonials.linkLabel}
-          linkHref={testimonials.linkHref}
-          prevLabel={testimonials.prevLabel}
-          nextLabel={testimonials.nextLabel}
-          items={testimonials.items.map((item) => ({ ...item }))}
         />
       </div>
 
@@ -1431,23 +1342,7 @@ export default function HomePage() {
           messageLabel={c.contact.messageLabel}
           submitText={c.contact.submitText}
           variant="reply"
-          avatars={[
-            {
-              imageSrc: "https://img.b2bpic.net/free-photo/young-business-typing-netbook-keyboard-listening-music_8353-5973.jpg",
-              imageAlt: "Young business typing on the netbook keyboard and listening the music.",
-              initials: "JH",
-            },
-            {
-              imageSrc: "https://img.b2bpic.net/free-photo/couple-watching-movie-streaming-service_23-2149026153.jpg",
-              imageAlt: "Couple watching a movie on streaming service",
-              initials: "MP",
-            },
-            {
-              imageSrc: "https://img.b2bpic.net/free-photo/office-desk-with-computer-screen_23-2148821885.jpg",
-              imageAlt: "Office desk with computer screen",
-              initials: "PK",
-            },
-          ]}
+          avatars={[]}
           note={c.contact.note}
           contactInfo={c.contact.info}
           successText={c.contact.successText}

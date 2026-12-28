@@ -138,7 +138,7 @@ const COPY: Record<
         summary: "متجر مشروبات نباتية مرح بألوان هادئة وزاهية مع عبوة ثلاثية الأبعاد تتغير مع كل نكهة وقائمة مقهى وسلة تسوق إلكترونية متكاملة.",
         routePath: "rbusiness.digital / demos / cafe",
         coverSrc: "https://img.b2bpic.net/free-photo/high-angle-fresh-frappe-arrangement-black-cloth_23-2148623250.jpg",
-        coverAlt: "High angle fresh frappe arrangement on black cloth",
+        coverAlt: "معاينة مشروبات مثلجة طازجة لنموذج المقاهي",
         highlights: ["عبوة 3D متغيرة", "ألوان هادئة", "متجر إلكتروني"],
       },
       {
@@ -150,7 +150,7 @@ const COPY: Record<
         summary: "سيارات رياضية ثلاثية الأبعاد بإضاءة استوديو مع نفق هواء حي وألوان معدنية وكربون وأرقام أداء ومقارنة مباشرة بين الطرازين.",
         routePath: "rbusiness.digital / demos / automotive",
         coverSrc: "https://img.b2bpic.net/free-photo/closeup-shot-exterior-details-modern-black-car_181624-25346.jpg",
-        coverAlt: "Closeup shot of the exterior details of a modern black car",
+        coverAlt: "لقطة مقربة لتفاصيل سيارة رياضية سوداء حديثة",
         highlights: ["سيارات 3D استوديو", "نفق الهواء", "مقارنة الطرازات"],
       },
       {
@@ -162,7 +162,7 @@ const COPY: Record<
         summary: "متجر داكن فاخر لأجهزة الصوت والتقنية يضم سماعة ثلاثية الأبعاد تدور مع التمرير وخمسة ألوان مؤكسدة ومواصفات كاملة ومتجراً وقسم شراء مخصص.",
         routePath: "rbusiness.digital / demos / electronics",
         coverSrc: "https://img.b2bpic.net/free-photo/still-life-tech-device_23-2150722691.jpg",
-        coverAlt: "Still life of tech device",
+        coverAlt: "معاينة جهاز تقني حديث لنموذج متجر الإلكترونيات",
         highlights: ["دوران 3D بالتمرير", "خيارات الألوان", "قسم الشراء"],
       },
     ],
@@ -330,7 +330,7 @@ export default function InteractiveDemosSection({
 
             <div className="flex items-center gap-2">
               <span className="hidden items-center gap-1.5 rounded-full bg-secondary/15 px-3 py-1 text-[length:var(--text-label)] font-semibold text-secondary sm:inline-flex">
-                <span className="size-2 rounded-full bg-secondary animate-pulse" aria-hidden="true" />
+                <span className="size-1.5 rounded-full bg-secondary" aria-hidden="true" />
                 {c.liveBadge}
               </span>
               <div className="flex items-center gap-1">

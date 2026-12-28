@@ -20,6 +20,7 @@ type FooterSubscribeWordmarkProps = {
   successText?: string;
   sendingText?: string;
   errorText?: string;
+  ariaLabel?: string;
   className?: string;
 };
 
@@ -54,6 +55,7 @@ export default function FooterSubscribeWordmark({
   successText = "Subscribed",
   sendingText = "Sending...",
   errorText = "Not sent, please try again",
+  ariaLabel = "Footer",
   className = "",
 }: FooterSubscribeWordmarkProps) {
   const ref = useRef<HTMLElement>(null);
@@ -72,7 +74,7 @@ export default function FooterSubscribeWordmark({
   return (
     <section
       ref={ref}
-      aria-label="Footer"
+      aria-label={ariaLabel}
       className={`relative overflow-x-clip border-t border-border bg-background pt-[clamp(4rem,8vw,7rem)] text-foreground ${className}`}
     >
       <div className="mx-auto w-[var(--container)]">

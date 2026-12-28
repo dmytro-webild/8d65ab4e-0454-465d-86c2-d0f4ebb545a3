@@ -7,8 +7,6 @@ type FloatingSocialItemProps = {
   href: string;
   label: string;
   external?: boolean;
-  delay: number;
-  floatRange: number;
   glowClass: string;
   rimStyle: string;
   children: React.ReactNode;
@@ -18,8 +16,6 @@ function FloatingGlassOrb({
   href,
   label,
   external,
-  delay,
-  floatRange,
   glowClass,
   rimStyle,
   children,
@@ -44,11 +40,7 @@ function FloatingGlassOrb({
   };
 
   return (
-    <motion.div
-      animate={reduce ? undefined : { y: [0, -floatRange, 0] }}
-      transition={{ duration: 4.2, repeat: Infinity, ease: "easeInOut", delay }}
-      className="relative"
-    >
+    <div className="relative">
       <motion.a
         ref={ref}
         href={href}
@@ -84,7 +76,7 @@ function FloatingGlassOrb({
           {label}
         </span>
       </motion.a>
-    </motion.div>
+    </div>
   );
 }
 
@@ -93,6 +85,7 @@ type FloatingSocialsProps = {
   instagramLabel?: string;
   whatsappHref?: string;
   whatsappLabel?: string;
+  ariaLabel?: string;
 };
 
 export default function FloatingSocials({
@@ -100,18 +93,17 @@ export default function FloatingSocials({
   instagramLabel = "Instagram",
   whatsappHref = "https://wa.link/x2sov8",
   whatsappLabel = "WhatsApp",
+  ariaLabel = "Social links",
 }: FloatingSocialsProps) {
   return (
     <div
-      aria-label="Social links"
+      aria-label={ariaLabel}
       className="fixed bottom-5 end-4 z-40 flex flex-col gap-3 sm:bottom-6 sm:end-6"
     >
       <FloatingGlassOrb
         href={instagramHref}
         label={instagramLabel}
         external
-        delay={0}
-        floatRange={7}
         glowClass="shadow-[0_14px_34px_-8px_rgba(221,42,123,0.48),0_4px_14px_-4px_rgba(129,52,175,0.35)] hover:shadow-[0_18px_40px_-8px_rgba(221,42,123,0.62),0_6px_18px_-4px_rgba(245,133,41,0.4)]"
         rimStyle="linear-gradient(135deg, rgba(254,218,119,0.58) 0%, rgba(245,133,41,0.48) 28%, rgba(221,42,123,0.55) 56%, rgba(129,52,175,0.52) 78%, rgba(81,91,212,0.5) 100%)"
       >
@@ -165,8 +157,6 @@ export default function FloatingSocials({
         href={whatsappHref}
         label={whatsappLabel}
         external
-        delay={0.9}
-        floatRange={7}
         glowClass="shadow-[0_14px_34px_-8px_rgba(37,211,102,0.52),0_4px_14px_-4px_rgba(18,140,126,0.35)] hover:shadow-[0_18px_40px_-8px_rgba(37,211,102,0.68),0_6px_18px_-4px_rgba(18,140,126,0.42)]"
         rimStyle="linear-gradient(135deg, rgba(163,255,193,0.6) 0%, rgba(37,211,102,0.52) 48%, rgba(18,140,126,0.55) 100%)"
       >
