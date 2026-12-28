@@ -14,6 +14,7 @@ import {
 import BeforeAfterSplitSlider from "@/components/library/osmo/gallery/BeforeAfterSplitSlider";
 import MutedAccentTitle from "@/components/kit/MutedAccentTitle";
 import { useKitMotion } from "@/components/kit/kitMotion";
+import ButtonMagnetic from "@/components/buttons/ButtonMagnetic";
 
 type Tone = "done" | "pending" | "alert";
 type PanelRow = { name: string; status: string; tone?: Tone };
@@ -1404,11 +1405,11 @@ export default function ServicesBeforeAfterSection({
               const selected = index === safeIndex;
               const tabTheme = resolveTheme(item, index);
               return (
-                <button
+                <ButtonMagnetic
                   key={`${item.title}-${index}`}
                   type="button"
                   role="tab"
-                  aria-selected={selected}
+                  ariaSelected={selected}
                   onClick={() => setActive(index)}
                   className={`inline-flex min-h-10 items-center gap-2 rounded-[var(--radius-button)] border px-4 text-[length:var(--text-small)] font-semibold transition-colors duration-300 cursor-pointer ${
                     selected
@@ -1421,7 +1422,7 @@ export default function ServicesBeforeAfterSection({
                     className={`size-2 shrink-0 rounded-full ${selected && tabTheme === "portals" ? "bg-secondary" : SLIDER_CHROME[tabTheme].tabDot}`}
                   />
                   <span>{item.title}</span>
-                </button>
+                </ButtonMagnetic>
               );
             })}
           </motion.div>

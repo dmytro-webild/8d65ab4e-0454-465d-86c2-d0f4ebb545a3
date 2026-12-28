@@ -1,5 +1,6 @@
 import HeroFluidDashboard from "@/components/sections/hero/HeroFluidDashboard";
 import IntegrationsTileGrid from "@/components/sections/features/IntegrationsTileGrid";
+import LiquidGlassCarousel, { type LiquidGlassItem } from "@/components/library/osmo/sliders/LiquidGlassCarousel";
 import LaptopScroll, { type LaptopDashboardData } from "@/components/showcase/LaptopScroll";
 import FeaturesFluidUseCases from "@/components/sections/features/FeaturesFluidUseCases";
 import ServicesBeforeAfterSection, { type ServiceComparisonItem } from "@/components/sections/features/ServicesBeforeAfterSection";
@@ -9,6 +10,127 @@ import FaqStickyAccordion from "@/components/sections/faq/FaqStickyAccordion";
 import ContactFluidForm from "@/components/sections/contact/ContactFluidForm";
 import { R_BUSINESS_LOGO_MARK } from "@/constants/brand";
 import { useLocale } from "@/contexts/locale";
+
+const INDUSTRY_CAROUSEL_COPY = {
+  en: {
+    label: "Industry Showcase",
+    title: "Whether you lead in any sector.",
+    mutedTitle: "any sector.",
+    description:
+      "Explore how custom digital experiences look across every industry we serve — crafted to elevate trust, bookings, and growth.",
+    prevLabel: "Previous industry",
+    nextLabel: "Next industry",
+    items: [
+      {
+        image: "https://img.b2bpic.net/free-photo/beautiful-tropical-beach-front-hotel-resort-with-swimming-pool-paradise-destination-vacations-ge_1258-150769.jpg",
+        title: "Real Estate",
+        subtitle: "Property showcases & booking portals",
+        alt: "Beautiful tropical beach front hotel resort with swimming pool paradise destination for vacations ge",
+      },
+      {
+        image: "https://img.b2bpic.net/free-photo/low-angle-photography-grey-concrete-building_250224-362.jpg",
+        title: "Architecture & Engineering",
+        subtitle: "Portfolio platforms & client reviews",
+        alt: "Low-angle photography of grey concrete building",
+      },
+      {
+        image: "https://img.b2bpic.net/free-photo/silhouette-person-city_23-2149211334.jpg",
+        title: "Corporate Businesses",
+        subtitle: "Enterprise portals & digital systems",
+        alt: "Silhouette of person in the city",
+      },
+      {
+        image: "https://img.b2bpic.net/free-photo/light-falling-wooden-abstract-design_53876-95420.jpg",
+        title: "Consulting",
+        subtitle: "Credible presence & client scheduling",
+        alt: "Light falling on a wooden abstract design",
+      },
+      {
+        image: "https://img.b2bpic.net/free-photo/elegant-man-portrait_23-2148831158.jpg",
+        title: "Law Firms",
+        subtitle: "Authoritative design & inquiry flows",
+        alt: "Elegant man portrait",
+      },
+      {
+        image: "https://storage.googleapis.com/webild/users/user_3O479PwAKCuEZNArBASw1gFojtp/uploaded-1798459999535-wvgued6z.png",
+        title: "Restaurants",
+        subtitle: "Smart QR menus & direct ordering",
+        alt: "Grilled spiced chicken and rice platter with hummus, flatbread, and warm lantern lighting on a dark wooden table",
+      },
+      {
+        image: "https://img.b2bpic.net/free-photo/crop-couple-holding-hands-near-croissant_1153-2709.jpg",
+        title: "Cafés & Bakeries",
+        subtitle: "Interactive menus & pickup orders",
+        alt: "Crop couple holding hands near croissant",
+      },
+      {
+        image: "https://img.b2bpic.net/free-photo/abstract-store-with-futuristic-concept-architecture_23-2150862168.jpg",
+        title: "Fashion & Retail",
+        subtitle: "Bilingual e-commerce & inventory sync",
+        alt: "Abstract store with futuristic concept and architecture",
+      },
+    ] as LiquidGlassItem[],
+  },
+  ar: {
+    label: "نماذج القطاعات",
+    title: "سواء كان مجالك أي قطاع.",
+    mutedTitle: "أي قطاع.",
+    description:
+      "استعرض كيف تبدو التجارب الرقمية المصممة حسب الطلب لمختلف القطاعات التي نخدمها لتعزيز الثقة والحجوزات والنمو.",
+    prevLabel: "القطاع السابق",
+    nextLabel: "القطاع التالي",
+    items: [
+      {
+        image: "https://img.b2bpic.net/free-photo/minimalist-architecture-space_23-2151912512.jpg",
+        title: "العقارات",
+        subtitle: "واجهات عرض العقارات وبوابات الحجز",
+        alt: "Minimalist architecture space",
+      },
+      {
+        image: "https://img.b2bpic.net/free-photo/metal-scene-transparent-perspective-skyscraper_1127-2768.jpg",
+        title: "العمارة والهندسة",
+        subtitle: "منصات الأعمال ومراجعة المشاريع",
+        alt: "metal scene transparent perspective skyscraper",
+      },
+      {
+        image: "https://img.b2bpic.net/free-photo/silhouette-female-executive-with-briefcase_1098-661.jpg",
+        title: "الشركات والمؤسسات",
+        subtitle: "بوابات المؤسسات والأنظمة الرقمية",
+        alt: "Silhouette of female executive with briefcase",
+      },
+      {
+        image: "https://img.b2bpic.net/free-photo/view-photorealistic-modern-lamp_23-2151039005.jpg",
+        title: "الاستشارات",
+        subtitle: "حضور رقمي موثوق وحجز الجلسات",
+        alt: "View of photorealistic modern lamp",
+      },
+      {
+        image: "https://img.b2bpic.net/free-photo/ancient-book-luxury-table_23-2147767249.jpg",
+        title: "مكاتب المحاماة",
+        subtitle: "تصميم رصين وتدفق استشارات منظم",
+        alt: "Ancient book on luxury table",
+      },
+      {
+        image: "https://storage.googleapis.com/webild/users/user_3O479PwAKCuEZNArBASw1gFojtp/uploaded-1798459999535-wvgued6z.png",
+        title: "المطاعم",
+        subtitle: "قوائم QR ذكية وطلب مباشر",
+        alt: "طبق دجاج مشوي متبل مع أرز وحمص وخبز طازج وإضاءة فانوس دافئة على طاولة خشبية داكنة",
+      },
+      {
+        image: "https://img.b2bpic.net/free-photo/top-view-croissants-tray_23-2149395317.jpg",
+        title: "المقاهي والمخابز",
+        subtitle: "قوائم تفاعلية وطلبات استلام سريعة",
+        alt: "Top view of croissants on a tray",
+      },
+      {
+        image: "https://img.b2bpic.net/free-photo/still-life-with-classic-shirts-hanger_23-2150828595.jpg",
+        title: "الأزياء والتجزئة",
+        subtitle: "متاجر إلكترونية ثنائية اللغة ومزامنة مخزون",
+        alt: "Still life with classic shirts on hanger",
+      },
+    ] as LiquidGlassItem[],
+  },
+};
 
 const STUDIO_DASHBOARD_EN: LaptopDashboardData = {
   appName: "R Business",
@@ -908,6 +1030,18 @@ export default function HomePage() {
           description={c.integrations.description}
           button={c.integrations.button}
           items={[...c.integrations.items]}
+        />
+      </div>
+
+      <div id="industries-carousel" data-webild-section="LiquidGlassCarousel" data-webild-section-id="LiquidGlassCarousel-1" data-section="industries-carousel">
+        <LiquidGlassCarousel
+          label={INDUSTRY_CAROUSEL_COPY[locale].label}
+          title={INDUSTRY_CAROUSEL_COPY[locale].title}
+          mutedTitle={INDUSTRY_CAROUSEL_COPY[locale].mutedTitle}
+          description={INDUSTRY_CAROUSEL_COPY[locale].description}
+          prevLabel={INDUSTRY_CAROUSEL_COPY[locale].prevLabel}
+          nextLabel={INDUSTRY_CAROUSEL_COPY[locale].nextLabel}
+          items={INDUSTRY_CAROUSEL_COPY[locale].items}
         />
       </div>
 

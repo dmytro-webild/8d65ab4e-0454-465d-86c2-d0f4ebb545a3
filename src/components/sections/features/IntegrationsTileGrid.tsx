@@ -31,6 +31,7 @@ import {
 } from "lucide-react";
 import MutedAccentTitle from "@/components/kit/MutedAccentTitle";
 import { useKitMotion } from "@/components/kit/kitMotion";
+import ButtonMagnetic from "@/components/buttons/ButtonMagnetic";
 
 type Integration = { name: string; category?: string; icon?: string };
 
@@ -127,10 +128,10 @@ export default function IntegrationsTileGrid({
               )}
               {button && (
                 <motion.div {...rise(0.18)} className="mt-6">
-                  <a href={button.href} className="btn-primary">
+                  <ButtonMagnetic href={button.href} className="btn-primary">
                     {button.text}
                     <ArrowRight size={14} aria-hidden="true" className="rtl:rotate-180" />
-                  </a>
+                  </ButtonMagnetic>
                 </motion.div>
               )}
             </div>

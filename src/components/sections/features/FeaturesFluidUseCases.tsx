@@ -21,6 +21,7 @@ import {
 import FluidPanel from "@/components/kit/FluidPanel";
 import MutedAccentTitle from "@/components/kit/MutedAccentTitle";
 import { useKitMotion } from "@/components/kit/kitMotion";
+import ButtonMagnetic from "@/components/buttons/ButtonMagnetic";
 
 type Tone = "done" | "pending" | "alert";
 
@@ -429,10 +430,10 @@ export default function FeaturesFluidUseCases({
               )}
               {button && (
                 <motion.div {...rise(0.18)} className="mt-6">
-                  <a href={button.href} className="btn-primary">
+                  <ButtonMagnetic href={button.href} className="btn-primary">
                     {button.text}
                     <ArrowRight size={14} aria-hidden="true" className="rtl:rotate-180" />
-                  </a>
+                  </ButtonMagnetic>
                 </motion.div>
               )}
             </div>

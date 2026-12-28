@@ -23,6 +23,7 @@ import {
   Wallet,
   type LucideIcon,
 } from "lucide-react";
+import ButtonMagnetic from "@/components/buttons/ButtonMagnetic";
 import FluidPanel from "@/components/kit/FluidPanel";
 import MutedAccentTitle from "@/components/kit/MutedAccentTitle";
 import { useKitMotion } from "@/components/kit/kitMotion";
@@ -269,14 +270,14 @@ export default function HeroFluidDashboard({
           {(primaryButton || secondaryButton) && (
             <motion.div {...rise(3)} className="mt-8 flex flex-wrap gap-3">
               {primaryButton && (
-                <a href={primaryButton.href} className="btn-primary">
+                <ButtonMagnetic href={primaryButton.href} className="btn-primary">
                   <p>{primaryButton.text}</p>
-                </a>
+                </ButtonMagnetic>
               )}
               {secondaryButton && (
-                <a href={secondaryButton.href} className="btn-secondary">
+                <ButtonMagnetic href={secondaryButton.href} className="btn-secondary">
                   <p>{secondaryButton.text}</p>
-                </a>
+                </ButtonMagnetic>
               )}
             </motion.div>
           )}

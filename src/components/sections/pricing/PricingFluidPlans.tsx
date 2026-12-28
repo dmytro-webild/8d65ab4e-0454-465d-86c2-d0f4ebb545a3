@@ -3,6 +3,7 @@ import { ArrowRight, Check, Minus } from "lucide-react";
 import FluidPanel from "@/components/kit/FluidPanel";
 import MutedAccentTitle from "@/components/kit/MutedAccentTitle";
 import { useKitMotion } from "@/components/kit/kitMotion";
+import ButtonMagnetic from "@/components/buttons/ButtonMagnetic";
 
 type Plan = {
   number?: string;
@@ -128,10 +129,10 @@ export default function PricingFluidPlans({
               )}
               {button && (
                 <motion.div {...rise(0.18)} className="mt-6">
-                  <a href={button.href} className="btn-primary">
+                  <ButtonMagnetic href={button.href} className="btn-primary">
                     {button.text}
                     <ArrowRight size={14} aria-hidden="true" className="rtl:rotate-180" />
-                  </a>
+                  </ButtonMagnetic>
                 </motion.div>
               )}
             </div>
@@ -248,10 +249,10 @@ export default function PricingFluidPlans({
 
                 <div className={plan.button ? "mt-auto px-3 pb-4" : "hidden lg:block"}>
                   {plan.button && (
-                    <a href={plan.button.href} className={`${isFeatured ? "btn-secondary" : "btn-primary"} w-full`}>
+                    <ButtonMagnetic href={plan.button.href} className={`${isFeatured ? "btn-secondary" : "btn-primary"} w-full`}>
                       {plan.button.text}
                       <ArrowRight size={14} aria-hidden="true" className="rtl:rotate-180" />
-                    </a>
+                    </ButtonMagnetic>
                   )}
                 </div>
               </motion.li>
@@ -345,10 +346,10 @@ export default function PricingFluidPlans({
                   )}
                 </div>
                 {closingCta.button && (
-                  <a href={closingCta.button.href} className="btn-secondary shrink-0 px-7">
+                  <ButtonMagnetic href={closingCta.button.href} className="btn-secondary shrink-0 px-7">
                     {closingCta.button.text}
                     <ArrowRight size={15} aria-hidden="true" className="rtl:rotate-180" />
-                  </a>
+                  </ButtonMagnetic>
                 )}
               </div>
             </FluidPanel>

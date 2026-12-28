@@ -3,6 +3,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from "motion/react"
 import { useKitMotion } from "@/components/kit/kitMotion";
 import { useSiteForm } from "@/components/kit/submitForm";
 import { InstagramIcon, WhatsAppIcon } from "@/components/SocialIcons";
+import ButtonMagnetic from "@/components/buttons/ButtonMagnetic";
 
 type SocialIcon = "instagram" | "whatsapp";
 type Link = { text: string; href: string; dir?: "ltr" | "rtl"; icon?: SocialIcon; external?: boolean };
@@ -117,14 +118,14 @@ export default function FooterSubscribeWordmark({
                 placeholder={subscribe.placeholder}
                 className="min-w-0 flex-1 bg-transparent px-4 text-start text-[length:var(--text-small)] text-foreground outline-none placeholder:text-muted-foreground"
               />
-              <button
+              <ButtonMagnetic
                 type="submit"
                 disabled={form.sent || form.sending}
-                aria-live="polite"
+                ariaLive="polite"
                 className="shrink-0 whitespace-nowrap rounded-full bg-deep px-5 text-[length:var(--text-small)] font-semibold text-primary-foreground transition-colors hover:bg-deep/90"
               >
                 {form.sent ? successText : form.sending ? sendingText : form.failed ? errorText : subscribe.button}
-              </button>
+              </ButtonMagnetic>
             </form>
           </motion.div>
 
@@ -167,16 +168,16 @@ export default function FooterSubscribeWordmark({
                 const iconNode = renderSocialIcon(social.icon);
                 return (
                   <li key={`${social.text}-${i}`}>
-                    <a
+                    <ButtonMagnetic
                       href={social.href}
                       target={social.external ? "_blank" : undefined}
                       rel={social.external ? "noopener noreferrer" : undefined}
-                      aria-label={social.text}
+                      ariaLabel={social.text}
                       className="inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-full border border-deep/12 bg-card px-3.5 text-[length:var(--text-small)] font-medium text-deep transition-colors hover:border-deep/25 hover:bg-secondary hover:text-deep"
                     >
                       {iconNode}
                       <span>{social.text}</span>
-                    </a>
+                    </ButtonMagnetic>
                   </li>
                 );
               })}

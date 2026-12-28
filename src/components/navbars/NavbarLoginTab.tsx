@@ -5,6 +5,7 @@ import { AnimatePresence, animate, motion, useMotionValue, useMotionValueEvent, 
 import { Globe } from "lucide-react";
 import { useKitMotion } from "@/components/kit/kitMotion";
 import useMenuDialog from "@/components/kit/useMenuDialog";
+import ButtonMagnetic from "@/components/buttons/ButtonMagnetic";
 
 type NavItem = { name: string; href: string };
 type Button = { text: string; href: string };
@@ -115,36 +116,36 @@ export default function NavbarLoginTab({
 
             <div className="ms-auto flex shrink-0 items-center gap-2 lg:ms-0">
               {languageLabel && onToggleLanguage && (
-                <button
+                <ButtonMagnetic
                   type="button"
                   onClick={onToggleLanguage}
-                  aria-label={`Switch language to ${languageLabel}`}
-                  className="inline-flex h-10 items-center gap-1.5 rounded-full border border-deep/12 bg-white/75 px-3 text-[length:var(--text-label)] font-semibold text-deep transition-[background-color,transform] duration-200 hover:bg-white active:scale-95"
+                  ariaLabel={`Switch language to ${languageLabel}`}
+                  className="inline-flex h-10 items-center gap-1.5 rounded-full border border-deep/12 bg-white/75 px-3 text-[length:var(--text-label)] font-semibold text-deep transition-colors duration-200 hover:bg-white"
                 >
                   <Globe size={14} aria-hidden="true" className="text-muted-foreground" />
                   <span>{languageLabel}</span>
-                </button>
+                </ButtonMagnetic>
               )}
               {secondaryButton && (
-                <a href={secondaryButton.href} className="btn-secondary hidden !min-h-10 !px-4 xl:inline-flex">
+                <ButtonMagnetic href={secondaryButton.href} className="btn-secondary hidden !min-h-10 !px-4 xl:inline-flex">
                   <p>{secondaryButton.text}</p>
-                </a>
+                </ButtonMagnetic>
               )}
               {primaryButton && (
-                <a href={primaryButton.href} className="btn-primary hidden !min-h-10 !px-4 lg:inline-flex">
+                <ButtonMagnetic href={primaryButton.href} className="btn-primary hidden !min-h-10 !px-4 lg:inline-flex">
                   <p>{primaryButton.text}</p>
-                </a>
+                </ButtonMagnetic>
               )}
-              <button
+              <ButtonMagnetic
                 type="button"
-                aria-expanded={open}
-                aria-label={open ? closeText : menuText}
+                ariaExpanded={open}
+                ariaLabel={open ? closeText : menuText}
                 onClick={() => setOpen((value) => !value)}
                 className="flex size-10 flex-col items-center justify-center gap-[0.3rem] rounded-full border border-deep/12 bg-white/80 text-deep transition-colors hover:bg-white lg:hidden"
               >
                 <div aria-hidden="true" className={`h-px w-4 bg-current transition-transform duration-300 ${open ? "translate-y-[0.19rem] rotate-45" : ""}`} />
                 <div aria-hidden="true" className={`h-px w-4 bg-current transition-transform duration-300 ${open ? "-translate-y-[0.19rem] -rotate-45" : ""}`} />
-              </button>
+              </ButtonMagnetic>
             </div>
           </motion.div>
         </div>
@@ -188,14 +189,14 @@ export default function NavbarLoginTab({
                 className="mt-7 grid gap-2.5"
               >
                 {primaryButton && (
-                  <a href={primaryButton.href} onClick={() => setOpen(false)} className="btn-primary w-full">
+                  <ButtonMagnetic href={primaryButton.href} onClick={() => setOpen(false)} className="btn-primary w-full">
                     <p>{primaryButton.text}</p>
-                  </a>
+                  </ButtonMagnetic>
                 )}
                 {secondaryButton && (
-                  <a href={secondaryButton.href} onClick={() => setOpen(false)} className="btn-secondary w-full">
+                  <ButtonMagnetic href={secondaryButton.href} onClick={() => setOpen(false)} className="btn-secondary w-full">
                     <p>{secondaryButton.text}</p>
-                  </a>
+                  </ButtonMagnetic>
                 )}
               </motion.div>
             )}
