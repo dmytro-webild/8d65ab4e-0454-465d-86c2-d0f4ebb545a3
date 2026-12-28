@@ -96,9 +96,9 @@ type FloatingSocialsProps = {
 };
 
 export default function FloatingSocials({
-  instagramHref = "#",
+  instagramHref = "https://www.instagram.com/rbusiness.digital?avpt=MWJoaW1vOWE5ZDR4ZA%3D%3D&utm_source=qr",
   instagramLabel = "Instagram",
-  whatsappHref = "https://wa.me/96896569962",
+  whatsappHref = "https://wa.link/x2sov8",
   whatsappLabel = "WhatsApp",
 }: FloatingSocialsProps) {
   return (
@@ -109,6 +109,7 @@ export default function FloatingSocials({
       <FloatingGlassOrb
         href={instagramHref}
         label={instagramLabel}
+        external
         delay={0}
         floatRange={7}
         glowClass="shadow-[0_14px_34px_-8px_rgba(221,42,123,0.48),0_4px_14px_-4px_rgba(129,52,175,0.35)] hover:shadow-[0_18px_40px_-8px_rgba(221,42,123,0.62),0_6px_18px_-4px_rgba(245,133,41,0.4)]"
