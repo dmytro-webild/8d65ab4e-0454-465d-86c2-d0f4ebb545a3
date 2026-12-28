@@ -74,13 +74,13 @@ const COPY: Record<
         id: "cafe",
         number: "02",
         label: "Café & Drinks",
-        brandName: "Kora Craft Bar",
-        category: "Interactive Beverage Menu",
-        summary: "Dynamic drink switcher, temperature & size selector, tasting notes, and a live pickup bag counter.",
+        brandName: "Kora Fizz",
+        category: "3D Can & Online Shop",
+        summary: "Playful botanical drinks storefront with vivid calm flavour themes, a 3D spinning can that transforms with every flavour, café bar menu, and full online shop cart.",
         routePath: "rbusiness.digital / demos / cafe",
         coverSrc: "https://img.b2bpic.net/free-photo/ice-coffee_1339-3420.jpg",
         coverAlt: "Ice coffee",
-        highlights: ["Flavor switcher", "Size & temp", "Live pickup bag"],
+        highlights: ["3D flavour can", "Vivid calm UI", "Online shop"],
       },
       {
         id: "automotive",
@@ -133,13 +133,13 @@ const COPY: Record<
         id: "cafe",
         number: "02",
         label: "المقاهي والمشروبات",
-        brandName: "كورا كافيه",
-        category: "قائمة مشروبات تفاعلية",
-        summary: "تبديل سلس بين النكهات مع اختيار الحرارة والحجم ونكهات التذوق وسلة استلام مباشرة.",
+        brandName: "كورا فيز",
+        category: "عبوة 3D ومتجر إلكتروني",
+        summary: "متجر مشروبات نباتية مرح بألوان هادئة وزاهية مع عبوة ثلاثية الأبعاد تتغير مع كل نكهة وقائمة مقهى وسلة تسوق إلكترونية متكاملة.",
         routePath: "rbusiness.digital / demos / cafe",
         coverSrc: "https://img.b2bpic.net/free-photo/high-angle-fresh-frappe-arrangement-black-cloth_23-2148623250.jpg",
         coverAlt: "High angle fresh frappe arrangement on black cloth",
-        highlights: ["تبديل النكهات", "الحرارة والحجم", "سلة استلام"],
+        highlights: ["عبوة 3D متغيرة", "ألوان هادئة", "متجر إلكتروني"],
       },
       {
         id: "automotive",
@@ -181,7 +181,7 @@ export default function InteractiveDemosSection({
   const c = COPY[locale];
   const reduce = useReducedMotion();
   const { ease, base } = useKitMotion();
-  const [activeId, setActiveId] = useState<DemoId>("real-estate");
+  const [activeId, setActiveId] = useState<DemoId>("cafe");
   const stageRef = useRef<HTMLDivElement>(null);
 
   const activeIndex = c.demos.findIndex((d) => d.id === activeId);

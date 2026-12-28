@@ -24,34 +24,34 @@ const INDUSTRY_CAROUSEL_COPY = {
     nextLabel: "Next industry",
     items: [
       {
-        image: "https://img.b2bpic.net/free-photo/beautiful-tropical-beach-front-hotel-resort-with-swimming-pool-paradise-destination-vacations-ge_1258-150769.jpg",
+        image: "https://img.b2bpic.net/free-photo/vintage-hot-coffee-cup-with-nice-latte-art-decoration-old-wooden-texture-table_1150-6338.jpg",
         title: "Real Estate",
         subtitle: "Property showcases & booking portals",
-        alt: "Beautiful tropical beach front hotel resort with swimming pool paradise destination for vacations ge",
+        alt: "Vintage hot coffee cup with nice Latte art decoration on old wooden texture table",
       },
       {
-        image: "https://img.b2bpic.net/free-photo/low-angle-photography-grey-concrete-building_250224-362.jpg",
+        image: "https://img.b2bpic.net/free-photo/coffee-cup-with-blurred-background_23-2148164694.jpg",
         title: "Architecture & Engineering",
         subtitle: "Portfolio platforms & client reviews",
-        alt: "Low-angle photography of grey concrete building",
+        alt: "Coffee cup with blurred background",
       },
       {
-        image: "https://img.b2bpic.net/free-photo/silhouette-person-city_23-2149211334.jpg",
+        image: "https://img.b2bpic.net/free-photo/waitress-pouring-milk-into-coffee-cup-counter_107420-12302.jpg",
         title: "Corporate Businesses",
         subtitle: "Enterprise portals & digital systems",
-        alt: "Silhouette of person in the city",
+        alt: "Waitress pouring milk into coffee cup at counter",
       },
       {
-        image: "https://img.b2bpic.net/free-photo/light-falling-wooden-abstract-design_53876-95420.jpg",
+        image: "https://img.b2bpic.net/free-photo/refreshing-hibiscus-ice-tea-clear-glass-container_23-2149893577.jpg",
         title: "Consulting",
         subtitle: "Credible presence & client scheduling",
-        alt: "Light falling on a wooden abstract design",
+        alt: "Refreshing hibiscus ice tea in clear glass container",
       },
       {
-        image: "https://img.b2bpic.net/free-photo/elegant-man-portrait_23-2148831158.jpg",
+        image: "https://img.b2bpic.net/free-photo/wicker-chair-near-white-round-table-with-coffee-cup-breakfast-smoothie-cheesecake_23-2148067145.jpg",
         title: "Law Firms",
         subtitle: "Authoritative design & inquiry flows",
-        alt: "Elegant man portrait",
+        alt: "Wicker chair near the white round table with coffee cup; breakfast; smoothie and cheesecake",
       },
       {
         image: "https://storage.googleapis.com/webild/users/user_3O479PwAKCuEZNArBASw1gFojtp/uploaded-1798459999535-wvgued6z.png",
@@ -60,16 +60,16 @@ const INDUSTRY_CAROUSEL_COPY = {
         alt: "Grilled spiced chicken and rice platter with hummus, flatbread, and warm lantern lighting on a dark wooden table",
       },
       {
-        image: "https://img.b2bpic.net/free-photo/crop-couple-holding-hands-near-croissant_1153-2709.jpg",
+        image: "https://img.b2bpic.net/free-photo/palatable-croissant-strawberries_23-2147717710.jpg",
         title: "Cafés & Bakeries",
         subtitle: "Interactive menus & pickup orders",
-        alt: "Crop couple holding hands near croissant",
+        alt: "Palatable croissant and strawberries",
       },
       {
-        image: "https://img.b2bpic.net/free-photo/abstract-store-with-futuristic-concept-architecture_23-2150862168.jpg",
+        image: "https://img.b2bpic.net/free-photo/office-workers-working-together-as-team_23-2149310940.jpg",
         title: "Fashion & Retail",
         subtitle: "Bilingual e-commerce & inventory sync",
-        alt: "Abstract store with futuristic concept and architecture",
+        alt: "Office workers working together as a team",
       },
     ] as LiquidGlassItem[],
   },
@@ -83,34 +83,34 @@ const INDUSTRY_CAROUSEL_COPY = {
     nextLabel: "القطاع التالي",
     items: [
       {
-        image: "https://img.b2bpic.net/free-photo/minimalist-architecture-space_23-2151912512.jpg",
+        image: "https://img.b2bpic.net/free-photo/top-view-french-macarons-colored-with-roses-pink-table-cake-biscuit-sugar-sweet_140725-28561.jpg",
         title: "العقارات",
         subtitle: "واجهات عرض العقارات وبوابات الحجز",
-        alt: "Minimalist architecture space",
+        alt: "A top view french macarons colored with roses on the pink table cake biscuit sugar sweet",
       },
       {
-        image: "https://img.b2bpic.net/free-photo/metal-scene-transparent-perspective-skyscraper_1127-2768.jpg",
+        image: "https://img.b2bpic.net/free-photo/closeup-shot-cafe-wooden-table-with-jar-decorative-flowers-against-blurred-background_181624-59999.jpg",
         title: "العمارة والهندسة",
         subtitle: "منصات الأعمال ومراجعة المشاريع",
-        alt: "metal scene transparent perspective skyscraper",
+        alt: "Closeup shot of a cafe wooden table with a jar of decorative flowers against a blurred background",
       },
       {
-        image: "https://img.b2bpic.net/free-photo/silhouette-female-executive-with-briefcase_1098-661.jpg",
+        image: "https://img.b2bpic.net/free-photo/still-life-with-iced-coffee-beverage_23-2149648693.jpg",
         title: "الشركات والمؤسسات",
         subtitle: "بوابات المؤسسات والأنظمة الرقمية",
-        alt: "Silhouette of female executive with briefcase",
+        alt: "Still life with iced coffee beverage",
       },
       {
-        image: "https://img.b2bpic.net/free-photo/view-photorealistic-modern-lamp_23-2151039005.jpg",
+        image: "https://img.b2bpic.net/free-photo/portrait-smiling-asian-female-barista-making-coffee-holding-cup-tea-taking-it-cafe-clie_1258-138284.jpg",
         title: "الاستشارات",
         subtitle: "حضور رقمي موثوق وحجز الجلسات",
-        alt: "View of photorealistic modern lamp",
+        alt: "Portrait of smiling asian female barista making coffee holding cup of tea and taking it to cafe clie",
       },
       {
-        image: "https://img.b2bpic.net/free-photo/ancient-book-luxury-table_23-2147767249.jpg",
+        image: "https://img.b2bpic.net/free-photo/cups-coffee_209303-16.jpg",
         title: "مكاتب المحاماة",
         subtitle: "تصميم رصين وتدفق استشارات منظم",
-        alt: "Ancient book on luxury table",
+        alt: "Cups Of Coffee",
       },
       {
         image: "https://storage.googleapis.com/webild/users/user_3O479PwAKCuEZNArBASw1gFojtp/uploaded-1798459999535-wvgued6z.png",
@@ -119,16 +119,16 @@ const INDUSTRY_CAROUSEL_COPY = {
         alt: "طبق دجاج مشوي متبل مع أرز وحمص وخبز طازج وإضاءة فانوس دافئة على طاولة خشبية داكنة",
       },
       {
-        image: "https://img.b2bpic.net/free-photo/top-view-croissants-tray_23-2149395317.jpg",
+        image: "https://img.b2bpic.net/free-photo/table-set-dinning-table_1339-3434.jpg",
         title: "المقاهي والمخابز",
         subtitle: "قوائم تفاعلية وطلبات استلام سريعة",
-        alt: "Top view of croissants on a tray",
+        alt: "table set on dinning table",
       },
       {
-        image: "https://img.b2bpic.net/free-photo/still-life-with-classic-shirts-hanger_23-2150828595.jpg",
+        image: "https://img.b2bpic.net/free-photo/macaroon_74190-5719.jpg",
         title: "الأزياء والتجزئة",
         subtitle: "متاجر إلكترونية ثنائية اللغة ومزامنة مخزون",
-        alt: "Still life with classic shirts on hanger",
+        alt: "Macaroon",
       },
     ] as LiquidGlassItem[],
   },
@@ -660,8 +660,8 @@ const HOME_COPY = {
         title: "Need help?",
         description: "Speak directly with our studio.",
         button: { text: "Contact Support", href: "#contact" },
-        imageSrc: "https://img.b2bpic.net/free-photo/close-up-empty-business-space-with-conference-desk-briefing-meeting-nobody-startup-space-with-technology-plan-project-presentation-with-data-charts-analysis-no-people_482257-33711.jpg?_wi=1",
-        imageAlt: "Empty modern business office space with conference desk and presentation screen, no people",
+        imageSrc: "https://img.b2bpic.net/free-photo/person-paying-with-nfc-technology-restaurant_23-2150039464.jpg",
+        imageAlt: "Person paying with nfc technology at a restaurant",
       },
     },
     contact: {
@@ -969,8 +969,8 @@ const HOME_COPY = {
         title: "تحتاج مساعدة؟",
         description: "تحدث مباشرة مع فريقنا.",
         button: { text: "تواصل مع الدعم", href: "#contact" },
-        imageSrc: "https://img.b2bpic.net/free-photo/close-up-empty-business-space-with-conference-desk-briefing-meeting-nobody-startup-space-with-technology-plan-project-presentation-with-data-charts-analysis-no-people_482257-33711.jpg?_wi=2",
-        imageAlt: "Empty modern business office space with conference desk and presentation screen, no people",
+        imageSrc: "https://img.b2bpic.net/free-photo/portrait-smiling-asian-entrepreneur-independent-coffee-shop-owner-wearing-apron-working-cafe-w_1258-138272.jpg",
+        imageAlt: "Portrait of smiling asian entrepreneur independent coffee shop owner wearing apron working in cafe w",
       },
     },
     contact: {
@@ -1016,52 +1016,52 @@ const HOME_COPY = {
 
 const HERO_WALL_ITEMS = [
   {
-    imageSrc: "https://img.b2bpic.net/free-photo/luxurious-modern-villa-nestled-mountain-gorge_23-2152008244.jpg",
-    imageAlt: "Luxury hillside real estate web platform preview",
+    imageSrc: "https://img.b2bpic.net/free-photo/closeup-coffee-machine-making-espresso-drink_53876-33550.jpg",
+    imageAlt: "Closeup of coffee machine making espresso drink",
   },
   {
-    imageSrc: "https://img.b2bpic.net/free-photo/beautiful-tropical-beach-front-hotel-resort-with-swimming-pool-paradise-destination-vacations-ge_1258-150769.jpg",
-    imageAlt: "Resort and hospitality booking website showcase",
+    imageSrc: "https://img.b2bpic.net/free-photo/vintage-hot-coffee-cup-with-nice-latte-art-decoration-old-wooden-texture-table_1150-6338.jpg",
+    imageAlt: "Vintage hot coffee cup with nice Latte art decoration on old wooden texture table",
   },
   {
-    imageSrc: "https://img.b2bpic.net/free-photo/view-3d-car-with-sketch-effect_23-2150998518.jpg",
-    imageAlt: "View of 3d car with sketch effect",
+    imageSrc: "https://img.b2bpic.net/free-photo/empty-wood-chair_1339-5506.jpg",
+    imageAlt: "empty wood chair",
   },
   {
-    imageSrc: "https://img.b2bpic.net/free-photo/low-angle-photography-grey-concrete-building_250224-362.jpg",
-    imageAlt: "Architecture studio digital portfolio preview",
+    imageSrc: "https://img.b2bpic.net/free-photo/coffee-cup-with-blurred-background_23-2148164694.jpg",
+    imageAlt: "Coffee cup with blurred background",
   },
   {
-    imageSrc: "https://img.b2bpic.net/free-photo/still-life-fashion-designer-s-office_23-2151272917.jpg",
-    imageAlt: "Still life of fashion designers office",
+    imageSrc: "https://img.b2bpic.net/free-photo/glass-cup-coffee-latte-piece-fabric-pampas-grass-blue-background_114579-74480.jpg",
+    imageAlt: "Glass cup of coffee latte on piece of fabric next to pampas grass , on the blue background.",
   },
   {
-    imageSrc: "https://img.b2bpic.net/free-photo/homepage-concept-with-search-bar_23-2150040214.jpg",
-    imageAlt: "Homepage concept with search bar",
+    imageSrc: "https://img.b2bpic.net/free-photo/person-cafe-enjoying-book_23-2150064702.jpg",
+    imageAlt: "Person in a cafe enjoying a book",
   },
   {
     imageSrc: "https://storage.googleapis.com/webild/users/user_3O479PwAKCuEZNArBASw1gFojtp/uploaded-1798459999535-wvgued6z.png",
     imageAlt: "Hospitality and restaurant smart ordering preview",
   },
   {
-    imageSrc: "https://img.b2bpic.net/free-photo/silhouette-person-city_23-2149211334.jpg",
-    imageAlt: "Enterprise strategy studio website showcase",
+    imageSrc: "https://img.b2bpic.net/free-photo/waitress-pouring-milk-into-coffee-cup-counter_107420-12302.jpg",
+    imageAlt: "Waitress pouring milk into coffee cup at counter",
   },
   {
-    imageSrc: "https://img.b2bpic.net/free-photo/light-falling-wooden-abstract-design_53876-95420.jpg",
-    imageAlt: "Consulting and editorial web experience preview",
+    imageSrc: "https://img.b2bpic.net/free-photo/refreshing-hibiscus-ice-tea-clear-glass-container_23-2149893577.jpg",
+    imageAlt: "Refreshing hibiscus ice tea in clear glass container",
   },
   {
-    imageSrc: "https://img.b2bpic.net/free-vector/professional-dashboard-user-panel_23-2148358961.jpg",
-    imageAlt: "Professional dashboard user panel",
+    imageSrc: "https://img.b2bpic.net/free-photo/high-angle-hot-beverage-with-ingredients_23-2148453557.jpg",
+    imageAlt: "High angle hot beverage with ingredients",
   },
   {
-    imageSrc: "https://img.b2bpic.net/free-photo/portrait-young-professional-woman-looking-away_23-2148452695.jpg",
-    imageAlt: "Portrait of young professional woman looking away",
+    imageSrc: "https://img.b2bpic.net/free-photo/set-cookies-coffee-beans-grinded-coffee-coffee-cups-grungy-grey-background-high-angle-view_176474-64426.jpg",
+    imageAlt: "Set of cookies, coffee beans, grinded coffee and coffee in cups on a grungy grey background. high angle view.",
   },
   {
-    imageSrc: "https://img.b2bpic.net/free-photo/modern-laptop-with-blank-white-screen-isolated-black-background-close-up_169016-62680.jpg",
-    imageAlt: "Modern laptop with blank white screen isolated on black background Close up",
+    imageSrc: "https://img.b2bpic.net/free-photo/table-ready-lunch_1162-65.jpg",
+    imageAlt: "Table ready for lunch",
   },
 ];
 
@@ -1433,18 +1433,18 @@ export default function HomePage() {
           variant="reply"
           avatars={[
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/young-successful-businessman-smiling-posing-with-crossed-arms-office_176420-913.jpg",
-              imageAlt: "Young successful businessman smiling, posing with crossed arms, over office",
+              imageSrc: "https://img.b2bpic.net/free-photo/waiter-making-cup-coffee-from-espresso-machine_107420-65855.jpg",
+              imageAlt: "Waiter making cup of coffee from espresso machine",
               initials: "JH",
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/portrait-businesswoman-manager-talking-coworker-office-sitting-with-laptop_1258-194648.jpg",
-              imageAlt: "Portrait of businesswoman manager talking to a coworker in an office sitting with laptop",
+              imageSrc: "https://img.b2bpic.net/free-photo/delicious-warm-winter-drink_23-2151876911.jpg",
+              imageAlt: "Delicious warm winter drink",
               initials: "MP",
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/businesswoman-working-with-laptop-touchpad_1262-5986.jpg",
-              imageAlt: "Businesswoman working with laptop and touchpad",
+              imageSrc: "https://img.b2bpic.net/free-photo/table-set-dinning-table_1339-3428.jpg",
+              imageAlt: "table set on dinning table",
               initials: "PK",
             },
           ]}
