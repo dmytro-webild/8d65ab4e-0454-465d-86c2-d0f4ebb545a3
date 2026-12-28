@@ -4,7 +4,7 @@ import InteractiveDemosSection from "@/components/sections/features/InteractiveD
 import LiquidGlassCarousel, { type LiquidGlassItem } from "@/components/library/osmo/sliders/LiquidGlassCarousel";
 import LaptopScroll, { type LaptopDashboardData } from "@/components/showcase/LaptopScroll";
 import FeaturesFluidUseCases from "@/components/sections/features/FeaturesFluidUseCases";
-import ServicesBeforeAfterSection, { type ServiceComparisonItem } from "@/components/sections/features/ServicesBeforeAfterSection";
+import type { ServiceComparisonItem } from "@/components/sections/features/ServicesBeforeAfterSection";
 import PricingFluidPlans from "@/components/sections/pricing/PricingFluidPlans";
 import ProcessFluidSteps from "@/components/sections/features/ProcessFluidSteps";
 import FaqStickyAccordion from "@/components/sections/faq/FaqStickyAccordion";
@@ -434,14 +434,6 @@ const HOME_COPY = {
       mutedTitle: "Solutions",
       description: "E-commerce, smart ordering, and web portals built for scale.",
     },
-    comparison: {
-      label: "Before & After",
-      title: "Legacy workflows vs. tailored platforms.",
-      mutedTitle: "tailored platforms.",
-      description: "Drag to compare standard templates with tailored digital platforms.",
-      beforeLabel: "Before",
-      afterLabel: "After",
-    },
     pricing: {
       label: "Website Packages",
       title: "Website Packages",
@@ -743,14 +735,6 @@ const HOME_COPY = {
       title: "حلول رقمية متكاملة",
       mutedTitle: "متكاملة",
       description: "تجارة إلكترونية، وطلب ذكي، وبوابات ويب مصممة للنمو.",
-    },
-    comparison: {
-      label: "قبل وبعد",
-      title: "الأنظمة التقليدية مقابل المنصات المخصصة.",
-      mutedTitle: "المنصات المخصصة.",
-      description: "اسحب للمقارنة بين القوالب التقليدية والمنصات المخصصة.",
-      beforeLabel: "قبل",
-      afterLabel: "بعد",
     },
     pricing: {
       label: "باقات المواقع",
@@ -1251,18 +1235,6 @@ export default function HomePage() {
           title={c.services.title}
           mutedTitle={c.services.mutedTitle}
           description={c.services.description}
-          items={serviceItems}
-        />
-      </div>
-
-      <div id="services-comparison" data-webild-section="BeforeAfterSplitSlider" data-webild-section-id="BeforeAfterSplitSlider-1" data-section="services-comparison">
-        <ServicesBeforeAfterSection
-          label={c.comparison.label}
-          title={c.comparison.title}
-          mutedTitle={c.comparison.mutedTitle}
-          description={c.comparison.description}
-          beforeLabel={c.comparison.beforeLabel}
-          afterLabel={c.comparison.afterLabel}
           items={serviceItems}
         />
       </div>

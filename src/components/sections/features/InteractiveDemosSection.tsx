@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   ArrowLeft,
@@ -12,7 +12,6 @@ import {
 import MutedAccentTitle from "@/components/kit/MutedAccentTitle";
 import { useKitMotion } from "@/components/kit/kitMotion";
 import ButtonMagnetic from "@/components/buttons/ButtonMagnetic";
-import Media from "@/components/kit/Media";
 import RealEstateDemo from "./demos/RealEstateDemo";
 import CafeDemo from "./demos/CafeDemo";
 import AutomotiveDemo from "./demos/AutomotiveDemo";
@@ -42,10 +41,6 @@ const COPY: Record<
     liveBadge: string;
     prevLabel: string;
     nextLabel: string;
-    openDemo: string;
-    activeLabel: string;
-    includedHeading: string;
-    includedSub: string;
     demos: DemoMeta[];
   }
 > = {
@@ -53,10 +48,6 @@ const COPY: Record<
     liveBadge: "Interactive Preview",
     prevLabel: "Previous demo",
     nextLabel: "Next demo",
-    openDemo: "Load Demo",
-    activeLabel: "Viewing Now",
-    includedHeading: "All four demos, built right in.",
-    includedSub: "Select any industry showcase below to load it directly in the interactive stage above.",
     demos: [
       {
         id: "real-estate",
@@ -112,10 +103,6 @@ const COPY: Record<
     liveBadge: "معاينة تفاعلية",
     prevLabel: "النموذج السابق",
     nextLabel: "النموذج التالي",
-    openDemo: "عرض النموذج",
-    activeLabel: "يُعرض الآن",
-    includedHeading: "أربعة نماذج مدمجة بالكامل.",
-    includedSub: "اختر أي قطاع أدناه لتشغيله مباشرة داخل نافذة المعاينة التفاعلية أعلاه.",
     demos: [
       {
         id: "real-estate",
@@ -182,16 +169,12 @@ export default function InteractiveDemosSection({
   const reduce = useReducedMotion();
   const { ease, base } = useKitMotion();
   const [activeId, setActiveId] = useState<DemoId>("electronics");
-  const stageRef = useRef<HTMLDivElement>(null);
 
   const activeIndex = c.demos.findIndex((d) => d.id === activeId);
   const activeDemo = c.demos[activeIndex >= 0 ? activeIndex : 0];
 
-  const selectDemo = (id: DemoId, scrollToStage = false) => {
+  const selectDemo = (id: DemoId) => {
     setActiveId(id);
-    if (scrollToStage && stageRef.current) {
-      stageRef.current.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
-    }
   };
 
   const stepDemo = (delta: number) => {
@@ -311,7 +294,6 @@ export default function InteractiveDemosSection({
 
         {/* Live Integrated Preview Stage */}
         <motion.div
-          ref={stageRef}
           {...rise(0.22)}
           className="mt-5 overflow-clip rounded-[calc(var(--radius-card)+0.25rem)] border border-border bg-card shadow-[0_32px_70px_-34px_rgba(0,0,0,0.8)]"
         >
@@ -372,74 +354,6 @@ export default function InteractiveDemosSection({
             </AnimatePresence>
           </div>
         </motion.div>
-
-        {/* All 4 Included Demos Overview Grid */}
-        <div className="mt-10">
-          <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
-            <div className="text-start">
-              <h3 className="text-[length:var(--text-h3)] font-bold text-foreground">{c.includedHeading}</h3>
-              <p className="mt-1 text-[length:var(--text-small)] text-muted-foreground">{c.includedSub}</p>
-            </div>
-          </div>
-
-          <div className="grid gap-[var(--gap)] sm:grid-cols-2 lg:grid-cols-4">
-            {c.demos.map((demo) => {
-              const isActive = demo.id === activeId;
-              const Icon = DEMO_ICONS[demo.id];
-              return (
-                <button
-                  key={`card-${demo.id}`}
-                  type="button"
-                  onClick={() => selectDemo(demo.id, true)}
-                  className={`kit-card group flex h-full flex-col overflow-hidden text-start transition-all duration-300 hover:-translate-y-1 ${
-                    isActive ? "ring-2 ring-secondary border-secondary" : "hover:border-secondary/35"
-                  }`}
-                >
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted">
-                    <Media
-                      src={demo.coverSrc}
-                      alt={demo.coverAlt}
-                      className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-deep/75 via-transparent to-transparent" />
-                    <span
-                      className={`absolute start-3 top-3 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold ${
-                        isActive ? "bg-secondary text-deep" : "bg-deep/85 text-foreground backdrop-blur-sm"
-                      }`}
-                    >
-                      <Icon size={12} aria-hidden="true" />
-                      {demo.number}
-                    </span>
-                  </div>
-                  <div className="flex flex-1 flex-col p-4">
-                    <p className="text-[length:var(--text-body)] font-bold text-foreground">{demo.brandName}</p>
-                    <p className="text-[length:var(--text-label)] font-semibold text-muted-foreground">{demo.label}</p>
-                    <p className="mt-2 line-clamp-2 text-[length:var(--text-small)] leading-[1.5] text-foreground/75">
-                      {demo.summary}
-                    </p>
-                    <div className="mt-3 flex flex-wrap gap-1.5">
-                      {demo.highlights.map((chip) => (
-                        <span key={chip} className="rounded-full bg-muted px-2 py-0.5 text-[11px] font-semibold text-secondary/90">
-                          {chip}
-                        </span>
-                      ))}
-                    </div>
-                    <div className="mt-auto pt-4">
-                      <span
-                        className={`inline-flex items-center gap-1.5 text-[length:var(--text-label)] font-bold transition-colors ${
-                          isActive ? "text-secondary" : "text-muted-foreground group-hover:text-secondary"
-                        }`}
-                      >
-                        <span>{isActive ? c.activeLabel : c.openDemo}</span>
-                        <ArrowRight size={13} aria-hidden="true" className="rtl:rotate-180" />
-                      </span>
-                    </div>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-        </div>
       </div>
     </section>
   );
