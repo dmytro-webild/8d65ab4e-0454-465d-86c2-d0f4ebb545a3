@@ -20,7 +20,7 @@ const COPY = {
     primaryButton: { text: "Start Project", href: "#contact" },
     secondaryButton: { text: "Inquire Now", href: "#contact" },
     footerDescription:
-      "Premier Oman-based digital studio crafting custom web platforms, e-commerce solutions, and smart business systems.",
+      "Premier digital studio crafting custom websites, e-commerce, and smart systems worldwide.",
     subscribe: { placeholder: "Enter your email address", button: "Subscribe" },
     columns: [
       {
@@ -53,7 +53,7 @@ const COPY = {
         title: "Contact",
         links: [
           { text: "Email us", href: "#contact" },
-          { text: "Muscat, Oman", href: "#contact" },
+          { text: "Worldwide", href: "#contact" },
           { text: "Start a Project", href: "#contact" },
         ],
       },
@@ -83,7 +83,7 @@ const COPY = {
     primaryButton: { text: "ابدأ مشروعك", href: "#contact" },
     secondaryButton: { text: "استفسر الآن", href: "#contact" },
     footerDescription:
-      "استوديو رقمي متميز في سلطنة عُمان يبتكر مواقع مخصصة، ومتاجر إلكترونية، وحلول أعمال ذكية.",
+      "استوديو رقمي متميز يبتكر مواقع مخصصة ومتاجر إلكترونية وأنظمة ذكية حول العالم.",
     subscribe: { placeholder: "أدخل بريدك الإلكتروني", button: "اشترك" },
     columns: [
       {
@@ -116,7 +116,7 @@ const COPY = {
         title: "التواصل",
         links: [
           { text: "راسلنا", href: "#contact" },
-          { text: "مسقط، عُمان", href: "#contact" },
+          { text: "حول العالم", href: "#contact" },
           { text: "ابدأ مشروعاً", href: "#contact" },
         ],
       },

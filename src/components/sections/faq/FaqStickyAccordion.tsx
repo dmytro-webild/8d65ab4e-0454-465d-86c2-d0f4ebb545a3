@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowRight, Plus, Sparkle } from "lucide-react";
+import { ArrowRight, Plus } from "lucide-react";
 import { useKitMotion } from "@/components/kit/kitMotion";
 import MutedAccentTitle from "@/components/kit/MutedAccentTitle";
 import FluidPanel from "@/components/kit/FluidPanel";
@@ -60,8 +60,7 @@ const FaqStickyAccordion = ({
       <div className="mx-auto grid w-[var(--container)] gap-[clamp(2rem,4vw,3.5rem)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start lg:gap-12">
         <div className="min-w-0 lg:sticky lg:top-28">
           {label && (
-            <motion.div {...rise(0)} className="liquid-glass inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-deep">
-              <Sparkle size={12} fill="currentColor" aria-hidden="true" />
+            <motion.div {...rise(0)} className="liquid-glass inline-flex items-center rounded-full px-3.5 py-1.5 text-deep">
               <p className="whitespace-nowrap text-[length:var(--text-small)] font-semibold">{label}</p>
             </motion.div>
           )}

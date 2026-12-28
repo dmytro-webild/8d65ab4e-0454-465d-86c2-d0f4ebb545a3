@@ -17,7 +17,6 @@ import {
   Link,
   Mail,
   MessageSquare,
-  Sparkle,
   Users,
   type LucideIcon,
 } from "lucide-react";
@@ -854,8 +853,7 @@ export default function ProcessFluidSteps({
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:items-end lg:gap-12">
           <div className="min-w-0">
             {tag && (
-              <motion.div {...follow(0)} className="liquid-glass inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-deep">
-                <Sparkle aria-hidden="true" size={12} fill="currentColor" />
+              <motion.div {...follow(0)} className="liquid-glass inline-flex items-center rounded-full px-3.5 py-1.5 text-deep">
                 <p className="text-[length:var(--text-small)] font-semibold">{tag}</p>
               </motion.div>
             )}
