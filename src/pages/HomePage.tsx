@@ -1,5 +1,5 @@
 import HeroFluidDashboard from "@/components/sections/hero/HeroFluidDashboard";
-import IntegrationsTileGrid from "@/components/sections/features/IntegrationsTileGrid";
+import InteractiveDemosSection from "@/components/sections/features/InteractiveDemosSection";
 import LiquidGlassCarousel, { type LiquidGlassItem } from "@/components/library/osmo/sliders/LiquidGlassCarousel";
 import LaptopScroll, { type LaptopDashboardData } from "@/components/showcase/LaptopScroll";
 import FeaturesFluidUseCases from "@/components/sections/features/FeaturesFluidUseCases";
@@ -1022,14 +1022,14 @@ export default function HomePage() {
         />
       </div>
 
-      <div id="integrations" data-webild-section="IntegrationsTileGrid" data-webild-section-id="IntegrationsTileGrid-1" data-section="integrations">
-        <IntegrationsTileGrid
+      <div id="integrations" data-webild-section="InteractiveDemosSection" data-webild-section-id="InteractiveDemosSection-1" data-section="integrations">
+        <InteractiveDemosSection
+          locale={locale}
           label={c.integrations.label}
           title={c.integrations.title}
           mutedTitle={c.integrations.mutedTitle}
           description={c.integrations.description}
           button={c.integrations.button}
-          items={[...c.integrations.items]}
         />
       </div>
 
