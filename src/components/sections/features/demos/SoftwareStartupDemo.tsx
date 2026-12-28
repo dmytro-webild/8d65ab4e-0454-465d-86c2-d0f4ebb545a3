@@ -157,15 +157,15 @@ export default function SoftwareStartupDemo({ locale }: { locale: DemoLocale }) 
   return (
     <div className="bg-card text-foreground">
       {/* Crisp SaaS Header Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-deep/10 bg-background/70 px-5 py-4 sm:px-8">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border bg-background/70 px-5 py-4 sm:px-8">
         <div className="flex items-center gap-2.5">
-          <span className="grid size-7 place-items-center rounded-lg bg-deep text-secondary">
+          <span className="grid size-7 place-items-center rounded-lg bg-secondary text-deep">
             <Layers size={14} aria-hidden="true" />
           </span>
-          <span className="text-[length:var(--text-small)] font-extrabold tracking-[-0.02em] text-deep">{c.brand}</span>
+          <span className="text-[length:var(--text-small)] font-extrabold tracking-[-0.02em] text-foreground">{c.brand}</span>
         </div>
 
-        <div className="flex items-center gap-1 rounded-full border border-deep/10 bg-card p-1">
+        <div className="flex items-center gap-1 rounded-full border border-border bg-card p-1">
           {c.tabs.map((tab) => {
             const active = moduleTab === tab.id;
             return (
@@ -174,7 +174,7 @@ export default function SoftwareStartupDemo({ locale }: { locale: DemoLocale }) 
                 type="button"
                 onClick={() => setModuleTab(tab.id)}
                 className={`rounded-full px-3.5 py-1.5 text-[length:var(--text-label)] font-semibold transition-colors ${
-                  active ? "bg-deep text-secondary" : "text-muted-foreground hover:text-deep"
+                  active ? "bg-secondary text-deep" : "text-muted-foreground hover:text-foreground"
                 }`}
               >
                 {tab.label}
@@ -188,24 +188,24 @@ export default function SoftwareStartupDemo({ locale }: { locale: DemoLocale }) 
       <div className="grid gap-8 p-5 sm:p-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.15fr)] lg:items-center lg:gap-10">
         {/* Left: Startup Value Prop + Interactive Billing Toggle */}
         <div className="min-w-0 text-start">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-secondary/70 px-3 py-1 text-[length:var(--text-label)] font-bold text-deep">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-secondary/20 px-3 py-1 text-[length:var(--text-label)] font-bold text-secondary">
             <Rocket size={12} aria-hidden="true" />
             {c.eyebrow}
           </span>
-          <h3 className="mt-4 text-balance text-[length:var(--text-h2)] font-extrabold leading-[1.12] text-deep">
+          <h3 className="mt-4 text-balance text-[length:var(--text-h2)] font-extrabold leading-[1.12] text-foreground">
             {c.headline}
           </h3>
           <p className="mt-3 text-[length:var(--text-body)] leading-[1.6] text-muted-foreground">{c.subline}</p>
 
           {/* Interactive Plan Card */}
-          <div className="mt-6 rounded-[var(--radius-card)] border border-deep/12 bg-background p-5">
+          <div className="mt-6 rounded-[var(--radius-card)] border border-border bg-background p-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="inline-flex rounded-full border border-deep/10 bg-card p-1">
+              <div className="inline-flex rounded-full border border-border bg-card p-1">
                 <button
                   type="button"
                   onClick={() => setAnnual(false)}
                   className={`rounded-full px-3 py-1 text-[length:var(--text-label)] font-semibold transition-colors ${
-                    !annual ? "bg-deep text-primary-foreground" : "text-muted-foreground hover:text-deep"
+                    !annual ? "bg-secondary text-deep" : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
                   {c.monthly}
@@ -214,7 +214,7 @@ export default function SoftwareStartupDemo({ locale }: { locale: DemoLocale }) 
                   type="button"
                   onClick={() => setAnnual(true)}
                   className={`rounded-full px-3 py-1 text-[length:var(--text-label)] font-semibold transition-colors ${
-                    annual ? "bg-deep text-primary-foreground" : "text-muted-foreground hover:text-deep"
+                    annual ? "bg-secondary text-deep" : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
                   {c.annual}
@@ -235,7 +235,7 @@ export default function SoftwareStartupDemo({ locale }: { locale: DemoLocale }) 
                   animate={{ opacity: 1, y: 0 }}
                   exit={reduce ? undefined : { opacity: 0, y: -8 }}
                   transition={{ duration: 0.25, ease }}
-                  className="text-[length:var(--text-h1)] font-extrabold leading-none tabular-nums text-deep"
+                  className="text-[length:var(--text-h1)] font-extrabold leading-none tabular-nums text-foreground"
                 >
                   ${price}
                 </motion.p>
@@ -243,7 +243,7 @@ export default function SoftwareStartupDemo({ locale }: { locale: DemoLocale }) 
               <span className="text-[length:var(--text-small)] text-muted-foreground">{c.perSeat}</span>
             </div>
             <p className="mt-2 inline-flex items-center gap-1.5 text-[length:var(--text-label)] font-medium text-muted-foreground">
-              <ShieldCheck size={14} className="text-deep" aria-hidden="true" />
+              <ShieldCheck size={14} className="text-secondary" aria-hidden="true" />
               {c.planNote}
             </p>
           </div>
@@ -260,16 +260,16 @@ export default function SoftwareStartupDemo({ locale }: { locale: DemoLocale }) 
         </div>
 
         {/* Right: Interactive SaaS Dashboard Canvas */}
-        <div className="min-w-0 rounded-[var(--radius-card)] border border-deep/12 bg-deep p-4 text-primary-foreground shadow-[0_24px_50px_-24px_rgba(20,40,32,0.42)] sm:p-5">
+        <div className="min-w-0 rounded-[var(--radius-card)] border border-border bg-deep p-4 text-white shadow-[0_24px_50px_-24px_rgba(20,40,32,0.42)] sm:p-5">
           {/* Metric Strip */}
           <div className="grid gap-3 sm:grid-cols-3">
             {c.metrics.map((m) => (
               <div key={m.label} className="rounded-[var(--radius)] border border-white/10 bg-white/[0.06] p-3.5 text-start">
                 <div className="flex items-center justify-between gap-2">
-                  <p className="truncate text-[length:var(--text-label)] text-primary-foreground/65">{m.label}</p>
+                  <p className="truncate text-[length:var(--text-label)] text-white/65">{m.label}</p>
                   <span className="shrink-0 rounded-full bg-secondary px-2 py-0.5 text-[11px] font-bold text-deep">{m.delta}</span>
                 </div>
-                <p className="mt-2 text-[length:var(--text-h3)] font-extrabold tabular-nums text-primary-foreground">{m.value}</p>
+                <p className="mt-2 text-[length:var(--text-h3)] font-extrabold tabular-nums text-white">{m.value}</p>
               </div>
             ))}
           </div>
@@ -306,7 +306,7 @@ export default function SoftwareStartupDemo({ locale }: { locale: DemoLocale }) 
                             }`}
                           />
                         </div>
-                        <span className="text-[length:var(--text-label)] text-primary-foreground/65">{bar.label}</span>
+                        <span className="text-[length:var(--text-label)] text-white/65">{bar.label}</span>
                       </div>
                     ))}
                   </div>
@@ -333,7 +333,7 @@ export default function SoftwareStartupDemo({ locale }: { locale: DemoLocale }) 
                   {/* Live Launch Readiness Bar */}
                   <div className="rounded-lg border border-white/10 bg-white/[0.04] p-3.5">
                     <div className="flex items-center justify-between gap-2 text-[length:var(--text-label)]">
-                      <span className="font-medium text-primary-foreground/80">{c.overviewSummary.progressLabel}</span>
+                      <span className="font-medium text-white/80">{c.overviewSummary.progressLabel}</span>
                       <span className="font-bold tabular-nums text-secondary">{completionPct}%</span>
                     </div>
                     <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/12">
@@ -343,7 +343,7 @@ export default function SoftwareStartupDemo({ locale }: { locale: DemoLocale }) 
                         className="h-full rounded-full bg-secondary"
                       />
                     </div>
-                    <div className="mt-2.5 flex items-center justify-between gap-2 text-[11px] text-primary-foreground/65">
+                    <div className="mt-2.5 flex items-center justify-between gap-2 text-[11px] text-white/65">
                       <span className="tabular-nums">
                         {completedCount} / {c.workflows.length}
                       </span>
@@ -359,7 +359,7 @@ export default function SoftwareStartupDemo({ locale }: { locale: DemoLocale }) 
 
                   {/* Recent Activity Feed */}
                   <div className="mt-4">
-                    <p className="mb-2 text-[length:var(--text-label)] font-semibold text-primary-foreground/65">
+                    <p className="mb-2 text-[length:var(--text-label)] font-semibold text-white/65">
                       {c.overviewSummary.activityTitle}
                     </p>
                     <ul className="space-y-2">
@@ -370,10 +370,10 @@ export default function SoftwareStartupDemo({ locale }: { locale: DemoLocale }) 
                         >
                           <div className="flex min-w-0 flex-1 items-center gap-2">
                             <span className="size-1.5 shrink-0 rounded-full bg-secondary" aria-hidden="true" />
-                            <span className="truncate text-primary-foreground/90">{item.text}</span>
+                            <span className="truncate text-white/90">{item.text}</span>
                           </div>
-                          <div className="flex shrink-0 items-center gap-2 text-[11px] text-primary-foreground/60">
-                            <span className="rounded-full bg-white/10 px-2 py-0.5 font-medium text-primary-foreground/75">
+                          <div className="flex shrink-0 items-center gap-2 text-[11px] text-white/60">
+                            <span className="rounded-full bg-white/10 px-2 py-0.5 font-medium text-white/75">
                               {item.team}
                             </span>
                             <span className="tabular-nums">{item.time}</span>
@@ -417,10 +417,10 @@ export default function SoftwareStartupDemo({ locale }: { locale: DemoLocale }) 
                           >
                             {done && <Check size={12} strokeWidth={3} aria-hidden="true" />}
                           </span>
-                          <span className={`min-w-0 flex-1 truncate text-[length:var(--text-small)] font-medium ${done ? "text-primary-foreground/65 line-through" : "text-primary-foreground"}`}>
+                          <span className={`min-w-0 flex-1 truncate text-[length:var(--text-small)] font-medium ${done ? "text-white/65 line-through" : "text-white"}`}>
                             {wf.title}
                           </span>
-                          <span className="shrink-0 rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] font-semibold text-primary-foreground/80">
+                          <span className="shrink-0 rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] font-semibold text-white/80">
                             {wf.team}
                           </span>
                         </button>

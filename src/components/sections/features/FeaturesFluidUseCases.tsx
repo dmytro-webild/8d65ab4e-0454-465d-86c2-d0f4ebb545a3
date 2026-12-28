@@ -415,7 +415,7 @@ export default function FeaturesFluidUseCases({
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:items-end lg:gap-12">
           <div className="min-w-0">
             {label && (
-              <motion.div {...rise(0)} className="liquid-glass inline-flex items-center rounded-full px-3.5 py-1.5 text-[length:var(--text-small)] font-semibold text-deep">
+              <motion.div {...rise(0)} className="liquid-glass inline-flex items-center rounded-full px-3.5 py-1.5 text-[length:var(--text-small)] font-semibold text-secondary">
                 <p>{label}</p>
               </motion.div>
             )}
@@ -470,19 +470,19 @@ export default function FeaturesFluidUseCases({
                     className="flex w-full items-center gap-[clamp(1rem,2.5vw,2rem)] py-[clamp(1.1rem,1.8vw,1.5rem)] text-start"
                   >
                     <p aria-hidden="true" className="w-6 shrink-0 text-[length:var(--text-small)] font-semibold tabular-nums text-muted-foreground">{String(index + 1).padStart(2, "0")}</p>
-                    <p className={`min-w-0 flex-1 text-[length:var(--text-body-lg)] font-semibold leading-[1.3] tracking-[-0.01em] transition-colors duration-300 [overflow-wrap:anywhere] ${open ? "text-deep" : "text-foreground/75"}`}>
+                    <p className={`min-w-0 flex-1 text-[length:var(--text-body-lg)] font-semibold leading-[1.3] tracking-[-0.01em] transition-colors duration-300 [overflow-wrap:anywhere] ${open ? "text-foreground" : "text-foreground/72"}`}>
                       {item.title}
                     </p>
                     <div
                       aria-hidden="true"
-                      className={`size-2.5 shrink-0 rounded-full border transition-colors duration-300 ${open ? "border-deep bg-secondary ring-2 ring-deep/15" : "border-muted-foreground bg-transparent"}`}
+                      className={`size-2.5 shrink-0 rounded-full border transition-colors duration-300 ${open ? "border-secondary bg-secondary ring-2 ring-secondary/25" : "border-muted-foreground bg-transparent"}`}
                     />
                   </button>
                   <div className={`grid transition-[grid-template-rows] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
                     <div className="min-h-0 overflow-hidden">
                       <div className={`pb-[clamp(1.25rem,2vw,1.75rem)] ps-[calc(1.5rem+clamp(1rem,2.5vw,2rem))] text-start transition-[opacity,transform] duration-300 ease-out ${open ? "translate-y-0 opacity-100 delay-150" : "-translate-y-1 opacity-0"}`}>
                         {item.heading && (
-                          <h3 className="text-balance text-[length:var(--text-h3)] font-bold leading-[1.25] tracking-[-0.02em] text-deep">{item.heading}</h3>
+                          <h3 className="text-balance text-[length:var(--text-h3)] font-bold leading-[1.25] tracking-[-0.02em] text-foreground">{item.heading}</h3>
                         )}
                         {item.description && (
                           <p className="mt-3 max-w-[46ch] text-balance text-[length:var(--text-body)] leading-[1.6] text-muted-foreground">{item.description}</p>

@@ -1374,7 +1374,7 @@ export default function ServicesBeforeAfterSection({
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:items-end lg:gap-12">
           <div className="min-w-0">
             {label && (
-              <motion.div {...rise(0)} className="liquid-glass inline-flex items-center rounded-full px-3.5 py-1.5 text-[length:var(--text-small)] font-semibold text-deep">
+              <motion.div {...rise(0)} className="liquid-glass inline-flex items-center rounded-full px-3.5 py-1.5 text-[length:var(--text-small)] font-semibold text-secondary">
                 <p>{label}</p>
               </motion.div>
             )}
@@ -1413,13 +1413,13 @@ export default function ServicesBeforeAfterSection({
                   onClick={() => setActive(index)}
                   className={`inline-flex min-h-10 items-center gap-2 rounded-[var(--radius-button)] border px-4 text-[length:var(--text-small)] font-semibold transition-colors duration-300 cursor-pointer ${
                     selected
-                      ? "border-deep bg-deep text-primary-foreground shadow-[0_6px_18px_-8px_rgba(20,40,32,0.45)]"
-                      : "border-deep/12 bg-card text-foreground/80 hover:border-deep/25 hover:text-deep"
+                      ? "border-primary bg-primary text-primary-foreground shadow-[0_8px_22px_-8px_rgba(197,244,164,0.45)]"
+                      : "border-border bg-card text-foreground/80 hover:border-secondary/40 hover:text-secondary"
                   }`}
                 >
                   <span
                     aria-hidden="true"
-                    className={`size-2 shrink-0 rounded-full ${selected && tabTheme === "portals" ? "bg-secondary" : SLIDER_CHROME[tabTheme].tabDot}`}
+                    className={`size-2 shrink-0 rounded-full ${selected ? "bg-deep" : SLIDER_CHROME[tabTheme].tabDot}`}
                   />
                   <span>{item.title}</span>
                 </ButtonMagnetic>

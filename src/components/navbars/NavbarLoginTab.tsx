@@ -74,7 +74,7 @@ export default function NavbarLoginTab({
         <div
           ref={plateRef}
           data-solid="false"
-          className="liquid-glass mx-auto max-w-[var(--max-w)] rounded-full transition-[background-color,box-shadow] duration-500 data-[solid=true]:shadow-[0_14px_42px_-12px_rgba(20,40,32,0.18),0_1px_0_0_rgba(255,255,255,0.95)_inset,0_0_0_1px_rgba(20,40,32,0.08)]"
+          className="liquid-glass mx-auto max-w-[var(--max-w)] rounded-full transition-[background-color,box-shadow] duration-500 data-[solid=true]:shadow-[0_18px_48px_-14px_rgba(0,0,0,0.75),0_1px_0_0_rgba(255,255,255,0.16)_inset,0_0_0_1px_rgba(197,244,164,0.18)]"
         >
           <motion.div
             initial={reduce ? false : { opacity: 0, y: -12 }}
@@ -84,13 +84,15 @@ export default function NavbarLoginTab({
           >
             <a href="#" aria-label={brand} className="flex shrink-0 items-center gap-2 text-foreground">
               {logoSrc ? (
-                <img
-                  src={logoSrc}
-                  alt={brand}
-                  loading="eager"
-                  decoding="async"
-                  className="h-[1.65rem] w-auto max-w-[9.5rem] object-contain mix-blend-multiply sm:h-[1.8rem]"
-                />
+                <span className="inline-flex items-center rounded-full bg-[#f5f4ef] px-3 py-1.5 shadow-[0_4px_14px_-6px_rgba(0,0,0,0.55)]">
+                  <img
+                    src={logoSrc}
+                    alt={brand}
+                    loading="eager"
+                    decoding="async"
+                    className="h-[1.35rem] w-auto max-w-[8.5rem] object-contain sm:h-[1.5rem]"
+                  />
+                </span>
               ) : (
                 <>
                   {mark}
@@ -105,7 +107,7 @@ export default function NavbarLoginTab({
                   <li key={`${item.href}-${i}`}>
                     <a
                       href={item.href}
-                      className="inline-flex h-9 items-center rounded-full px-3.5 text-[length:var(--text-small)] font-medium text-foreground/80 transition-colors duration-200 hover:bg-deep/[0.06] hover:text-deep"
+                      className="inline-flex h-9 items-center rounded-full px-3.5 text-[length:var(--text-small)] font-medium text-foreground/80 transition-colors duration-200 hover:bg-secondary/12 hover:text-secondary"
                     >
                       {item.name}
                     </a>
@@ -120,7 +122,7 @@ export default function NavbarLoginTab({
                   type="button"
                   onClick={onToggleLanguage}
                   ariaLabel={`Switch language to ${languageLabel}`}
-                  className="inline-flex h-10 items-center gap-1.5 rounded-full border border-deep/12 bg-white/75 px-3 text-[length:var(--text-label)] font-semibold text-deep transition-colors duration-200 hover:bg-white"
+                  className="inline-flex h-10 items-center gap-1.5 rounded-full border border-border bg-white/[0.06] px-3 text-[length:var(--text-label)] font-semibold text-foreground transition-colors duration-200 hover:border-secondary/45 hover:bg-secondary/15 hover:text-secondary"
                 >
                   <Globe size={14} aria-hidden="true" className="text-muted-foreground" />
                   <span>{languageLabel}</span>
@@ -141,7 +143,7 @@ export default function NavbarLoginTab({
                 ariaExpanded={open}
                 ariaLabel={open ? closeText : menuText}
                 onClick={() => setOpen((value) => !value)}
-                className="flex size-10 flex-col items-center justify-center gap-[0.3rem] rounded-full border border-deep/12 bg-white/80 text-deep transition-colors hover:bg-white lg:hidden"
+                className="flex size-10 flex-col items-center justify-center gap-[0.3rem] rounded-full border border-border bg-white/[0.06] text-foreground transition-colors hover:bg-secondary/15 hover:text-secondary lg:hidden"
               >
                 <div aria-hidden="true" className={`h-px w-4 bg-current transition-transform duration-300 ${open ? "translate-y-[0.19rem] rotate-45" : ""}`} />
                 <div aria-hidden="true" className={`h-px w-4 bg-current transition-transform duration-300 ${open ? "-translate-y-[0.19rem] -rotate-45" : ""}`} />
@@ -174,7 +176,7 @@ export default function NavbarLoginTab({
                     initial={reduce ? false : { y: "110%" }}
                     animate={{ y: "0%" }}
                     transition={{ duration: base, ease, delay: 0.12 + i * 0.05 }}
-                    className="block py-2.5 text-start text-[length:var(--text-h2)] font-bold leading-[1.2] text-deep [overflow-wrap:anywhere]"
+                    className="block py-2.5 text-start text-[length:var(--text-h2)] font-bold leading-[1.2] text-foreground transition-colors hover:text-secondary [overflow-wrap:anywhere]"
                   >
                     {item.name}
                   </motion.a>

@@ -208,10 +208,10 @@ export default function RealEstateDemo({ locale }: { locale: DemoLocale }) {
   return (
     <div className="bg-background text-foreground">
       {/* Mini Editorial Nav */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-deep/10 px-5 py-4 sm:px-8">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border px-5 py-4 sm:px-8">
         <div className="flex items-center gap-2.5">
-          <span className="grid size-7 place-items-center rounded-full bg-deep text-[11px] font-bold text-secondary">V</span>
-          <span className="text-[length:var(--text-small)] font-bold tracking-[0.08em] uppercase text-deep">{c.brand}</span>
+          <span className="grid size-7 place-items-center rounded-full bg-secondary text-[11px] font-bold text-deep">V</span>
+          <span className="text-[length:var(--text-small)] font-bold tracking-[0.08em] uppercase text-foreground">{c.brand}</span>
         </div>
         <div className="flex flex-wrap items-center gap-1.5">
           {c.filters.map((item) => {
@@ -228,7 +228,7 @@ export default function RealEstateDemo({ locale }: { locale: DemoLocale }) {
                   }
                 }}
                 className={`relative rounded-full px-3.5 py-1.5 text-[length:var(--text-label)] font-semibold transition-colors ${
-                  on ? "bg-deep text-primary-foreground" : "text-muted-foreground hover:bg-deep/5 hover:text-deep"
+                  on ? "bg-secondary text-deep" : "text-muted-foreground hover:bg-white/5 hover:text-foreground"
                 }`}
               >
                 {item.label}
@@ -242,7 +242,7 @@ export default function RealEstateDemo({ locale }: { locale: DemoLocale }) {
       <div className="grid gap-8 p-5 sm:p-8 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,1fr)] lg:items-center lg:gap-10">
         {/* Arched Window Property Image */}
         <div className="relative">
-          <div className="relative mx-auto aspect-[4/4.2] w-full max-w-[32rem] overflow-hidden rounded-t-[999px] rounded-b-[var(--radius-card)] border border-deep/12 bg-muted shadow-[0_24px_48px_-24px_rgba(20,40,32,0.28)]">
+          <div className="relative mx-auto aspect-[4/4.2] w-full max-w-[32rem] overflow-hidden rounded-t-[999px] rounded-b-[var(--radius-card)] border border-border bg-muted shadow-[0_24px_48px_-24px_rgba(0,0,0,0.65)]">
             <AnimatePresence mode="wait">
               <motion.div
                 key={active.id}
@@ -255,14 +255,14 @@ export default function RealEstateDemo({ locale }: { locale: DemoLocale }) {
                 <Media src={active.imageSrc} alt={active.imageAlt} className="size-full object-cover" />
               </motion.div>
             </AnimatePresence>
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-deep/85 via-deep/30 to-transparent" />
-            <div className="absolute inset-x-5 bottom-5 flex items-end justify-between gap-4 text-primary-foreground">
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-deep/90 via-deep/40 to-transparent" />
+            <div className="absolute inset-x-5 bottom-5 flex items-end justify-between gap-4 text-white">
               <div className="min-w-0 text-start">
                 <span className="inline-flex rounded-full bg-secondary px-2.5 py-0.5 text-[length:var(--text-label)] font-semibold text-deep">
                   {active.badge}
                 </span>
                 <p className="mt-2 text-[length:var(--text-h3)] font-bold leading-tight">{active.title}</p>
-                <p className="mt-1 inline-flex items-center gap-1 text-[length:var(--text-small)] text-primary-foreground/85">
+                <p className="mt-1 inline-flex items-center gap-1 text-[length:var(--text-small)] text-white/85">
                   <MapPin size={13} aria-hidden="true" />
                   {active.location}
                 </p>
@@ -274,10 +274,10 @@ export default function RealEstateDemo({ locale }: { locale: DemoLocale }) {
 
         {/* Editorial Details & Selector */}
         <div className="min-w-0 text-start">
-          <p className="text-[length:var(--text-label)] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+          <p className="text-[length:var(--text-label)] font-semibold uppercase tracking-[0.12em] text-secondary">
             {c.eyebrow}
           </p>
-          <h3 className="mt-3 text-balance text-[length:var(--text-h2)] font-bold leading-[1.15] text-deep">
+          <h3 className="mt-3 text-balance text-[length:var(--text-h2)] font-bold leading-[1.15] text-foreground">
             {c.headline}
           </h3>
           <p className="mt-3 text-[length:var(--text-body)] leading-[1.6] text-muted-foreground">
@@ -292,30 +292,30 @@ export default function RealEstateDemo({ locale }: { locale: DemoLocale }) {
               animate={{ opacity: 1, y: 0 }}
               exit={reduce ? undefined : { opacity: 0, y: -8 }}
               transition={{ duration: 0.35, ease }}
-              className="mt-6 rounded-[var(--radius-card)] border border-deep/10 bg-card p-5"
+              className="mt-6 rounded-[var(--radius-card)] border border-border bg-muted/40 p-5"
             >
               <p className="text-[length:var(--text-small)] leading-[1.55] text-foreground/85">{active.description}</p>
-              <div className="mt-4 grid grid-cols-3 gap-3 border-t border-deep/10 pt-4">
+              <div className="mt-4 grid grid-cols-3 gap-3 border-t border-border pt-4">
                 <div>
                   <p className="inline-flex items-center gap-1.5 text-[length:var(--text-label)] text-muted-foreground">
                     <BedDouble size={14} aria-hidden="true" />
                     {c.labels.beds}
                   </p>
-                  <p className="mt-1 text-[length:var(--text-body-lg)] font-bold tabular-nums text-deep">{active.beds}</p>
+                  <p className="mt-1 text-[length:var(--text-body-lg)] font-bold tabular-nums text-foreground">{active.beds}</p>
                 </div>
                 <div>
                   <p className="inline-flex items-center gap-1.5 text-[length:var(--text-label)] text-muted-foreground">
                     <Bath size={14} aria-hidden="true" />
                     {c.labels.baths}
                   </p>
-                  <p className="mt-1 text-[length:var(--text-body-lg)] font-bold tabular-nums text-deep">{active.baths}</p>
+                  <p className="mt-1 text-[length:var(--text-body-lg)] font-bold tabular-nums text-foreground">{active.baths}</p>
                 </div>
                 <div>
                   <p className="inline-flex items-center gap-1.5 text-[length:var(--text-label)] text-muted-foreground">
                     <Maximize2 size={14} aria-hidden="true" />
                     {c.labels.area}
                   </p>
-                  <p className="mt-1 text-[length:var(--text-body-lg)] font-bold tabular-nums text-deep">{active.area}</p>
+                  <p className="mt-1 text-[length:var(--text-body-lg)] font-bold tabular-nums text-foreground">{active.area}</p>
                 </div>
               </div>
             </motion.div>
@@ -337,10 +337,10 @@ export default function RealEstateDemo({ locale }: { locale: DemoLocale }) {
           </div>
 
           {/* Stats Row */}
-          <div className="mt-7 grid grid-cols-3 gap-4 border-t border-deep/10 pt-5">
+          <div className="mt-7 grid grid-cols-3 gap-4 border-t border-border pt-5">
             {c.labels.stats.map((stat) => (
               <div key={stat.label}>
-                <p className="text-[length:var(--text-h3)] font-extrabold tabular-nums text-deep">{stat.value}</p>
+                <p className="text-[length:var(--text-h3)] font-extrabold tabular-nums text-foreground">{stat.value}</p>
                 <p className="mt-0.5 text-[length:var(--text-label)] text-muted-foreground">{stat.label}</p>
               </div>
             ))}
@@ -349,7 +349,7 @@ export default function RealEstateDemo({ locale }: { locale: DemoLocale }) {
       </div>
 
       {/* Bottom Residence Switcher Strip */}
-      <div className="grid gap-3 border-t border-deep/10 bg-muted/45 p-5 sm:grid-cols-3 sm:px-8">
+      <div className="grid gap-3 border-t border-border bg-muted/45 p-5 sm:grid-cols-3 sm:px-8">
         {visibleProperties.map((item) => {
           const selected = item.id === active.id;
           return (
@@ -359,17 +359,17 @@ export default function RealEstateDemo({ locale }: { locale: DemoLocale }) {
               onClick={() => setSelectedId(item.id)}
               className={`group flex items-center gap-3 rounded-[var(--radius)] border p-2.5 text-start transition-all duration-300 ${
                 selected
-                  ? "border-deep bg-card shadow-[0_12px_26px_-14px_rgba(20,40,32,0.22)]"
-                  : "border-deep/8 bg-card/70 hover:border-deep/25 hover:bg-card"
+                  ? "border-secondary bg-card shadow-[0_12px_26px_-14px_rgba(0,0,0,0.65)]"
+                  : "border-border bg-card/70 hover:border-secondary/40 hover:bg-card"
               }`}
             >
               <div className="relative size-14 shrink-0 overflow-hidden rounded-[calc(var(--radius)-4px)] bg-muted">
                 <Media src={item.imageSrc} alt={item.imageAlt} className="size-full object-cover transition-transform duration-500 group-hover:scale-105" />
               </div>
               <div className="min-w-0 flex-1">
-                <p className="truncate text-[length:var(--text-small)] font-bold text-deep">{item.title}</p>
+                <p className="truncate text-[length:var(--text-small)] font-bold text-foreground">{item.title}</p>
                 <p className="truncate text-[length:var(--text-label)] text-muted-foreground">{item.location}</p>
-                <p className="mt-0.5 text-[length:var(--text-label)] font-semibold tabular-nums text-deep/85">{item.price}</p>
+                <p className="mt-0.5 text-[length:var(--text-label)] font-semibold tabular-nums text-secondary">{item.price}</p>
               </div>
             </button>
           );

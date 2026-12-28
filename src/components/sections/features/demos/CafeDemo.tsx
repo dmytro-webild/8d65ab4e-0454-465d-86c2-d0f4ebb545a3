@@ -197,20 +197,20 @@ export default function CafeDemo({ locale }: { locale: DemoLocale }) {
   };
 
   return (
-    <div className="bg-secondary/28 text-foreground">
+    <div className="bg-muted/45 text-foreground">
       {/* Bold Beverage Brand Top Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-deep/10 bg-card/80 px-5 py-4 sm:px-8">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border bg-card/90 px-5 py-4 sm:px-8">
         <div className="flex items-center gap-2.5">
-          <span className="grid size-8 place-items-center rounded-full bg-deep text-secondary">
+          <span className="grid size-8 place-items-center rounded-full bg-secondary text-deep">
             <Coffee size={15} aria-hidden="true" />
           </span>
-          <span className="text-[length:var(--text-body)] font-extrabold tracking-[-0.02em] text-deep">{c.brand}</span>
+          <span className="text-[length:var(--text-body)] font-extrabold tracking-[-0.02em] text-foreground">{c.brand}</span>
         </div>
 
-        <div className="flex items-center gap-2.5 rounded-full border border-deep/12 bg-background px-3.5 py-1.5">
-          <ShoppingBag size={14} className="text-deep" aria-hidden="true" />
-          <span className="text-[length:var(--text-label)] font-semibold text-deep">{c.bagLabel}</span>
-          <span className="grid min-w-5 place-items-center rounded-full bg-deep px-1.5 py-0.5 text-[11px] font-bold tabular-nums text-secondary">
+        <div className="flex items-center gap-2.5 rounded-full border border-border bg-background px-3.5 py-1.5">
+          <ShoppingBag size={14} className="text-secondary" aria-hidden="true" />
+          <span className="text-[length:var(--text-label)] font-semibold text-foreground">{c.bagLabel}</span>
+          <span className="grid min-w-5 place-items-center rounded-full bg-secondary px-1.5 py-0.5 text-[11px] font-bold tabular-nums text-deep">
             {bagCount}
           </span>
           {bagCount > 0 && (
@@ -218,7 +218,7 @@ export default function CafeDemo({ locale }: { locale: DemoLocale }) {
               type="button"
               onClick={handleDecrement}
               aria-label="Remove one item"
-              className="grid size-5 place-items-center rounded-full bg-deep/8 text-deep hover:bg-deep/15"
+              className="grid size-5 place-items-center rounded-full bg-white/10 text-foreground hover:bg-white/20"
             >
               <Minus size={11} aria-hidden="true" />
             </button>
@@ -230,14 +230,14 @@ export default function CafeDemo({ locale }: { locale: DemoLocale }) {
       <div className="grid gap-8 p-5 sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-center lg:gap-10">
         {/* Left: Copy + Flavour Switcher + Controls */}
         <div className="min-w-0 text-start">
-          <p className="inline-flex items-center gap-1.5 rounded-full bg-deep px-3 py-1 text-[length:var(--text-label)] font-semibold text-secondary">
+          <p className="inline-flex items-center gap-1.5 rounded-full bg-secondary/18 px-3 py-1 text-[length:var(--text-label)] font-semibold text-secondary">
             <Sparkles size={12} aria-hidden="true" />
             {c.eyebrow}
           </p>
-          <h3 className="mt-4 text-balance text-[length:var(--text-h2)] font-extrabold leading-[1.1] text-deep">
+          <h3 className="mt-4 text-balance text-[length:var(--text-h2)] font-extrabold leading-[1.1] text-foreground">
             {c.headline}
           </h3>
-          <p className="mt-2.5 text-[length:var(--text-body)] leading-[1.55] text-foreground/75">{c.subline}</p>
+          <p className="mt-2.5 text-[length:var(--text-body)] leading-[1.55] text-muted-foreground">{c.subline}</p>
 
           {/* Flavour Pills */}
           <div className="mt-5 flex flex-wrap gap-2">
@@ -253,8 +253,8 @@ export default function CafeDemo({ locale }: { locale: DemoLocale }) {
                   }}
                   className={`rounded-full border px-4 py-2 text-[length:var(--text-small)] font-bold transition-all duration-300 ${
                     on
-                      ? "border-deep bg-deep text-secondary shadow-[0_10px_22px_-12px_rgba(20,40,32,0.45)]"
-                      : "border-deep/15 bg-card text-deep hover:border-deep/35"
+                      ? "border-secondary bg-secondary text-deep shadow-[0_10px_22px_-12px_rgba(197,244,164,0.45)]"
+                      : "border-border bg-card text-foreground hover:border-secondary/45"
                   }`}
                 >
                   {drink.name}
@@ -264,13 +264,13 @@ export default function CafeDemo({ locale }: { locale: DemoLocale }) {
           </div>
 
           {/* Drink Details Card */}
-          <div className="mt-5 rounded-[var(--radius-card)] border border-deep/12 bg-card p-5 shadow-[0_16px_32px_-20px_rgba(20,40,32,0.18)]">
+          <div className="mt-5 rounded-[var(--radius-card)] border border-border bg-card p-5 shadow-[0_16px_32px_-20px_rgba(0,0,0,0.65)]">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <p className="text-[length:var(--text-h3)] font-extrabold text-deep">{active.name}</p>
+                <p className="text-[length:var(--text-h3)] font-extrabold text-foreground">{active.name}</p>
                 <p className="mt-0.5 text-[length:var(--text-label)] font-medium text-muted-foreground">{active.calories}</p>
               </div>
-              <p className="text-[length:var(--text-h2)] font-extrabold tabular-nums text-deep">${unitPrice.toFixed(2)}</p>
+              <p className="text-[length:var(--text-h2)] font-extrabold tabular-nums text-secondary">${unitPrice.toFixed(2)}</p>
             </div>
             <p className="mt-2.5 text-[length:var(--text-small)] leading-[1.55] text-foreground/80">{active.description}</p>
 
@@ -278,20 +278,20 @@ export default function CafeDemo({ locale }: { locale: DemoLocale }) {
             <div className="mt-4 flex flex-wrap items-center gap-2">
               <span className="text-[length:var(--text-label)] font-semibold text-muted-foreground">{c.notesLabel}:</span>
               {active.notes.map((note) => (
-                <span key={note} className="rounded-full bg-secondary/55 px-2.5 py-0.5 text-[length:var(--text-label)] font-semibold text-deep">
+                <span key={note} className="rounded-full bg-secondary/18 px-2.5 py-0.5 text-[length:var(--text-label)] font-semibold text-secondary">
                   {note}
                 </span>
               ))}
             </div>
 
             {/* Temp & Size */}
-            <div className="mt-5 flex flex-wrap items-center gap-4 border-t border-deep/10 pt-4">
+            <div className="mt-5 flex flex-wrap items-center gap-4 border-t border-border pt-4">
               <div className="inline-flex rounded-full bg-muted p-1">
                 <button
                   type="button"
                   onClick={() => setTemp("iced")}
                   className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-[length:var(--text-label)] font-semibold transition-colors ${
-                    temp === "iced" ? "bg-deep text-secondary" : "text-deep/70 hover:text-deep"
+                    temp === "iced" ? "bg-secondary text-deep" : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
                   <Snowflake size={12} aria-hidden="true" />
@@ -301,7 +301,7 @@ export default function CafeDemo({ locale }: { locale: DemoLocale }) {
                   type="button"
                   onClick={() => setTemp("hot")}
                   className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-[length:var(--text-label)] font-semibold transition-colors ${
-                    temp === "hot" ? "bg-deep text-secondary" : "text-deep/70 hover:text-deep"
+                    temp === "hot" ? "bg-secondary text-deep" : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
                   <Flame size={12} aria-hidden="true" />
@@ -317,7 +317,7 @@ export default function CafeDemo({ locale }: { locale: DemoLocale }) {
                     type="button"
                     onClick={() => setSizeIdx(i)}
                     className={`grid size-8 place-items-center rounded-full text-[length:var(--text-label)] font-bold transition-colors ${
-                      sizeIdx === i ? "bg-secondary text-deep ring-1 ring-deep/25" : "bg-muted text-deep/70 hover:text-deep"
+                      sizeIdx === i ? "bg-secondary text-deep ring-1 ring-secondary/40" : "bg-muted text-muted-foreground hover:text-foreground"
                     }`}
                   >
                     {s.id}
@@ -370,7 +370,7 @@ export default function CafeDemo({ locale }: { locale: DemoLocale }) {
                   {active.tag}
                 </span>
               </div>
-              <div className="absolute inset-x-4 bottom-4 flex items-end justify-between text-primary-foreground">
+              <div className="absolute inset-x-4 bottom-4 flex items-end justify-between text-white">
                 <div className="text-start">
                   <p className="text-[length:var(--text-label)] uppercase tracking-[0.08em] text-secondary">{temp === "iced" ? c.icedLabel : c.hotLabel} · {SIZES[sizeIdx].id}</p>
                   <p className="text-[length:var(--text-h3)] font-extrabold">{active.name}</p>
