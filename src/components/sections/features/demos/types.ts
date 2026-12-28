@@ -1,4 +1,4 @@
-export type DemoId = "real-estate" | "cafe" | "automotive" | "startup";
+export type DemoId = "real-estate" | "cafe" | "automotive" | "electronics";
 
 export type DemoLocale = "en" | "ar";
 

@@ -6,7 +6,7 @@ import {
   Building2,
   Car,
   Coffee,
-  Layers,
+  Headphones,
   type LucideIcon,
 } from "lucide-react";
 import MutedAccentTitle from "@/components/kit/MutedAccentTitle";
@@ -16,7 +16,7 @@ import Media from "@/components/kit/Media";
 import RealEstateDemo from "./demos/RealEstateDemo";
 import CafeDemo from "./demos/CafeDemo";
 import AutomotiveDemo from "./demos/AutomotiveDemo";
-import SoftwareStartupDemo from "./demos/SoftwareStartupDemo";
+import ElectronicsStoreDemo from "./demos/ElectronicsStoreDemo";
 import type { DemoId, DemoLocale, DemoMeta } from "./demos/types";
 
 type InteractiveDemosSectionProps = {
@@ -33,7 +33,7 @@ const DEMO_ICONS: Record<DemoId, LucideIcon> = {
   "real-estate": Building2,
   cafe: Coffee,
   automotive: Car,
-  startup: Layers,
+  electronics: Headphones,
 };
 
 const COPY: Record<
@@ -95,16 +95,16 @@ const COPY: Record<
         highlights: ["Studio 3D cars", "Aero tunnel", "Model compare"],
       },
       {
-        id: "startup",
+        id: "electronics",
         number: "04",
-        label: "Software & Corporate",
-        brandName: "Axis Cloud",
-        category: "Product-Led SaaS Platform",
-        summary: "Clean product-led software experience covering interactive features, a 4-step how-it-works walkthrough, dynamic seat pricing, and a 14-day free trial setup.",
-        routePath: "rbusiness.digital / demos / software",
-        coverSrc: "https://img.b2bpic.net/free-photo/modern-minimalist-office_23-2151780730.jpg",
-        coverAlt: "Modern corporate office preview for software startup demo",
-        highlights: ["Live features", "How it works", "Free trial"],
+        label: "Electronics Store",
+        brandName: "Vektor Audio",
+        category: "3D Audio & Tech Storefront",
+        summary: "Dark studio-lit audio and tech storefront featuring 3D headphones that turn as you scroll, five live anodised finishes, full specs, catalog, and a dedicated buy configurator.",
+        routePath: "rbusiness.digital / demos / electronics",
+        coverSrc: "https://img.b2bpic.net/free-photo/levitating-product-display-with-headphones_23-2149670637.jpg",
+        coverAlt: "Levitating product display with headphones",
+        highlights: ["3D scroll turn", "Colour options", "Buy section"],
       },
     ],
   },
@@ -154,16 +154,16 @@ const COPY: Record<
         highlights: ["سيارات 3D استوديو", "نفق الهواء", "مقارنة الطرازات"],
       },
       {
-        id: "startup",
+        id: "electronics",
         number: "04",
-        label: "الشركات والبرمجيات",
-        brandName: "أكسيس كلاود",
-        category: "منصة برمجيات SaaS",
-        summary: "تجربة منتج نظيفة تضم المزايا التفاعلية، وشرح آلية العمل في 4 خطوات، وحاسبة أسعار ديناميكية، وإعداد تجربة مجانية لمدة 14 يوماً.",
-        routePath: "rbusiness.digital / demos / software",
-        coverSrc: "https://img.b2bpic.net/free-photo/modern-minimalist-office_23-2151780730.jpg",
-        coverAlt: "معاينة مكتب حديث لنموذج شركات البرمجيات",
-        highlights: ["مزايا تفاعلية", "كيف يعمل", "تجربة مجانية"],
+        label: "متجر الإلكترونيات",
+        brandName: "فيكتور أوديو",
+        category: "متجر صوتيات وتقنية 3D",
+        summary: "متجر داكن فاخر لأجهزة الصوت والتقنية يضم سماعة ثلاثية الأبعاد تدور مع التمرير وخمسة ألوان مؤكسدة ومواصفات كاملة ومتجراً وقسم شراء مخصص.",
+        routePath: "rbusiness.digital / demos / electronics",
+        coverSrc: "https://img.b2bpic.net/free-photo/still-life-tech-device_23-2150722691.jpg",
+        coverAlt: "Still life of tech device",
+        highlights: ["دوران 3D بالتمرير", "خيارات الألوان", "قسم الشراء"],
       },
     ],
   },
@@ -181,7 +181,7 @@ export default function InteractiveDemosSection({
   const c = COPY[locale];
   const reduce = useReducedMotion();
   const { ease, base } = useKitMotion();
-  const [activeId, setActiveId] = useState<DemoId>("startup");
+  const [activeId, setActiveId] = useState<DemoId>("electronics");
   const stageRef = useRef<HTMLDivElement>(null);
 
   const activeIndex = c.demos.findIndex((d) => d.id === activeId);
@@ -313,7 +313,7 @@ export default function InteractiveDemosSection({
         <motion.div
           ref={stageRef}
           {...rise(0.22)}
-          className="mt-5 overflow-hidden rounded-[calc(var(--radius-card)+0.25rem)] border border-border bg-card shadow-[0_32px_70px_-34px_rgba(0,0,0,0.8)]"
+          className="mt-5 overflow-clip rounded-[calc(var(--radius-card)+0.25rem)] border border-border bg-card shadow-[0_32px_70px_-34px_rgba(0,0,0,0.8)]"
         >
           {/* Internal Browser Chrome Bar */}
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-muted/60 px-4 py-3 sm:px-6">
@@ -355,7 +355,7 @@ export default function InteractiveDemosSection({
           </div>
 
           {/* Mounted Demo Canvas */}
-          <div className="relative overflow-hidden">
+          <div className="relative overflow-clip">
             <AnimatePresence mode="wait">
               <motion.div
                 key={`${activeId}-${locale}`}
@@ -367,7 +367,7 @@ export default function InteractiveDemosSection({
                 {activeId === "real-estate" && <RealEstateDemo locale={locale} />}
                 {activeId === "cafe" && <CafeDemo locale={locale} />}
                 {activeId === "automotive" && <AutomotiveDemo locale={locale} />}
-                {activeId === "startup" && <SoftwareStartupDemo locale={locale} />}
+                {activeId === "electronics" && <ElectronicsStoreDemo locale={locale} />}
               </motion.div>
             </AnimatePresence>
           </div>
