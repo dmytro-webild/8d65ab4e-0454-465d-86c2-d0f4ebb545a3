@@ -36,34 +36,34 @@ export interface LiquidGlassCarouselProps {
 
 const defaultItems: LiquidGlassItem[] = [
   {
-    image: "photo://luxury modern architectural villa exterior warm dusk moody lighting dark left space",
+    image: "https://img.b2bpic.net/free-photo/luxurious-modern-villa-nestled-mountain-gorge_23-2152008244.jpg",
     title: "Real Estate",
     subtitle: "Property showcases & booking portals",
-    alt: "Modern luxury villa architecture at dusk",
+    alt: "Luxurious modern villa nestled in a mountain gorge",
   },
   {
-    image: "photo://contemporary architectural studio blueprints glass building dark moody lighting",
+    image: "https://img.b2bpic.net/free-photo/glass-facade-office-building_1127-2077.jpg",
     title: "Architecture & Engineering",
     subtitle: "Portfolio platforms & client reviews",
-    alt: "Architectural studio workspace at night",
+    alt: "Glass facade of an office building",
   },
   {
-    image: "photo://executive modern boardroom glass skyscraper twilight dark moody editorial",
+    image: "https://img.b2bpic.net/free-photo/blurred-restaurant-with-round-shape_1203-1056.jpg",
     title: "Corporate Businesses",
     subtitle: "Enterprise portals & digital systems",
-    alt: "Modern executive corporate office at twilight",
+    alt: "Blurred restaurant with round shape",
   },
   {
-    image: "photo://minimalist luxury consulting office warm brass lighting dark moody table",
+    image: "https://img.b2bpic.net/free-photo/modern-minimalist-office_23-2151780730.jpg",
     title: "Consulting",
     subtitle: "Credible presence & client scheduling",
-    alt: "Refined consulting meeting space with warm lighting",
+    alt: "Modern and minimalist office",
   },
   {
-    image: "photo://refined law firm library mahogany leather warm lamp dark moody interior",
+    image: "https://img.b2bpic.net/free-photo/modern-therapy-room-with-armchairs-green-lamps-creating-soft-lighting_482257-125372.jpg",
     title: "Law Firms",
     subtitle: "Authoritative design & inquiry flows",
-    alt: "Classic refined law firm office interior",
+    alt: "Modern therapy room with armchairs and green lamps creating soft lighting",
   },
   {
     image: "https://storage.googleapis.com/webild/users/user_3O479PwAKCuEZNArBASw1gFojtp/uploaded-1798459999535-wvgued6z.png",
@@ -72,16 +72,16 @@ const defaultItems: LiquidGlassItem[] = [
     alt: "Grilled spiced chicken and rice platter with hummus, flatbread, and warm lantern lighting on a dark wooden table",
   },
   {
-    image: "photo://artisan espresso latte art croissant dark rustic wood table moody lighting",
+    image: "https://img.b2bpic.net/free-photo/elegant-coffee-concept_23-2148093902.jpg",
     title: "Cafés & Bakeries",
     subtitle: "Interactive menus & pickup orders",
-    alt: "Artisan coffee and pastry on a dark wooden table",
+    alt: "Elegant coffee concept",
   },
   {
-    image: "photo://luxury fashion boutique minimal rack warm spotlight dark moody interior",
+    image: "https://img.b2bpic.net/free-photo/rack-clothes-store_23-2148929538.jpg",
     title: "Fashion & Retail",
     subtitle: "Bilingual e-commerce & inventory sync",
-    alt: "Minimal luxury fashion boutique interior",
+    alt: "Rack of clothes in store",
   },
 ];
 
