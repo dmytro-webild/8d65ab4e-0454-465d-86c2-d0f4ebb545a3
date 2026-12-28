@@ -87,7 +87,6 @@ const columns = (count: number) => {
 export default function PricingFluidPlans({
   label = "Pricing",
   title = "Simple plans that grow with you.",
-  mutedTitle = "grow with you.",
   description = "Start small and add people, accounts and automations as you need them. Every plan includes a 14 day free trial.",
   button,
   items = DEFAULT_ITEMS,
@@ -118,12 +117,12 @@ export default function PricingFluidPlans({
                 <p>{label}</p>
               </motion.div>
             )}
-            <MutedAccentTitle text={title} muted={mutedTitle} as="h2" className="mt-5 max-w-[18ch] text-[length:var(--text-h1)]" />
+            <MutedAccentTitle text={title} as="h2" className="mt-5 max-w-[18ch] text-[length:var(--text-h1)] text-foreground" />
           </div>
           {(description || button) && (
             <div className="min-w-0">
               {description && (
-                <motion.p {...rise(0.12)} className="text-balance text-[length:var(--text-body-lg)] leading-[1.6] text-muted-foreground">
+                <motion.p {...rise(0.12)} className="text-balance text-[length:var(--text-body-lg)] leading-[1.6] text-foreground/90">
                   {description}
                 </motion.p>
               )}
@@ -165,11 +164,11 @@ export default function PricingFluidPlans({
                     imageAlt={plan.imageAlt}
                     className="flex min-h-[12.5rem] flex-1 flex-col items-start justify-between gap-5 rounded-[var(--radius-image)] p-[clamp(0.9rem,1.6vw,1.25rem)] lg:min-h-[14.5rem]"
                   >
-                    <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-br from-deep/45 via-deep/15 to-deep/50" />
+                    <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-br from-deep/75 via-deep/45 to-deep/80" />
                     <motion.div
                       variants={{ hide: { opacity: 0, y: 12, scale: 0.96 }, show: { opacity: 1, y: 0, scale: 1 } }}
                       transition={{ duration: base, ease, delay: 0.2 + index * 0.05 }}
-                      className="liquid-glass-dark rounded-full px-3.5 py-1 text-secondary"
+                      className="rounded-full border border-secondary/35 bg-deep/92 px-3.5 py-1 text-secondary shadow-[0_6px_18px_-6px_rgba(0,0,0,0.65)] backdrop-blur-md"
                     >
                       <p className="whitespace-nowrap text-[length:var(--text-label)] font-semibold leading-[1.4] tracking-[0.04em] rtl:tracking-normal">{badgeText}</p>
                     </motion.div>
@@ -178,16 +177,16 @@ export default function PricingFluidPlans({
                       <motion.div
                         variants={{ hide: { opacity: 0, y: 24, scale: 0.96 }, show: { opacity: 1, y: 0, scale: 1 } }}
                         transition={{ duration: base, ease, delay: 0.25 + index * 0.05 }}
-                        className="liquid-glass-dark flex max-w-full items-baseline gap-2 rounded-[var(--radius)] px-4 py-2.5 text-white"
+                        className="flex max-w-full items-baseline gap-2 rounded-[var(--radius)] border border-secondary/25 bg-deep/92 px-4 py-2.5 text-white shadow-[0_12px_28px_-10px_rgba(0,0,0,0.75)] backdrop-blur-md"
                       >
                         <p className="whitespace-nowrap text-[length:var(--text-h1)] font-bold leading-none tracking-[-0.03em] tabular-nums">{plan.price}</p>
-                        {plan.period && <p className="whitespace-nowrap text-[length:var(--text-small)] text-secondary/85">{plan.period}</p>}
+                        {plan.period && <p className="whitespace-nowrap text-[length:var(--text-small)] text-secondary">{plan.period}</p>}
                       </motion.div>
                     ) : (
                       <motion.div
                         variants={{ hide: { opacity: 0, y: 20, scale: 0.96 }, show: { opacity: 1, y: 0, scale: 1 } }}
                         transition={{ duration: base, ease, delay: 0.25 + index * 0.05 }}
-                        className="liquid-glass-dark w-full rounded-[var(--radius)] px-4 py-3.5 text-start text-white"
+                        className="w-full rounded-[var(--radius)] border border-secondary/25 bg-deep/92 px-4 py-3.5 text-start text-white shadow-[0_12px_28px_-10px_rgba(0,0,0,0.75)] backdrop-blur-md"
                       >
                         {plan.subtitle && (
                           <h3 className="text-balance text-[length:var(--text-h3)] font-bold leading-[1.2] tracking-[-0.02em] text-white">
@@ -209,7 +208,7 @@ export default function PricingFluidPlans({
                     <motion.p
                       variants={{ hide: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0 } }}
                       transition={{ duration: base, ease, delay: 0.15 + index * 0.05 }}
-                      className="text-balance text-[length:var(--text-small)] leading-[1.6] text-muted-foreground"
+                      className="text-balance text-[length:var(--text-small)] leading-[1.6] text-foreground/95"
                     >
                       {plan.description}
                     </motion.p>
@@ -240,7 +239,7 @@ export default function PricingFluidPlans({
                           <div aria-hidden="true" className="mt-[0.1rem] grid size-5 shrink-0 place-items-center rounded-full bg-secondary text-deep">
                             <Check size={12} strokeWidth={2.5} />
                           </div>
-                          <p className="min-w-0 text-[length:var(--text-small)] font-medium leading-[1.45] text-foreground/90">{feature}</p>
+                          <p className="min-w-0 text-[length:var(--text-small)] font-medium leading-[1.45] text-foreground">{feature}</p>
                         </motion.li>
                       ))}
                     </ul>
@@ -272,7 +271,7 @@ export default function PricingFluidPlans({
                     <tr className="border-b border-border bg-muted/50">
                       <th
                         scope="col"
-                        className="sticky start-0 z-10 w-[40%] bg-muted/95 px-6 py-4 text-start text-[length:var(--text-small)] font-semibold text-muted-foreground backdrop-blur-sm"
+                        className="sticky start-0 z-10 w-[40%] bg-muted/95 px-6 py-4 text-start text-[length:var(--text-small)] font-semibold text-foreground backdrop-blur-sm"
                       >
                         {comparison.featureLabel ?? "Features"}
                       </th>
@@ -311,7 +310,7 @@ export default function PricingFluidPlans({
                                   <Check size={13} strokeWidth={2.75} aria-hidden="true" />
                                 </span>
                               ) : (
-                                <span className="inline-grid size-6 place-items-center text-muted-foreground/55" aria-label="Not included">
+                                <span className="inline-grid size-6 place-items-center text-foreground/50" aria-label="Not included">
                                   <Minus size={14} strokeWidth={2} aria-hidden="true" />
                                 </span>
                               )}
@@ -340,7 +339,7 @@ export default function PricingFluidPlans({
                     {closingCta.title}
                   </h3>
                   {closingCta.description && (
-                    <p className="mt-4 max-w-[34rem] text-balance text-[length:var(--text-body-lg)] leading-[1.6] text-white/80">
+                    <p className="mt-4 max-w-[34rem] text-balance text-[length:var(--text-body-lg)] leading-[1.6] text-white/95">
                       {closingCta.description}
                     </p>
                   )}
