@@ -1010,20 +1010,20 @@ const HERO_WALL_ITEMS = [
     imageAlt: "Resort and hospitality booking website showcase",
   },
   {
-    imageSrc: "https://img.b2bpic.net/free-photo/silver-sport-coupe-driving-winding-road_114579-4002.jpg",
-    imageAlt: "Automotive showroom interactive configurator preview",
+    imageSrc: "https://img.b2bpic.net/free-photo/view-3d-car-with-sketch-effect_23-2150998518.jpg",
+    imageAlt: "View of 3d car with sketch effect",
   },
   {
     imageSrc: "https://img.b2bpic.net/free-photo/low-angle-photography-grey-concrete-building_250224-362.jpg",
     imageAlt: "Architecture studio digital portfolio preview",
   },
   {
-    imageSrc: "https://img.b2bpic.net/free-photo/abstract-store-with-futuristic-concept_23-2150861874.jpg",
-    imageAlt: "Modern e-commerce storefront design preview",
+    imageSrc: "https://img.b2bpic.net/free-photo/still-life-fashion-designer-s-office_23-2151272917.jpg",
+    imageAlt: "Still life of fashion designers office",
   },
   {
-    imageSrc: "https://img.b2bpic.net/free-photo/modern-minimalist-office_23-2151958901.jpg",
-    imageAlt: "Corporate digital portal web experience preview",
+    imageSrc: "https://img.b2bpic.net/free-photo/homepage-concept-with-search-bar_23-2150040214.jpg",
+    imageAlt: "Homepage concept with search bar",
   },
   {
     imageSrc: "https://storage.googleapis.com/webild/users/user_3O479PwAKCuEZNArBASw1gFojtp/uploaded-1798459999535-wvgued6z.png",
@@ -1038,16 +1038,16 @@ const HERO_WALL_ITEMS = [
     imageAlt: "Consulting and editorial web experience preview",
   },
   {
-    imageSrc: "photo://dark minimalist luxury web design dashboard interface on laptop screen",
-    imageAlt: "Dark-mode SaaS dashboard interface designed by R Business",
+    imageSrc: "https://img.b2bpic.net/free-vector/professional-dashboard-user-panel_23-2148358961.jpg",
+    imageAlt: "Professional dashboard user panel",
   },
   {
-    imageSrc: "photo://creative digital agency portfolio mockup dark theme screen",
-    imageAlt: "Creative agency dark portfolio mockup showcase",
+    imageSrc: "https://img.b2bpic.net/free-photo/portrait-young-professional-woman-looking-away_23-2148452695.jpg",
+    imageAlt: "Portrait of young professional woman looking away",
   },
   {
-    imageSrc: "photo://modern luxury ecommerce website dark aesthetic desktop view",
-    imageAlt: "Luxury e-commerce dark theme storefront concept",
+    imageSrc: "https://img.b2bpic.net/free-photo/modern-laptop-with-blank-white-screen-isolated-black-background-close-up_169016-62680.jpg",
+    imageAlt: "Modern laptop with blank white screen isolated on black background Close up",
   },
 ];
 
