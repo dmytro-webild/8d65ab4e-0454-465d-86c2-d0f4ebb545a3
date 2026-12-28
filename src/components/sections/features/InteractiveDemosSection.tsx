@@ -1,0 +1,450 @@
+import { useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Building2,
+  Car,
+  Coffee,
+  Layers,
+  type LucideIcon,
+} from "lucide-react";
+import MutedAccentTitle from "@/components/kit/MutedAccentTitle";
+import { useKitMotion } from "@/components/kit/kitMotion";
+import ButtonMagnetic from "@/components/buttons/ButtonMagnetic";
+import Media from "@/components/kit/Media";
+import RealEstateDemo from "./demos/RealEstateDemo";
+import CafeDemo from "./demos/CafeDemo";
+import AutomotiveDemo from "./demos/AutomotiveDemo";
+import SoftwareStartupDemo from "./demos/SoftwareStartupDemo";
+import type { DemoId, DemoLocale, DemoMeta } from "./demos/types";
+
+type InteractiveDemosSectionProps = {
+  locale: DemoLocale;
+  label: string;
+  title: string;
+  mutedTitle: string;
+  description: string;
+  button: { text: string; href: string };
+  className?: string;
+};
+
+const DEMO_ICONS: Record<DemoId, LucideIcon> = {
+  "real-estate": Building2,
+  cafe: Coffee,
+  automotive: Car,
+  startup: Layers,
+};
+
+const COPY: Record<
+  DemoLocale,
+  {
+    liveBadge: string;
+    prevLabel: string;
+    nextLabel: string;
+    openDemo: string;
+    activeLabel: string;
+    includedHeading: string;
+    includedSub: string;
+    demos: DemoMeta[];
+  }
+> = {
+  en: {
+    liveBadge: "Interactive Preview",
+    prevLabel: "Previous demo",
+    nextLabel: "Next demo",
+    openDemo: "Load Demo",
+    activeLabel: "Viewing Now",
+    includedHeading: "All four demos, built right in.",
+    includedSub: "Select any industry showcase below to load it directly in the interactive stage above.",
+    demos: [
+      {
+        id: "real-estate",
+        number: "01",
+        label: "Real Estate",
+        brandName: "Verdant Estates",
+        category: "Luxury Property Showcase",
+        summary: "Arched architectural frames, category filters, property specifications, and private viewing requests.",
+        routePath: "rbusiness.digital / demos / real-estate",
+        coverSrc: "https://img.b2bpic.net/free-photo/luxurious-modern-villa-nestled-mountain-gorge_23-2152008244.jpg",
+        coverAlt: "Luxury hillside villa preview for real estate demo",
+        highlights: ["Category filters", "Spec cards", "Private viewing"],
+      },
+      {
+        id: "cafe",
+        number: "02",
+        label: "Café & Drinks",
+        brandName: "Kora Craft Bar",
+        category: "Interactive Beverage Menu",
+        summary: "Dynamic drink switcher, temperature & size selector, tasting notes, and a live pickup bag counter.",
+        routePath: "rbusiness.digital / demos / cafe",
+        coverSrc: "https://img.b2bpic.net/free-photo/ice-coffee_1339-3420.jpg",
+        coverAlt: "Ice coffee",
+        highlights: ["Flavor switcher", "Size & temp", "Live pickup bag"],
+      },
+      {
+        id: "automotive",
+        number: "03",
+        label: "Automotive",
+        brandName: "Veloce Atelier",
+        category: "Sports Car Showroom",
+        summary: "Dark studio stage with finish swatches, Tour/Sport/Track drive modes, and animated telemetry bars.",
+        routePath: "rbusiness.digital / demos / automotive",
+        coverSrc: "https://img.b2bpic.net/free-photo/silver-sport-coupe-driving-highway_114579-4002.jpg",
+        coverAlt: "A silver sport coupe driving in the highway.",
+        highlights: ["Paint finishes", "Drive modes", "Telemetry specs"],
+      },
+      {
+        id: "startup",
+        number: "04",
+        label: "Software & Corporate",
+        brandName: "Axis Cloud",
+        category: "SaaS & Startup Platform",
+        summary: "Clean product workspace with module switching, monthly/annual billing toggle, and live checklists.",
+        routePath: "rbusiness.digital / demos / software",
+        coverSrc: "https://img.b2bpic.net/free-photo/modern-minimalist-office_23-2151780730.jpg",
+        coverAlt: "Modern corporate office preview for software startup demo",
+        highlights: ["Module tabs", "Billing toggle", "Live metrics"],
+      },
+    ],
+  },
+  ar: {
+    liveBadge: "معاينة تفاعلية",
+    prevLabel: "النموذج السابق",
+    nextLabel: "النموذج التالي",
+    openDemo: "عرض النموذج",
+    activeLabel: "يُعرض الآن",
+    includedHeading: "أربعة نماذج مدمجة بالكامل.",
+    includedSub: "اختر أي قطاع أدناه لتشغيله مباشرة داخل نافذة المعاينة التفاعلية أعلاه.",
+    demos: [
+      {
+        id: "real-estate",
+        number: "01",
+        label: "العقارات الفاخرة",
+        brandName: "فيردانت العقارية",
+        category: "عرض مشاريع وعقارات",
+        summary: "إطارات معمارية مقوسة مع فلاتر للفئات ومواصفات تفصيلية وحجز معاينات خاصة.",
+        routePath: "rbusiness.digital / demos / real-estate",
+        coverSrc: "https://img.b2bpic.net/free-photo/luxurious-modern-villa-nestled-mountain-gorge_23-2152008244.jpg",
+        coverAlt: "معاينة فيلا فاخرة لنموذج العقارات",
+        highlights: ["فلاتر الفئات", "بطاقات المواصفات", "حجز معاينة"],
+      },
+      {
+        id: "cafe",
+        number: "02",
+        label: "المقاهي والمشروبات",
+        brandName: "كورا كافيه",
+        category: "قائمة مشروبات تفاعلية",
+        summary: "تبديل سلس بين النكهات مع اختيار الحرارة والحجم ونكهات التذوق وسلة استلام مباشرة.",
+        routePath: "rbusiness.digital / demos / cafe",
+        coverSrc: "https://img.b2bpic.net/free-photo/high-angle-fresh-frappe-arrangement-black-cloth_23-2148623250.jpg",
+        coverAlt: "High angle fresh frappe arrangement on black cloth",
+        highlights: ["تبديل النكهات", "الحرارة والحجم", "سلة استلام"],
+      },
+      {
+        id: "automotive",
+        number: "03",
+        label: "السيارات الرياضية",
+        brandName: "فيلوتشي أتيليه",
+        category: "معرض سيارات فاخرة",
+        summary: "صالة عرض داكنة مع اختيار الألوان وأوضاع القيادة ومؤشرات أداء متحركة.",
+        routePath: "rbusiness.digital / demos / automotive",
+        coverSrc: "https://img.b2bpic.net/free-photo/closeup-shot-exterior-details-modern-black-car_181624-25346.jpg",
+        coverAlt: "Closeup shot of the exterior details of a modern black car",
+        highlights: ["ألوان الطلاء", "أوضاع القيادة", "مؤشرات الأداء"],
+      },
+      {
+        id: "startup",
+        number: "04",
+        label: "الشركات والبرمجيات",
+        brandName: "أكسيس كلاود",
+        category: "منصة SaaS ناشئة",
+        summary: "لوحة تحكم نظيفة مع تبديل الوحدات ومفتاح الفوترة الشهرية والسنوية وقوائم مهام تفاعلية.",
+        routePath: "rbusiness.digital / demos / software",
+        coverSrc: "https://img.b2bpic.net/free-photo/modern-minimalist-office_23-2151780730.jpg",
+        coverAlt: "معاينة مكتب حديث لنموذج شركات البرمجيات",
+        highlights: ["تبويب الوحدات", "تبديل الفوترة", "مؤشرات حية"],
+      },
+    ],
+  },
+};
+
+export default function InteractiveDemosSection({
+  locale,
+  label,
+  title,
+  mutedTitle,
+  description,
+  button,
+  className = "",
+}: InteractiveDemosSectionProps) {
+  const c = COPY[locale];
+  const reduce = useReducedMotion();
+  const { ease, base } = useKitMotion();
+  const [activeId, setActiveId] = useState<DemoId>("real-estate");
+  const stageRef = useRef<HTMLDivElement>(null);
+
+  const activeIndex = c.demos.findIndex((d) => d.id === activeId);
+  const activeDemo = c.demos[activeIndex >= 0 ? activeIndex : 0];
+
+  const selectDemo = (id: DemoId, scrollToStage = false) => {
+    setActiveId(id);
+    if (scrollToStage && stageRef.current) {
+      stageRef.current.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+    }
+  };
+
+  const stepDemo = (delta: number) => {
+    const next = (activeIndex + delta + c.demos.length) % c.demos.length;
+    setActiveId(c.demos[next].id);
+  };
+
+  const rise = (delay: number) => ({
+    initial: reduce ? false : { opacity: 0, y: 16 },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true, margin: "0px 0px -8% 0px" },
+    transition: { duration: base, ease, delay },
+  });
+
+  return (
+    <section aria-label={label || title} className={`py-[var(--section-space)] text-foreground ${className}`}>
+      <div className="mx-auto w-[var(--container)]">
+        {/* Section Header */}
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:items-end lg:gap-12">
+          <div className="min-w-0">
+            {label && (
+              <motion.div
+                {...rise(0)}
+                className="liquid-glass inline-flex items-center rounded-full px-3.5 py-1.5 text-[length:var(--text-small)] font-semibold text-deep"
+              >
+                <p>{label}</p>
+              </motion.div>
+            )}
+            <MutedAccentTitle
+              text={title}
+              muted={mutedTitle}
+              as="h2"
+              className="mt-5 max-w-[18ch] text-[length:var(--text-h1)]"
+            />
+          </div>
+          <div className="min-w-0">
+            {description && (
+              <motion.p
+                {...rise(0.12)}
+                className="text-balance text-[length:var(--text-body-lg)] leading-[1.6] text-muted-foreground"
+              >
+                {description}
+              </motion.p>
+            )}
+            {button && (
+              <motion.div {...rise(0.18)} className="mt-6">
+                <ButtonMagnetic href={button.href} className="btn-primary">
+                  {button.text}
+                  <ArrowRight size={14} aria-hidden="true" className="rtl:rotate-180" />
+                </ButtonMagnetic>
+              </motion.div>
+            )}
+          </div>
+        </div>
+
+        {/* 4-Demo Interactive Tab Bar */}
+        <motion.div
+          {...rise(0.16)}
+          className="mt-[clamp(2rem,4vw,3.25rem)] flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:grid lg:snap-none lg:grid-cols-4 lg:overflow-visible lg:pb-0"
+          role="tablist"
+          aria-label={label}
+        >
+          {c.demos.map((demo) => {
+            const Icon = DEMO_ICONS[demo.id];
+            const isActive = demo.id === activeId;
+            return (
+              <button
+                key={demo.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => selectDemo(demo.id)}
+                className={`group relative w-[76%] min-w-0 shrink-0 snap-start overflow-hidden rounded-[var(--radius-card)] border p-4 text-start transition-colors duration-300 sm:w-[46%] lg:w-auto ${
+                  isActive
+                    ? "border-deep bg-deep text-primary-foreground shadow-[0_20px_40px_-20px_rgba(20,40,32,0.45)]"
+                    : "border-deep/10 bg-card text-foreground hover:border-deep/25 hover:bg-card"
+                }`}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="active-demo-tab-indicator"
+                    aria-hidden="true"
+                    className="absolute inset-x-4 bottom-0 h-[3px] rounded-t-full bg-secondary"
+                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                  />
+                )}
+                <div className="flex items-center justify-between gap-2">
+                  <span
+                    className={`grid size-9 place-items-center rounded-xl transition-colors ${
+                      isActive ? "bg-secondary text-deep" : "bg-muted text-deep group-hover:bg-secondary/50"
+                    }`}
+                  >
+                    <Icon size={17} aria-hidden="true" />
+                  </span>
+                  <span
+                    className={`text-[length:var(--text-label)] font-bold tabular-nums ${
+                      isActive ? "text-secondary" : "text-muted-foreground"
+                    }`}
+                  >
+                    {demo.number}
+                  </span>
+                </div>
+                <p
+                  className={`mt-3.5 text-[length:var(--text-body)] font-bold leading-snug ${
+                    isActive ? "text-primary-foreground" : "text-deep"
+                  }`}
+                >
+                  {demo.label}
+                </p>
+                <p
+                  className={`mt-0.5 truncate text-[length:var(--text-label)] ${
+                    isActive ? "text-primary-foreground/70" : "text-muted-foreground"
+                  }`}
+                >
+                  {demo.category}
+                </p>
+              </button>
+            );
+          })}
+        </motion.div>
+
+        {/* Live Integrated Preview Stage */}
+        <motion.div
+          ref={stageRef}
+          {...rise(0.22)}
+          className="mt-5 overflow-hidden rounded-[calc(var(--radius-card)+0.25rem)] border border-deep/14 bg-card shadow-[0_32px_70px_-34px_rgba(20,40,32,0.32)]"
+        >
+          {/* Internal Browser Chrome Bar */}
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-deep/10 bg-muted/60 px-4 py-3 sm:px-6">
+            <div className="flex min-w-0 items-center gap-3">
+              <div className="flex items-center gap-1.5" aria-hidden="true">
+                <span className="size-2.5 rounded-full bg-deep/20" />
+                <span className="size-2.5 rounded-full bg-deep/20" />
+                <span className="size-2.5 rounded-full bg-secondary ring-1 ring-deep/25" />
+              </div>
+              <div className="min-w-0 truncate rounded-full border border-deep/10 bg-card px-3.5 py-1 text-[length:var(--text-label)] font-medium text-muted-foreground" dir="ltr">
+                {activeDemo.routePath}
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <span className="hidden items-center gap-1.5 rounded-full bg-deep/8 px-3 py-1 text-[length:var(--text-label)] font-semibold text-deep sm:inline-flex">
+                <span className="size-2 rounded-full bg-deep animate-pulse" aria-hidden="true" />
+                {c.liveBadge}
+              </span>
+              <div className="flex items-center gap-1">
+                <button
+                  type="button"
+                  onClick={() => stepDemo(-1)}
+                  aria-label={c.prevLabel}
+                  className="grid size-8 place-items-center rounded-full border border-deep/12 bg-card text-deep transition-colors hover:bg-deep hover:text-secondary"
+                >
+                  <ArrowLeft size={14} aria-hidden="true" className="rtl:rotate-180" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => stepDemo(1)}
+                  aria-label={c.nextLabel}
+                  className="grid size-8 place-items-center rounded-full border border-deep/12 bg-card text-deep transition-colors hover:bg-deep hover:text-secondary"
+                >
+                  <ArrowRight size={14} aria-hidden="true" className="rtl:rotate-180" />
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* Mounted Demo Canvas */}
+          <div className="relative overflow-hidden">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={`${activeId}-${locale}`}
+                initial={reduce ? false : { opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={reduce ? undefined : { opacity: 0, y: -10 }}
+                transition={{ duration: 0.38, ease }}
+              >
+                {activeId === "real-estate" && <RealEstateDemo locale={locale} />}
+                {activeId === "cafe" && <CafeDemo locale={locale} />}
+                {activeId === "automotive" && <AutomotiveDemo locale={locale} />}
+                {activeId === "startup" && <SoftwareStartupDemo locale={locale} />}
+              </motion.div>
+            </AnimatePresence>
+          </div>
+        </motion.div>
+
+        {/* All 4 Included Demos Overview Grid */}
+        <div className="mt-10">
+          <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+            <div className="text-start">
+              <h3 className="text-[length:var(--text-h3)] font-bold text-deep">{c.includedHeading}</h3>
+              <p className="mt-1 text-[length:var(--text-small)] text-muted-foreground">{c.includedSub}</p>
+            </div>
+          </div>
+
+          <div className="grid gap-[var(--gap)] sm:grid-cols-2 lg:grid-cols-4">
+            {c.demos.map((demo) => {
+              const isActive = demo.id === activeId;
+              const Icon = DEMO_ICONS[demo.id];
+              return (
+                <button
+                  key={`card-${demo.id}`}
+                  type="button"
+                  onClick={() => selectDemo(demo.id, true)}
+                  className={`kit-card group flex h-full flex-col overflow-hidden text-start transition-all duration-300 hover:-translate-y-1 ${
+                    isActive ? "ring-2 ring-deep border-deep" : "hover:border-deep/25"
+                  }`}
+                >
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted">
+                    <Media
+                      src={demo.coverSrc}
+                      alt={demo.coverAlt}
+                      className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-deep/60 via-transparent to-transparent" />
+                    <span
+                      className={`absolute start-3 top-3 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold ${
+                        isActive ? "bg-secondary text-deep" : "bg-deep/80 text-primary-foreground backdrop-blur-sm"
+                      }`}
+                    >
+                      <Icon size={12} aria-hidden="true" />
+                      {demo.number}
+                    </span>
+                  </div>
+                  <div className="flex flex-1 flex-col p-4">
+                    <p className="text-[length:var(--text-body)] font-bold text-deep">{demo.brandName}</p>
+                    <p className="text-[length:var(--text-label)] font-semibold text-muted-foreground">{demo.label}</p>
+                    <p className="mt-2 line-clamp-2 text-[length:var(--text-small)] leading-[1.5] text-foreground/75">
+                      {demo.summary}
+                    </p>
+                    <div className="mt-3 flex flex-wrap gap-1.5">
+                      {demo.highlights.map((chip) => (
+                        <span key={chip} className="rounded-full bg-muted px-2 py-0.5 text-[11px] font-semibold text-deep/80">
+                          {chip}
+                        </span>
+                      ))}
+                    </div>
+                    <div className="mt-auto pt-4">
+                      <span
+                        className={`inline-flex items-center gap-1.5 text-[length:var(--text-label)] font-bold transition-colors ${
+                          isActive ? "text-deep" : "text-muted-foreground group-hover:text-deep"
+                        }`}
+                      >
+                        <span>{isActive ? c.activeLabel : c.openDemo}</span>
+                        <ArrowRight size={13} aria-hidden="true" className="rtl:rotate-180" />
+                      </span>
+                    </div>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
