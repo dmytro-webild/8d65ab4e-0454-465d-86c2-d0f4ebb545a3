@@ -4,6 +4,7 @@ import { ArrowRight, Plus } from "lucide-react";
 import { useKitMotion } from "@/components/kit/kitMotion";
 import MutedAccentTitle from "@/components/kit/MutedAccentTitle";
 import FluidPanel from "@/components/kit/FluidPanel";
+import ButtonMagnetic from "@/components/buttons/ButtonMagnetic";
 
 type FaqItem = { question: string; answer: string };
 
@@ -90,10 +91,10 @@ const FaqStickyAccordion = ({
                     {contactCard.title && <h3 className="text-[length:var(--text-h3)] font-bold tracking-[-0.02em]">{contactCard.title}</h3>}
                     {contactCard.description && <p className="mt-2 text-balance text-[length:var(--text-small)] leading-[1.55] text-white/80">{contactCard.description}</p>}
                     {contactCard.button && (
-                      <a href={contactCard.button.href} className="mt-4 inline-flex min-h-10 w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-secondary px-4 text-[length:var(--text-small)] font-semibold text-deep transition-opacity duration-300 hover:opacity-90">
+                      <ButtonMagnetic href={contactCard.button.href} className="mt-4 inline-flex min-h-10 w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-secondary px-4 text-[length:var(--text-small)] font-semibold text-deep transition-opacity duration-300 hover:opacity-90">
                         {contactCard.button.text}
                         <ArrowRight size={14} aria-hidden="true" className="rtl:rotate-180" />
-                      </a>
+                      </ButtonMagnetic>
                     )}
                   </motion.div>
                 </FluidPanel>

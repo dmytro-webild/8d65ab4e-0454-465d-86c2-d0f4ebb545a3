@@ -1,5 +1,6 @@
 import HeroFluidDashboard from "@/components/sections/hero/HeroFluidDashboard";
 import IntegrationsTileGrid from "@/components/sections/features/IntegrationsTileGrid";
+import LiquidGlassCarousel, { type LiquidGlassItem } from "@/components/library/osmo/sliders/LiquidGlassCarousel";
 import LaptopScroll, { type LaptopDashboardData } from "@/components/showcase/LaptopScroll";
 import FeaturesFluidUseCases from "@/components/sections/features/FeaturesFluidUseCases";
 import ServicesBeforeAfterSection, { type ServiceComparisonItem } from "@/components/sections/features/ServicesBeforeAfterSection";
@@ -9,6 +10,127 @@ import FaqStickyAccordion from "@/components/sections/faq/FaqStickyAccordion";
 import ContactFluidForm from "@/components/sections/contact/ContactFluidForm";
 import { R_BUSINESS_LOGO_MARK } from "@/constants/brand";
 import { useLocale } from "@/contexts/locale";
+
+const INDUSTRY_CAROUSEL_COPY = {
+  en: {
+    label: "Industry Showcase",
+    title: "Whether you lead in any sector.",
+    mutedTitle: "any sector.",
+    description:
+      "Explore how custom digital experiences look across every industry we serve — crafted to elevate trust, bookings, and growth.",
+    prevLabel: "Previous industry",
+    nextLabel: "Next industry",
+    items: [
+      {
+        image: "photo://luxury modern architectural villa exterior warm dusk moody lighting dark left space",
+        title: "Real Estate",
+        subtitle: "Property showcases & booking portals",
+        alt: "Modern luxury villa architecture at dusk",
+      },
+      {
+        image: "photo://contemporary architectural studio blueprints glass building dark moody lighting",
+        title: "Architecture & Engineering",
+        subtitle: "Portfolio platforms & client reviews",
+        alt: "Architectural studio workspace at night",
+      },
+      {
+        image: "photo://executive modern boardroom glass skyscraper twilight dark moody editorial",
+        title: "Corporate Businesses",
+        subtitle: "Enterprise portals & digital systems",
+        alt: "Modern executive corporate office at twilight",
+      },
+      {
+        image: "photo://minimalist luxury consulting office warm brass lighting dark moody table",
+        title: "Consulting",
+        subtitle: "Credible presence & client scheduling",
+        alt: "Refined consulting meeting space with warm lighting",
+      },
+      {
+        image: "photo://refined law firm library mahogany leather warm lamp dark moody interior",
+        title: "Law Firms",
+        subtitle: "Authoritative design & inquiry flows",
+        alt: "Classic refined law firm office interior",
+      },
+      {
+        image: "https://storage.googleapis.com/webild/users/user_3O479PwAKCuEZNArBASw1gFojtp/uploaded-1798459999535-wvgued6z.png",
+        title: "Restaurants",
+        subtitle: "Smart QR menus & direct ordering",
+        alt: "Grilled spiced chicken and rice platter with hummus, flatbread, and warm lantern lighting on a dark wooden table",
+      },
+      {
+        image: "photo://artisan espresso latte art croissant dark rustic wood table moody lighting",
+        title: "Cafés & Bakeries",
+        subtitle: "Interactive menus & pickup orders",
+        alt: "Artisan coffee and pastry on a dark wooden table",
+      },
+      {
+        image: "photo://luxury fashion boutique minimal rack warm spotlight dark moody interior",
+        title: "Fashion & Retail",
+        subtitle: "Bilingual e-commerce & inventory sync",
+        alt: "Minimal luxury fashion boutique interior",
+      },
+    ] as LiquidGlassItem[],
+  },
+  ar: {
+    label: "نماذج القطاعات",
+    title: "سواء كان مجالك أي قطاع.",
+    mutedTitle: "أي قطاع.",
+    description:
+      "استعرض كيف تبدو التجارب الرقمية المصممة حسب الطلب لمختلف القطاعات التي نخدمها لتعزيز الثقة والحجوزات والنمو.",
+    prevLabel: "القطاع السابق",
+    nextLabel: "القطاع التالي",
+    items: [
+      {
+        image: "photo://luxury modern architectural villa exterior warm dusk moody lighting dark left space",
+        title: "العقارات",
+        subtitle: "واجهات عرض العقارات وبوابات الحجز",
+        alt: "فيلا معمارية فاخرة عند الغسق",
+      },
+      {
+        image: "photo://contemporary architectural studio blueprints glass building dark moody lighting",
+        title: "العمارة والهندسة",
+        subtitle: "منصات الأعمال ومراجعة المشاريع",
+        alt: "استوديو هندسة معمارية معاصر بإضاءة هادئة",
+      },
+      {
+        image: "photo://executive modern boardroom glass skyscraper twilight dark moody editorial",
+        title: "الشركات والمؤسسات",
+        subtitle: "بوابات المؤسسات والأنظمة الرقمية",
+        alt: "مكتب شركات تنفيذي حديث عند المساء",
+      },
+      {
+        image: "photo://minimalist luxury consulting office warm brass lighting dark moody table",
+        title: "الاستشارات",
+        subtitle: "حضور رقمي موثوق وحجز الجلسات",
+        alt: "مساحة اجتماعات استشارية أنيقة بإضاءة دافئة",
+      },
+      {
+        image: "photo://refined law firm library mahogany leather warm lamp dark moody interior",
+        title: "مكاتب المحاماة",
+        subtitle: "تصميم رصين وتدفق استشارات منظم",
+        alt: "مكتب محاماة كلاسيكي راقٍ",
+      },
+      {
+        image: "https://storage.googleapis.com/webild/users/user_3O479PwAKCuEZNArBASw1gFojtp/uploaded-1798459999535-wvgued6z.png",
+        title: "المطاعم",
+        subtitle: "قوائم QR ذكية وطلب مباشر",
+        alt: "طبق دجاج مشوي متبل مع أرز وحمص وخبز طازج وإضاءة فانوس دافئة على طاولة خشبية داكنة",
+      },
+      {
+        image: "photo://artisan espresso latte art croissant dark rustic wood table moody lighting",
+        title: "المقاهي والمخابز",
+        subtitle: "قوائم تفاعلية وطلبات استلام سريعة",
+        alt: "قهوة مختصة ومخبوزات على طاولة خشبية داكنة",
+      },
+      {
+        image: "photo://luxury fashion boutique minimal rack warm spotlight dark moody interior",
+        title: "الأزياء والتجزئة",
+        subtitle: "متاجر إلكترونية ثنائية اللغة ومزامنة مخزون",
+        alt: "متجر أزياء فاخر بتصميم بسيط وإضاءة دافئة",
+      },
+    ] as LiquidGlassItem[],
+  },
+};
 
 const STUDIO_DASHBOARD_EN: LaptopDashboardData = {
   appName: "R Business",
@@ -908,6 +1030,18 @@ export default function HomePage() {
           description={c.integrations.description}
           button={c.integrations.button}
           items={[...c.integrations.items]}
+        />
+      </div>
+
+      <div id="industries-carousel" data-webild-section="LiquidGlassCarousel" data-webild-section-id="LiquidGlassCarousel-1" data-section="industries-carousel">
+        <LiquidGlassCarousel
+          label={INDUSTRY_CAROUSEL_COPY[locale].label}
+          title={INDUSTRY_CAROUSEL_COPY[locale].title}
+          mutedTitle={INDUSTRY_CAROUSEL_COPY[locale].mutedTitle}
+          description={INDUSTRY_CAROUSEL_COPY[locale].description}
+          prevLabel={INDUSTRY_CAROUSEL_COPY[locale].prevLabel}
+          nextLabel={INDUSTRY_CAROUSEL_COPY[locale].nextLabel}
+          items={INDUSTRY_CAROUSEL_COPY[locale].items}
         />
       </div>
 

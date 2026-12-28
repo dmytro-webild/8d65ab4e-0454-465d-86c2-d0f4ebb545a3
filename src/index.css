@@ -295,12 +295,11 @@ html[lang="ar"] {
   .btn-primary:focus-visible {
     background: color-mix(in srgb, var(--primary) 88%, #000000);
     box-shadow: 0 8px 22px -6px rgba(20, 40, 32, 0.36);
-    transform: translateY(-1px);
     outline: none;
   }
 
   .btn-primary:active {
-    transform: translateY(0);
+    filter: brightness(0.95);
   }
 
   .btn-secondary {
@@ -314,12 +313,15 @@ html[lang="ar"] {
   .btn-secondary:focus-visible {
     background: color-mix(in srgb, var(--secondary) 90%, #142820);
     box-shadow: 0 8px 20px -6px rgba(20, 40, 32, 0.22);
-    transform: translateY(-1px);
     outline: none;
   }
 
   .btn-secondary:active {
-    transform: translateY(0);
+    filter: brightness(0.96);
+  }
+
+  .magnetic-btn {
+    transition-property: background-color, color, border-color, box-shadow, opacity, filter;
   }
 
   [data-button="pill"] .btn-primary,

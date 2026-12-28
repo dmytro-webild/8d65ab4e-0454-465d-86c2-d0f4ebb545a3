@@ -9,6 +9,7 @@ import { useImageReady, useKitMotion } from "@/components/kit/kitMotion";
 import Media from "@/components/kit/Media";
 import { useSiteForm } from "@/components/kit/submitForm";
 import { InstagramIcon, WhatsAppIcon } from "@/components/SocialIcons";
+import ButtonMagnetic from "@/components/buttons/ButtonMagnetic";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -134,10 +135,10 @@ const ContactFluidForm = ({
               {messageLabel}
               <textarea name="message" rows={5} placeholder={placeholders?.message ?? "Tell us a little about your team"} className="min-h-32 w-full flex-1 resize-none rounded-xl border border-deep/12 bg-background/70 px-3.5 py-3 text-start text-[length:var(--text-body)] text-foreground placeholder:text-muted-foreground/75 focus:border-deep/45 focus:bg-card focus:outline-none" />
             </label>
-            <button type="submit" disabled={form.sent || form.sending} aria-live="polite" className="btn-primary w-full">
+            <ButtonMagnetic type="submit" disabled={form.sent || form.sending} ariaLive="polite" className="btn-primary w-full">
               {form.sent ? successText : form.sending ? sendingText : form.failed ? errorText : submitText}
               <ArrowRight size={14} aria-hidden="true" className="rtl:rotate-180" />
-            </button>
+            </ButtonMagnetic>
           </motion.form>
           <motion.div
             ref={mediaRef}
@@ -243,26 +244,26 @@ const ContactFluidForm = ({
                           {(contactInfo.whatsappHref || contactInfo.instagramHref) && (
                             <motion.div variants={row} className="flex flex-wrap items-center gap-2.5">
                               {contactInfo.whatsappHref && (
-                                <a
+                                <ButtonMagnetic
                                   href={contactInfo.whatsappHref}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  aria-label={contactInfo.whatsappLabel ?? "WhatsApp"}
+                                  ariaLabel={contactInfo.whatsappLabel ?? "WhatsApp"}
                                   className="inline-flex min-h-10 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-secondary px-4 text-[length:var(--text-small)] font-semibold text-deep transition-opacity hover:opacity-90"
                                 >
                                   <WhatsAppIcon size={16} className="shrink-0" />
                                   <span>{contactInfo.whatsappLabel ?? "WhatsApp"}</span>
-                                </a>
+                                </ButtonMagnetic>
                               )}
                               {contactInfo.instagramHref && (
-                                <a
+                                <ButtonMagnetic
                                   href={contactInfo.instagramHref}
-                                  aria-label={contactInfo.instagramLabel ?? "Instagram"}
+                                  ariaLabel={contactInfo.instagramLabel ?? "Instagram"}
                                   className="inline-flex min-h-10 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-white/25 bg-white/[0.08] px-4 text-[length:var(--text-small)] font-semibold text-white transition-colors hover:border-secondary/60 hover:text-secondary"
                                 >
                                   <InstagramIcon size={16} className="shrink-0" />
                                   <span>{contactInfo.instagramLabel ?? "Instagram"}</span>
-                                </a>
+                                </ButtonMagnetic>
                               )}
                             </motion.div>
                           )}

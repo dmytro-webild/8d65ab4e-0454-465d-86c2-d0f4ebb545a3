@@ -1,6 +1,7 @@
 import { Outlet } from "react-router-dom";
 import NavbarLoginTab from "@/components/navbars/NavbarLoginTab";
 import FooterSubscribeWordmark from "@/components/sections/footer/FooterSubscribeWordmark";
+import FloatingSocials from "@/components/FloatingSocials";
 import { R_BUSINESS_LOGO_LOCKUP } from "@/constants/brand";
 import { useLocale } from "@/contexts/locale";
 
@@ -171,6 +172,12 @@ export default function Layout() {
           errorText={c.errorText}
         />
       </footer>
+      <FloatingSocials
+        instagramHref={c.socials[0].href}
+        instagramLabel={c.socials[0].text}
+        whatsappHref={c.socials[1].href}
+        whatsappLabel={c.socials[1].text}
+      />
     </div>
   );
 }
