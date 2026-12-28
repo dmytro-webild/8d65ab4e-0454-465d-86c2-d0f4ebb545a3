@@ -24,28 +24,28 @@ const INDUSTRY_CAROUSEL_COPY = {
     nextLabel: "Next industry",
     items: [
       {
-        image: "https://img.b2bpic.net/free-photo/vintage-hot-coffee-cup-with-nice-latte-art-decoration-old-wooden-texture-table_1150-6338.jpg",
+        image: "https://img.b2bpic.net/free-photo/elegant-uber-driver-giving-taxi-ride_23-2149241770.jpg",
         title: "Real Estate",
         subtitle: "Property showcases & booking portals",
-        alt: "Vintage hot coffee cup with nice Latte art decoration on old wooden texture table",
+        alt: "Elegant uber driver giving taxi ride",
       },
       {
-        image: "https://img.b2bpic.net/free-photo/coffee-cup-with-blurred-background_23-2148164694.jpg",
+        image: "https://img.b2bpic.net/free-photo/modern-led-headlight-white-car_23-2147963007.jpg",
         title: "Architecture & Engineering",
         subtitle: "Portfolio platforms & client reviews",
-        alt: "Coffee cup with blurred background",
+        alt: "Modern led headlight of white car",
       },
       {
-        image: "https://img.b2bpic.net/free-photo/waitress-pouring-milk-into-coffee-cup-counter_107420-12302.jpg",
+        image: "https://img.b2bpic.net/free-photo/automobile-details-close-up-new-car_1303-26488.jpg",
         title: "Corporate Businesses",
         subtitle: "Enterprise portals & digital systems",
-        alt: "Waitress pouring milk into coffee cup at counter",
+        alt: "Automobile details close up of new car",
       },
       {
-        image: "https://img.b2bpic.net/free-photo/refreshing-hibiscus-ice-tea-clear-glass-container_23-2149893577.jpg",
+        image: "https://img.b2bpic.net/free-photo/selective-focus-shot-low-rider-car-steering-wheel_181624-46432.jpg",
         title: "Consulting",
         subtitle: "Credible presence & client scheduling",
-        alt: "Refreshing hibiscus ice tea in clear glass container",
+        alt: "A selective focus shot of a low rider car steering wheel",
       },
       {
         image: "https://img.b2bpic.net/free-photo/wicker-chair-near-white-round-table-with-coffee-cup-breakfast-smoothie-cheesecake_23-2148067145.jpg",
@@ -60,10 +60,10 @@ const INDUSTRY_CAROUSEL_COPY = {
         alt: "Grilled spiced chicken and rice platter with hummus, flatbread, and warm lantern lighting on a dark wooden table",
       },
       {
-        image: "https://img.b2bpic.net/free-photo/palatable-croissant-strawberries_23-2147717710.jpg",
+        image: "https://img.b2bpic.net/free-photo/closeup-spoiler-red-modern-sports-car-lights-isolated_181624-28321.jpg",
         title: "Cafés & Bakeries",
         subtitle: "Interactive menus & pickup orders",
-        alt: "Palatable croissant and strawberries",
+        alt: "Closeup of a spoiler on a red modern sports car under the lights isolated",
       },
       {
         image: "https://img.b2bpic.net/free-photo/office-workers-working-together-as-team_23-2149310940.jpg",
@@ -83,34 +83,34 @@ const INDUSTRY_CAROUSEL_COPY = {
     nextLabel: "القطاع التالي",
     items: [
       {
-        image: "https://img.b2bpic.net/free-photo/top-view-french-macarons-colored-with-roses-pink-table-cake-biscuit-sugar-sweet_140725-28561.jpg",
+        image: "https://img.b2bpic.net/free-photo/modern-led-headlight-white-automobile_23-2147963070.jpg",
         title: "العقارات",
         subtitle: "واجهات عرض العقارات وبوابات الحجز",
-        alt: "A top view french macarons colored with roses on the pink table cake biscuit sugar sweet",
+        alt: "Modern led headlight of white automobile",
       },
       {
-        image: "https://img.b2bpic.net/free-photo/closeup-shot-cafe-wooden-table-with-jar-decorative-flowers-against-blurred-background_181624-59999.jpg",
+        image: "https://img.b2bpic.net/free-photo/black-texture-with-white-dots_1122-963.jpg",
         title: "العمارة والهندسة",
         subtitle: "منصات الأعمال ومراجعة المشاريع",
-        alt: "Closeup shot of a cafe wooden table with a jar of decorative flowers against a blurred background",
+        alt: "Black texture with white dots",
       },
       {
-        image: "https://img.b2bpic.net/free-photo/still-life-with-iced-coffee-beverage_23-2149648693.jpg",
+        image: "https://img.b2bpic.net/free-photo/superhero-car-vintage-style_23-2151636130.jpg",
         title: "الشركات والمؤسسات",
         subtitle: "بوابات المؤسسات والأنظمة الرقمية",
-        alt: "Still life with iced coffee beverage",
+        alt: "Superhero car in vintage style",
       },
       {
-        image: "https://img.b2bpic.net/free-photo/portrait-smiling-asian-female-barista-making-coffee-holding-cup-tea-taking-it-cafe-clie_1258-138284.jpg",
+        image: "https://img.b2bpic.net/free-photo/headlight-lamp-car_1339-3038.jpg",
         title: "الاستشارات",
         subtitle: "حضور رقمي موثوق وحجز الجلسات",
-        alt: "Portrait of smiling asian female barista making coffee holding cup of tea and taking it to cafe clie",
+        alt: "Headlight lamp car",
       },
       {
-        image: "https://img.b2bpic.net/free-photo/cups-coffee_209303-16.jpg",
+        image: "https://img.b2bpic.net/free-photo/view-3d-car-interior_23-2151138892.jpg",
         title: "مكاتب المحاماة",
         subtitle: "تصميم رصين وتدفق استشارات منظم",
-        alt: "Cups Of Coffee",
+        alt: "View of 3d car interior",
       },
       {
         image: "https://storage.googleapis.com/webild/users/user_3O479PwAKCuEZNArBASw1gFojtp/uploaded-1798459999535-wvgued6z.png",
@@ -119,16 +119,16 @@ const INDUSTRY_CAROUSEL_COPY = {
         alt: "طبق دجاج مشوي متبل مع أرز وحمص وخبز طازج وإضاءة فانوس دافئة على طاولة خشبية داكنة",
       },
       {
-        image: "https://img.b2bpic.net/free-photo/table-set-dinning-table_1339-3434.jpg",
+        image: "https://img.b2bpic.net/free-photo/closeup-shot-black-side-mirror-yellow-modern-sport-car_181624-23592.jpg",
         title: "المقاهي والمخابز",
         subtitle: "قوائم تفاعلية وطلبات استلام سريعة",
-        alt: "table set on dinning table",
+        alt: "Closeup shot of the black side mirror of a yellow modern sport car",
       },
       {
-        image: "https://img.b2bpic.net/free-photo/macaroon_74190-5719.jpg",
+        image: "https://img.b2bpic.net/free-photo/car-handle-close-up-photo_1303-29462.jpg",
         title: "الأزياء والتجزئة",
         subtitle: "متاجر إلكترونية ثنائية اللغة ومزامنة مخزون",
-        alt: "Macaroon",
+        alt: "Car handle close up photo",
       },
     ] as LiquidGlassItem[],
   },
@@ -660,8 +660,8 @@ const HOME_COPY = {
         title: "Need help?",
         description: "Speak directly with our studio.",
         button: { text: "Contact Support", href: "#contact" },
-        imageSrc: "https://img.b2bpic.net/free-photo/person-paying-with-nfc-technology-restaurant_23-2150039464.jpg",
-        imageAlt: "Person paying with nfc technology at a restaurant",
+        imageSrc: "https://img.b2bpic.net/free-photo/woman-buying-new-car-dealership_23-2148266089.jpg",
+        imageAlt: "Woman buying new car at dealership",
       },
     },
     contact: {
@@ -969,8 +969,8 @@ const HOME_COPY = {
         title: "تحتاج مساعدة؟",
         description: "تحدث مباشرة مع فريقنا.",
         button: { text: "تواصل مع الدعم", href: "#contact" },
-        imageSrc: "https://img.b2bpic.net/free-photo/portrait-smiling-asian-entrepreneur-independent-coffee-shop-owner-wearing-apron-working-cafe-w_1258-138272.jpg",
-        imageAlt: "Portrait of smiling asian entrepreneur independent coffee shop owner wearing apron working in cafe w",
+        imageSrc: "https://img.b2bpic.net/free-photo/car-salesperson-dealership-signing-contract-with-clients-shaking-hands_482257-124065.jpg",
+        imageAlt: "Car salesperson in dealership signing contract with clients shaking hands",
       },
     },
     contact: {
@@ -1020,16 +1020,16 @@ const HERO_WALL_ITEMS = [
     imageAlt: "Closeup of coffee machine making espresso drink",
   },
   {
-    imageSrc: "https://img.b2bpic.net/free-photo/vintage-hot-coffee-cup-with-nice-latte-art-decoration-old-wooden-texture-table_1150-6338.jpg",
-    imageAlt: "Vintage hot coffee cup with nice Latte art decoration on old wooden texture table",
+    imageSrc: "https://img.b2bpic.net/free-photo/elegant-uber-driver-giving-taxi-ride_23-2149241770.jpg",
+    imageAlt: "Elegant uber driver giving taxi ride",
   },
   {
-    imageSrc: "https://img.b2bpic.net/free-photo/empty-wood-chair_1339-5506.jpg",
-    imageAlt: "empty wood chair",
+    imageSrc: "https://img.b2bpic.net/free-photo/abstract-light-streaks-dark-background_84443-82100.jpg",
+    imageAlt: "Abstract Light Streaks on Dark Background",
   },
   {
-    imageSrc: "https://img.b2bpic.net/free-photo/coffee-cup-with-blurred-background_23-2148164694.jpg",
-    imageAlt: "Coffee cup with blurred background",
+    imageSrc: "https://img.b2bpic.net/free-photo/modern-led-headlight-white-car_23-2147963007.jpg",
+    imageAlt: "Modern led headlight of white car",
   },
   {
     imageSrc: "https://img.b2bpic.net/free-photo/glass-cup-coffee-latte-piece-fabric-pampas-grass-blue-background_114579-74480.jpg",
@@ -1044,20 +1044,20 @@ const HERO_WALL_ITEMS = [
     imageAlt: "Hospitality and restaurant smart ordering preview",
   },
   {
-    imageSrc: "https://img.b2bpic.net/free-photo/waitress-pouring-milk-into-coffee-cup-counter_107420-12302.jpg",
-    imageAlt: "Waitress pouring milk into coffee cup at counter",
+    imageSrc: "https://img.b2bpic.net/free-photo/automobile-details-close-up-new-car_1303-26488.jpg",
+    imageAlt: "Automobile details close up of new car",
   },
   {
-    imageSrc: "https://img.b2bpic.net/free-photo/refreshing-hibiscus-ice-tea-clear-glass-container_23-2149893577.jpg",
-    imageAlt: "Refreshing hibiscus ice tea in clear glass container",
+    imageSrc: "https://img.b2bpic.net/free-photo/selective-focus-shot-low-rider-car-steering-wheel_181624-46432.jpg",
+    imageAlt: "A selective focus shot of a low rider car steering wheel",
   },
   {
-    imageSrc: "https://img.b2bpic.net/free-photo/high-angle-hot-beverage-with-ingredients_23-2148453557.jpg",
-    imageAlt: "High angle hot beverage with ingredients",
+    imageSrc: "https://img.b2bpic.net/free-photo/hong-kong-traffic-view_1359-1081.jpg",
+    imageAlt: "Hong Kong traffic view",
   },
   {
-    imageSrc: "https://img.b2bpic.net/free-photo/set-cookies-coffee-beans-grinded-coffee-coffee-cups-grungy-grey-background-high-angle-view_176474-64426.jpg",
-    imageAlt: "Set of cookies, coffee beans, grinded coffee and coffee in cups on a grungy grey background. high angle view.",
+    imageSrc: "https://img.b2bpic.net/free-photo/sport-car-with-black-white-autotuning-driving-forest_114579-4076.jpg",
+    imageAlt: "A sport car with black white autotuning driving to the forest.",
   },
   {
     imageSrc: "https://img.b2bpic.net/free-photo/table-ready-lunch_1162-65.jpg",
@@ -1433,18 +1433,18 @@ export default function HomePage() {
           variant="reply"
           avatars={[
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/waiter-making-cup-coffee-from-espresso-machine_107420-65855.jpg",
-              imageAlt: "Waiter making cup of coffee from espresso machine",
+              imageSrc: "https://img.b2bpic.net/free-photo/car-salesman-presenting-vehicle-customer_342744-707.jpg",
+              imageAlt: "Car salesman presenting vehicle to the customer",
               initials: "JH",
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/delicious-warm-winter-drink_23-2151876911.jpg",
-              imageAlt: "Delicious warm winter drink",
+              imageSrc: "https://img.b2bpic.net/free-photo/woman-choosing-car-car-showroom_1303-15172.jpg",
+              imageAlt: "Woman choosing a car in a car showroom",
               initials: "MP",
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/table-set-dinning-table_1339-3428.jpg",
-              imageAlt: "table set on dinning table",
+              imageSrc: "https://img.b2bpic.net/free-photo/modern-empty-room_23-2150528555.jpg",
+              imageAlt: "Modern and empty room",
               initials: "PK",
             },
           ]}

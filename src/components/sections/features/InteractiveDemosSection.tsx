@@ -87,12 +87,12 @@ const COPY: Record<
         number: "03",
         label: "Automotive",
         brandName: "Veloce Atelier",
-        category: "Sports Car Showroom",
-        summary: "Dark studio stage with finish swatches, Tour/Sport/Track drive modes, and animated telemetry bars.",
+        category: "3D Studio & Model Comparison",
+        summary: "Studio-lit 3D sports cars with live wind-tunnel aero streamlines, metallic & carbon paint finishes, performance numbers, and head-to-head comparison.",
         routePath: "rbusiness.digital / demos / automotive",
         coverSrc: "https://img.b2bpic.net/free-photo/silver-sport-coupe-driving-highway_114579-4002.jpg",
         coverAlt: "A silver sport coupe driving in the highway.",
-        highlights: ["Paint finishes", "Drive modes", "Telemetry specs"],
+        highlights: ["Studio 3D cars", "Aero tunnel", "Model compare"],
       },
       {
         id: "startup",
@@ -146,12 +146,12 @@ const COPY: Record<
         number: "03",
         label: "السيارات الرياضية",
         brandName: "فيلوتشي أتيليه",
-        category: "معرض سيارات فاخرة",
-        summary: "صالة عرض داكنة مع اختيار الألوان وأوضاع القيادة ومؤشرات أداء متحركة.",
+        category: "استوديو 3D ومقارنة الطرازات",
+        summary: "سيارات رياضية ثلاثية الأبعاد بإضاءة استوديو مع نفق هواء حي وألوان معدنية وكربون وأرقام أداء ومقارنة مباشرة بين الطرازين.",
         routePath: "rbusiness.digital / demos / automotive",
         coverSrc: "https://img.b2bpic.net/free-photo/closeup-shot-exterior-details-modern-black-car_181624-25346.jpg",
         coverAlt: "Closeup shot of the exterior details of a modern black car",
-        highlights: ["ألوان الطلاء", "أوضاع القيادة", "مؤشرات الأداء"],
+        highlights: ["سيارات 3D استوديو", "نفق الهواء", "مقارنة الطرازات"],
       },
       {
         id: "startup",
@@ -181,7 +181,7 @@ export default function InteractiveDemosSection({
   const c = COPY[locale];
   const reduce = useReducedMotion();
   const { ease, base } = useKitMotion();
-  const [activeId, setActiveId] = useState<DemoId>("cafe");
+  const [activeId, setActiveId] = useState<DemoId>("automotive");
   const stageRef = useRef<HTMLDivElement>(null);
 
   const activeIndex = c.demos.findIndex((d) => d.id === activeId);
