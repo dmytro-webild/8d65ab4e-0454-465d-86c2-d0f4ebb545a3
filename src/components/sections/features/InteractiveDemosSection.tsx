@@ -99,12 +99,12 @@ const COPY: Record<
         number: "04",
         label: "Software & Corporate",
         brandName: "Axis Cloud",
-        category: "SaaS & Startup Platform",
-        summary: "Clean product workspace with module switching, monthly/annual billing toggle, and live checklists.",
+        category: "Product-Led SaaS Platform",
+        summary: "Clean product-led software experience covering interactive features, a 4-step how-it-works walkthrough, dynamic seat pricing, and a 14-day free trial setup.",
         routePath: "rbusiness.digital / demos / software",
         coverSrc: "https://img.b2bpic.net/free-photo/modern-minimalist-office_23-2151780730.jpg",
         coverAlt: "Modern corporate office preview for software startup demo",
-        highlights: ["Module tabs", "Billing toggle", "Live metrics"],
+        highlights: ["Live features", "How it works", "Free trial"],
       },
     ],
   },
@@ -158,12 +158,12 @@ const COPY: Record<
         number: "04",
         label: "الشركات والبرمجيات",
         brandName: "أكسيس كلاود",
-        category: "منصة SaaS ناشئة",
-        summary: "لوحة تحكم نظيفة مع تبديل الوحدات ومفتاح الفوترة الشهرية والسنوية وقوائم مهام تفاعلية.",
+        category: "منصة برمجيات SaaS",
+        summary: "تجربة منتج نظيفة تضم المزايا التفاعلية، وشرح آلية العمل في 4 خطوات، وحاسبة أسعار ديناميكية، وإعداد تجربة مجانية لمدة 14 يوماً.",
         routePath: "rbusiness.digital / demos / software",
         coverSrc: "https://img.b2bpic.net/free-photo/modern-minimalist-office_23-2151780730.jpg",
         coverAlt: "معاينة مكتب حديث لنموذج شركات البرمجيات",
-        highlights: ["تبويب الوحدات", "تبديل الفوترة", "مؤشرات حية"],
+        highlights: ["مزايا تفاعلية", "كيف يعمل", "تجربة مجانية"],
       },
     ],
   },
@@ -181,7 +181,7 @@ export default function InteractiveDemosSection({
   const c = COPY[locale];
   const reduce = useReducedMotion();
   const { ease, base } = useKitMotion();
-  const [activeId, setActiveId] = useState<DemoId>("automotive");
+  const [activeId, setActiveId] = useState<DemoId>("startup");
   const stageRef = useRef<HTMLDivElement>(null);
 
   const activeIndex = c.demos.findIndex((d) => d.id === activeId);
