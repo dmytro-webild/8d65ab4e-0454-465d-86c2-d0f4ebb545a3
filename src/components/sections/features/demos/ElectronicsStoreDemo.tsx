@@ -311,7 +311,7 @@ export default function ElectronicsStoreDemo({ locale }: { locale: DemoLocale })
                 }}
               />
               <Media
-                src="photo://matte black luxury over ear wireless headphones on dark studio pedestal"
+                src="https://img.b2bpic.net/free-photo/elevated-view-black-headphone-desk-white-background_23-2148061600.jpg" alt="An elevated view of black headphone on desk over white background"
                 alt={`Vektor One in ${finish.name[locale]}`}
                 className="relative z-[1] size-full object-cover opacity-80 mix-blend-lighten"
               />
