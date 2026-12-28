@@ -2,14 +2,28 @@ import { useRef } from "react";
 import { motion, useInView, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Mail, Phone } from "lucide-react";
 import FluidPanel from "@/components/kit/FluidPanel";
 import MutedAccentTitle from "@/components/kit/MutedAccentTitle";
 import { useImageReady, useKitMotion } from "@/components/kit/kitMotion";
 import Media from "@/components/kit/Media";
 import { useSiteForm } from "@/components/kit/submitForm";
+import { InstagramIcon, WhatsAppIcon } from "@/components/SocialIcons";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
+
+type ContactInfo = {
+  phone?: string;
+  phoneHref?: string;
+  phoneLabel?: string;
+  whatsappHref?: string;
+  whatsappLabel?: string;
+  email?: string;
+  emailHref?: string;
+  emailLabel?: string;
+  instagramHref?: string;
+  instagramLabel?: string;
+};
 
 type ContactFluidFormProps = {
   tag?: string;
@@ -27,6 +41,7 @@ type ContactFluidFormProps = {
   variant?: "reply" | "calendar" | "status";
   avatars?: Avatar[];
   note?: string;
+  contactInfo?: ContactInfo;
   calendar?: Calendar;
   status?: Status;
   imageSrc?: string;
@@ -66,6 +81,7 @@ const ContactFluidForm = ({
   variant = "reply",
   avatars = DEFAULT_AVATARS,
   note = "Replies in under 2 hours",
+  contactInfo,
   calendar = {},
   status = {},
   imageSrc,
@@ -132,43 +148,125 @@ const ContactFluidForm = ({
             <motion.div
               variants={{ hide: { clipPath: "inset(48% 0% 48% 0% round 14px)" }, show: { clipPath: "inset(0% 0% 0% 0% round 14px)" } }}
               transition={{ duration: 0.9, ease }}
-              className="relative aspect-[4/3] min-h-[17rem] overflow-hidden rounded-[var(--radius-image)] lg:aspect-auto lg:h-full"
+              className={cn(
+                "relative overflow-hidden rounded-[var(--radius-image)] lg:aspect-auto lg:h-full",
+                contactInfo && variant === "reply" ? "min-h-[24rem]" : "aspect-[4/3] min-h-[17rem]",
+              )}
             >
               <motion.div style={reduce ? undefined : { y: drift }} className="absolute inset-x-0 -inset-y-[6%] will-change-transform">
                 <FluidPanel seed={120} imageSrc={imageSrc} imageAlt={imageAlt} className="h-full w-full" />
               </motion.div>
-              <div className="absolute inset-0 flex items-center justify-center p-4">
+              <div className="absolute inset-0 flex items-center justify-center p-4 sm:p-6">
                 <motion.div
                   variants={{ hide: { opacity: 0, y: 24, scale: 0.96 }, show: { opacity: 1, y: 0, scale: 1, transition: { duration: base, ease, delay: 0.2, delayChildren: 0.3, staggerChildren: 0.06 } } }}
                   className={cn(
-                    "liquid-glass-dark rounded-full p-3 text-white",
-                    variant === "reply" ? "flex w-max max-w-full items-center gap-3.5 pe-5" : "flex w-full max-w-[21rem] flex-col gap-3 rounded-[var(--radius)]",
+                    "liquid-glass-dark text-white",
+                    variant === "reply" && !contactInfo
+                      ? "flex w-max max-w-full items-center gap-3.5 rounded-full p-3 pe-5"
+                      : variant === "reply" && contactInfo
+                        ? "flex w-full max-w-[23rem] flex-col gap-5 rounded-[var(--radius-card)] p-5 sm:p-6"
+                        : "flex w-full max-w-[21rem] flex-col gap-3 rounded-[var(--radius)] p-3",
                   )}
                 >
                   {variant === "reply" && (
                     <>
-                      {avatars.length > 0 && (
-                        <div className="flex shrink-0">
-                          {avatars.map((avatar, index) => (
-                            <motion.div
-                              key={index}
-                              variants={pop}
-                              className="-ms-2 flex size-9 items-center justify-center overflow-hidden rounded-full border-2 border-deep bg-white text-deep first:ms-0"
-                            >
-                              {avatar.imageSrc ? (
-                                <Media src={avatar.imageSrc} alt={avatar.imageAlt ?? ""} loading="lazy" decoding="async" className="size-full object-cover saturate-[0.9]" />
-                              ) : (
-                                <p className="text-[length:var(--text-label)] font-semibold leading-none">{avatar.initials}</p>
+                      <div className="flex flex-wrap items-center gap-3">
+                        {avatars.length > 0 && (
+                          <div className="flex shrink-0">
+                            {avatars.map((avatar, index) => (
+                              <motion.div
+                                key={index}
+                                variants={pop}
+                                className="-ms-2 flex size-9 items-center justify-center overflow-hidden rounded-full border-2 border-deep bg-white text-deep first:ms-0"
+                              >
+                                {avatar.imageSrc ? (
+                                  <Media src={avatar.imageSrc} alt={avatar.imageAlt ?? ""} loading="lazy" decoding="async" className="size-full object-cover saturate-[0.9]" />
+                                ) : (
+                                  <p className="text-[length:var(--text-label)] font-semibold leading-none">{avatar.initials}</p>
+                                )}
+                              </motion.div>
+                            ))}
+                          </div>
+                        )}
+                        {note && (
+                          <motion.div variants={row} className="flex items-center gap-2 whitespace-nowrap text-[length:var(--text-small)] font-medium leading-[1.3]">
+                            <span className="size-2 shrink-0 rounded-full bg-secondary" aria-hidden="true" />
+                            <p>{note}</p>
+                          </motion.div>
+                        )}
+                      </div>
+
+                      {contactInfo && (
+                        <>
+                          <div aria-hidden="true" className="h-px w-full bg-white/12" />
+                          <div className="flex flex-col gap-2.5">
+                            {contactInfo.phone && contactInfo.phoneHref && (
+                              <motion.a
+                                variants={row}
+                                href={contactInfo.phoneHref}
+                                className="group flex items-center gap-3.5 rounded-xl border border-white/12 bg-white/[0.06] px-4 py-3 text-start transition-colors hover:border-secondary/60 hover:bg-white/[0.12]"
+                              >
+                                <span className="grid size-9 shrink-0 place-items-center rounded-full bg-secondary text-deep transition-transform group-hover:scale-105">
+                                  <Phone size={15} aria-hidden="true" />
+                                </span>
+                                <span className="min-w-0 flex-1">
+                                  {contactInfo.phoneLabel && (
+                                    <span className="block text-[length:var(--text-label)] text-white/70">{contactInfo.phoneLabel}</span>
+                                  )}
+                                  <span dir="ltr" className="block text-[length:var(--text-body)] font-semibold leading-[1.3] text-white tabular-nums">
+                                    {contactInfo.phone}
+                                  </span>
+                                </span>
+                              </motion.a>
+                            )}
+                            {contactInfo.email && contactInfo.emailHref && (
+                              <motion.a
+                                variants={row}
+                                href={contactInfo.emailHref}
+                                className="group flex items-center gap-3.5 rounded-xl border border-white/12 bg-white/[0.06] px-4 py-3 text-start transition-colors hover:border-secondary/60 hover:bg-white/[0.12]"
+                              >
+                                <span className="grid size-9 shrink-0 place-items-center rounded-full bg-secondary text-deep transition-transform group-hover:scale-105">
+                                  <Mail size={15} aria-hidden="true" />
+                                </span>
+                                <span className="min-w-0 flex-1">
+                                  {contactInfo.emailLabel && (
+                                    <span className="block text-[length:var(--text-label)] text-white/70">{contactInfo.emailLabel}</span>
+                                  )}
+                                  <span dir="ltr" className="block text-[length:var(--text-small)] font-semibold leading-[1.35] text-white [overflow-wrap:anywhere]">
+                                    {contactInfo.email}
+                                  </span>
+                                </span>
+                              </motion.a>
+                            )}
+                          </div>
+
+                          {(contactInfo.whatsappHref || contactInfo.instagramHref) && (
+                            <motion.div variants={row} className="flex flex-wrap items-center gap-2.5">
+                              {contactInfo.whatsappHref && (
+                                <a
+                                  href={contactInfo.whatsappHref}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  aria-label={contactInfo.whatsappLabel ?? "WhatsApp"}
+                                  className="inline-flex min-h-10 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-secondary px-4 text-[length:var(--text-small)] font-semibold text-deep transition-opacity hover:opacity-90"
+                                >
+                                  <WhatsAppIcon size={16} className="shrink-0" />
+                                  <span>{contactInfo.whatsappLabel ?? "WhatsApp"}</span>
+                                </a>
+                              )}
+                              {contactInfo.instagramHref && (
+                                <a
+                                  href={contactInfo.instagramHref}
+                                  aria-label={contactInfo.instagramLabel ?? "Instagram"}
+                                  className="inline-flex min-h-10 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-white/25 bg-white/[0.08] px-4 text-[length:var(--text-small)] font-semibold text-white transition-colors hover:border-secondary/60 hover:text-secondary"
+                                >
+                                  <InstagramIcon size={16} className="shrink-0" />
+                                  <span>{contactInfo.instagramLabel ?? "Instagram"}</span>
+                                </a>
                               )}
                             </motion.div>
-                          ))}
-                        </div>
-                      )}
-                      {note && (
-                        <motion.div variants={row} className="flex items-center gap-2 whitespace-nowrap text-[length:var(--text-small)] font-medium leading-[1.3]">
-                          <span className="size-2 rounded-full bg-secondary" aria-hidden="true" />
-                          <p>{note}</p>
-                        </motion.div>
+                          )}
+                        </>
                       )}
                     </>
                   )}

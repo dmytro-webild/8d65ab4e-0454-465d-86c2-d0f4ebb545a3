@@ -2,8 +2,10 @@ import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { useKitMotion } from "@/components/kit/kitMotion";
 import { useSiteForm } from "@/components/kit/submitForm";
+import { InstagramIcon, WhatsAppIcon } from "@/components/SocialIcons";
 
-type Link = { text: string; href: string };
+type SocialIcon = "instagram" | "whatsapp";
+type Link = { text: string; href: string; dir?: "ltr" | "rtl"; icon?: SocialIcon; external?: boolean };
 type Column = { title: string; links: Link[] };
 
 type FooterSubscribeWordmarkProps = {
@@ -18,6 +20,12 @@ type FooterSubscribeWordmarkProps = {
   sendingText?: string;
   errorText?: string;
   className?: string;
+};
+
+const renderSocialIcon = (icon?: SocialIcon) => {
+  if (icon === "instagram") return <InstagramIcon size={16} className="shrink-0" />;
+  if (icon === "whatsapp") return <WhatsAppIcon size={16} className="shrink-0" />;
+  return null;
 };
 
 const DEFAULT_COLUMNS: Column[] = [
@@ -40,7 +48,7 @@ export default function FooterSubscribeWordmark({
   description = "One calm view of your money, built for small teams.",
   subscribe = { placeholder: "you@company.com", button: "Subscribe" },
   columns = DEFAULT_COLUMNS,
-  socials = [{ text: "X / Twitter", href: "#" }, { text: "LinkedIn", href: "#" }, { text: "Dribbble", href: "#" }, ],
+  socials = [{ text: "Dribbble", href: "#" }, ],
   copyright = "© 2026 Veyra. All rights reserved.",
   successText = "Subscribed",
   sendingText = "Sending...",
@@ -120,16 +128,19 @@ export default function FooterSubscribeWordmark({
             </form>
           </motion.div>
 
-          <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-[repeat(3,minmax(0,1fr))_minmax(0,1.45fr)]">
             {columns.map((column, i) => (
-              <motion.div key={`${column.title}-${i}`} {...rise(1 + i)} className="text-start">
+              <motion.div key={`${column.title}-${i}`} {...rise(1 + i)} className="min-w-0 text-start">
                 <p className="text-[length:var(--text-small)] font-semibold text-deep">{column.title}</p>
                 <ul className="mt-4 flex flex-col gap-3">
                   {column.links.map((link, j) => (
                     <li key={`${link.text}-${j}`}>
                       <a
                         href={link.href}
-                        className="text-[length:var(--text-body)] text-muted-foreground transition-colors hover:text-deep"
+                        dir={link.dir}
+                        target={link.external ? "_blank" : undefined}
+                        rel={link.external ? "noopener noreferrer" : undefined}
+                        className="inline-block text-start text-[length:var(--text-body)] text-muted-foreground transition-colors [overflow-wrap:anywhere] hover:text-deep"
                       >
                         {link.text}
                       </a>
@@ -151,17 +162,24 @@ export default function FooterSubscribeWordmark({
         <motion.div {...rise(2)} className="flex flex-col gap-4 py-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-[length:var(--text-small)] text-muted-foreground">{copyright}</p>
           {socials.length > 0 && (
-            <ul className="flex flex-wrap gap-x-6 gap-y-2">
-              {socials.map((social, i) => (
-                <li key={`${social.text}-${i}`}>
-                  <a
-                    href={social.href}
-                    className="whitespace-nowrap text-[length:var(--text-small)] font-medium text-muted-foreground transition-colors hover:text-deep"
-                  >
-                    {social.text}
-                  </a>
-                </li>
-              ))}
+            <ul className="flex flex-wrap items-center gap-3">
+              {socials.map((social, i) => {
+                const iconNode = renderSocialIcon(social.icon);
+                return (
+                  <li key={`${social.text}-${i}`}>
+                    <a
+                      href={social.href}
+                      target={social.external ? "_blank" : undefined}
+                      rel={social.external ? "noopener noreferrer" : undefined}
+                      aria-label={social.text}
+                      className="inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-full border border-deep/12 bg-card px-3.5 text-[length:var(--text-small)] font-medium text-deep transition-colors hover:border-deep/25 hover:bg-secondary hover:text-deep"
+                    >
+                      {iconNode}
+                      <span>{social.text}</span>
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
           )}
         </motion.div>

@@ -52,16 +52,17 @@ const COPY = {
       {
         title: "Contact",
         links: [
-          { text: "Email us", href: "#contact" },
           { text: "Worldwide", href: "#contact" },
+          { text: "+968 96569962", href: "tel:+96896569962", dir: "ltr" as const },
+          { text: "Contact@rbusiness.digital", href: "mailto:Contact@rbusiness.digital", dir: "ltr" as const },
+          { text: "WhatsApp", href: "https://wa.me/96896569962", external: true },
           { text: "Start a Project", href: "#contact" },
         ],
       },
     ],
     socials: [
-      { text: "Instagram", href: "#" },
-      { text: "LinkedIn", href: "#" },
-      { text: "X / Twitter", href: "#" },
+      { text: "Instagram", href: "#", icon: "instagram" as const },
+      { text: "WhatsApp", href: "https://wa.me/96896569962", icon: "whatsapp" as const, external: true },
     ],
     copyright: "© 2026 R Business. All rights reserved.",
     successText: "Thank you for subscribing.",
@@ -115,16 +116,17 @@ const COPY = {
       {
         title: "التواصل",
         links: [
-          { text: "راسلنا", href: "#contact" },
           { text: "حول العالم", href: "#contact" },
+          { text: "+968 96569962", href: "tel:+96896569962", dir: "ltr" as const },
+          { text: "Contact@rbusiness.digital", href: "mailto:Contact@rbusiness.digital", dir: "ltr" as const },
+          { text: "واتساب", href: "https://wa.me/96896569962", external: true },
           { text: "ابدأ مشروعاً", href: "#contact" },
         ],
       },
     ],
     socials: [
-      { text: "إنستغرام", href: "#" },
-      { text: "لينكدإن", href: "#" },
-      { text: "إكس / تويتر", href: "#" },
+      { text: "إنستغرام", href: "#", icon: "instagram" as const },
+      { text: "واتساب", href: "https://wa.me/96896569962", icon: "whatsapp" as const, external: true },
     ],
     copyright: "© 2026 R Business. جميع الحقوق محفوظة.",
     successText: "شكراً لاشتراكك معنا.",

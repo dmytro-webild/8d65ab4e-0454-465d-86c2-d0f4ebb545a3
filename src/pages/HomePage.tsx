@@ -558,6 +558,18 @@ const HOME_COPY = {
         company: "Your company name",
         message: "Tell us about your project",
       },
+      info: {
+        phone: "+968 96569962",
+        phoneHref: "tel:+96896569962",
+        phoneLabel: "Phone & WhatsApp",
+        whatsappHref: "https://wa.me/96896569962",
+        whatsappLabel: "WhatsApp",
+        email: "Contact@rbusiness.digital",
+        emailHref: "mailto:Contact@rbusiness.digital",
+        emailLabel: "Email",
+        instagramHref: "#",
+        instagramLabel: "Instagram",
+      },
     },
   },
   ar: {
@@ -848,6 +860,18 @@ const HOME_COPY = {
         company: "اسم شركتك",
         message: "أخبرنا عن مشروعك",
       },
+      info: {
+        phone: "+968 96569962",
+        phoneHref: "tel:+96896569962",
+        phoneLabel: "الهاتف وواتساب",
+        whatsappHref: "https://wa.me/96896569962",
+        whatsappLabel: "واتساب",
+        email: "Contact@rbusiness.digital",
+        emailHref: "mailto:Contact@rbusiness.digital",
+        emailLabel: "البريد الإلكتروني",
+        instagramHref: "#",
+        instagramLabel: "إنستغرام",
+      },
     },
   },
 } as const;
@@ -1007,6 +1031,7 @@ export default function HomePage() {
             },
           ]}
           note={c.contact.note}
+          contactInfo={c.contact.info}
           successText={c.contact.successText}
           sendingText={c.contact.sendingText}
           errorText={c.contact.errorText}
