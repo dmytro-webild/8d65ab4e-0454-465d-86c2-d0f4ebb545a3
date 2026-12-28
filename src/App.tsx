@@ -3,7 +3,6 @@ import { Routes, Route, Navigate } from 'react-router-dom'
 import { ReactLenis } from 'lenis/react'
 import { routes } from './routes'
 import Layout from './components/Layout'
-import DemoPage from './pages/DemoPage'
 import { LocaleProvider } from './contexts/LocaleContext'
 import { reportRenderStatus } from './components/kit/renderStatus'
 
@@ -199,7 +198,6 @@ function App() {
                   return <Route key={route.path} path={route.path} element={<Page />} />
                 })}
               </Route>
-              <Route path="/demos/:demoId" element={<DemoPage />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </Suspense>

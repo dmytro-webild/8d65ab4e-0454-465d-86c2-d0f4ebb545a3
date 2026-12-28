@@ -12,43 +12,45 @@ const COPY = {
     menuText: "Menu",
     closeText: "Close",
     navItems: [
-      { name: "About", href: "#about" },
-      { name: "Industries", href: "#industries" },
-      { name: "Selected Work", href: "#work" },
-      { name: "Solutions", href: "#services" },
+      { name: "Work Reel", href: "#reel" },
+      { name: "Services", href: "#services" },
+      { name: "Industries", href: "#integrations" },
       { name: "Packages", href: "#pricing" },
+      { name: "Testimonials", href: "#testimonials" },
       { name: "FAQ", href: "#faq" },
     ],
-    primaryButton: { text: "Start a Project", href: "#contact" },
+    primaryButton: { text: "Start Project", href: "#contact" },
+    secondaryButton: { text: "Inquire Now", href: "#contact" },
     footerDescription:
-      "A digital design studio crafting bespoke websites, e-commerce platforms, and smart business systems worldwide.",
+      "Premier digital studio crafting custom websites, e-commerce, and smart systems worldwide.",
     subscribe: { placeholder: "Enter your email address", button: "Subscribe" },
     columns: [
       {
-        title: "Explore",
+        title: "Solutions",
         links: [
-          { text: "About", href: "#about" },
-          { text: "Industry Showcase", href: "#industries" },
-          { text: "Selected Work", href: "#work" },
-          { text: "Solutions", href: "#services" },
+          { text: "Overview", href: "#hero" },
+          { text: "Work Reel", href: "#reel" },
+          { text: "Industry Demos", href: "#integrations" },
+          { text: "Services", href: "#services" },
           { text: "Packages", href: "#pricing" },
         ],
       },
       {
         title: "Studio",
         links: [
-          { text: "Process", href: "#process" },
-          { text: "FAQ", href: "#faq" },
-          { text: "Contact", href: "#contact" },
+          { text: "Our Process", href: "#process" },
+          { text: "Client Quotes", href: "#testimonials" },
+          { text: "Client FAQ", href: "#faq" },
+          { text: "Get in Touch", href: "#contact" },
         ],
       },
       {
-        title: "Interactive Demos",
+        title: "Capabilities",
         links: [
-          { text: "Verdant Estates", href: "/demos/real-estate" },
-          { text: "Kora Fizz", href: "/demos/cafe" },
-          { text: "Veloce Atelier", href: "/demos/automotive" },
-          { text: "Vektor Audio", href: "/demos/electronics" },
+          { text: "Custom Web Design", href: "#services" },
+          { text: "E-Commerce Platforms", href: "#services" },
+          { text: "Smart Ordering Systems", href: "#services" },
+          { text: "Digital Strategy", href: "#services" },
         ],
       },
       {
@@ -58,6 +60,7 @@ const COPY = {
           { text: "+968 96569962", href: "tel:+96896569962", dir: "ltr" as const },
           { text: "Contact@rbusiness.digital", href: "mailto:Contact@rbusiness.digital", dir: "ltr" as const },
           { text: "WhatsApp", href: "https://wa.link/x2sov8", external: true },
+          { text: "Start a Project", href: "#contact" },
         ],
       },
     ],
@@ -81,25 +84,26 @@ const COPY = {
     menuText: "القائمة",
     closeText: "إغلاق",
     navItems: [
-      { name: "عن الاستوديو", href: "#about" },
-      { name: "القطاعات", href: "#industries" },
-      { name: "أعمال مختارة", href: "#work" },
-      { name: "الحلول", href: "#services" },
+      { name: "عرض الأعمال", href: "#reel" },
+      { name: "الخدمات", href: "#services" },
+      { name: "القطاعات", href: "#integrations" },
       { name: "الباقات", href: "#pricing" },
+      { name: "آراء العملاء", href: "#testimonials" },
       { name: "الأسئلة", href: "#faq" },
     ],
     primaryButton: { text: "ابدأ مشروعك", href: "#contact" },
+    secondaryButton: { text: "استفسر الآن", href: "#contact" },
     footerDescription:
-      "استوديو تصميم رقمي يبتكر مواقع مخصصة ومنصات تجارة إلكترونية وأنظمة ذكية حول العالم.",
+      "استوديو رقمي متميز يبتكر مواقع مخصصة ومتاجر إلكترونية وأنظمة ذكية حول العالم.",
     subscribe: { placeholder: "أدخل بريدك الإلكتروني", button: "اشترك" },
     columns: [
       {
-        title: "استكشف",
+        title: "الحلول",
         links: [
-          { text: "عن الاستوديو", href: "#about" },
-          { text: "معرض القطاعات", href: "#industries" },
-          { text: "أعمال مختارة", href: "#work" },
-          { text: "الحلول", href: "#services" },
+          { text: "نظرة عامة", href: "#hero" },
+          { text: "عرض الأعمال", href: "#reel" },
+          { text: "نماذج القطاعات", href: "#integrations" },
+          { text: "الخدمات", href: "#services" },
           { text: "الباقات", href: "#pricing" },
         ],
       },
@@ -107,17 +111,18 @@ const COPY = {
         title: "الاستوديو",
         links: [
           { text: "آلية العمل", href: "#process" },
+          { text: "آراء العملاء", href: "#testimonials" },
           { text: "الأسئلة الشائعة", href: "#faq" },
           { text: "تواصل معنا", href: "#contact" },
         ],
       },
       {
-        title: "النماذج التفاعلية",
+        title: "القدرات",
         links: [
-          { text: "فيردانت العقارية", href: "/demos/real-estate" },
-          { text: "كورا فيز", href: "/demos/cafe" },
-          { text: "فيلوتشي أتيليه", href: "/demos/automotive" },
-          { text: "فيكتور أوديو", href: "/demos/electronics" },
+          { text: "تصميم مواقع مخصصة", href: "#services" },
+          { text: "منصات التجارة الإلكترونية", href: "#services" },
+          { text: "أنظمة الطلب الذكية", href: "#services" },
+          { text: "الاستراتيجية الرقمية", href: "#services" },
         ],
       },
       {
@@ -127,6 +132,7 @@ const COPY = {
           { text: "+968 96569962", href: "tel:+96896569962", dir: "ltr" as const },
           { text: "Contact@rbusiness.digital", href: "mailto:Contact@rbusiness.digital", dir: "ltr" as const },
           { text: "واتساب", href: "https://wa.link/x2sov8", external: true },
+          { text: "ابدأ مشروعاً", href: "#contact" },
         ],
       },
     ],
@@ -151,13 +157,14 @@ export default function Layout() {
   const c = COPY[locale];
 
   return (
-    <div className="relative isolate flex min-h-svh flex-col bg-background text-foreground" data-button="default" data-card="filled" data-pattern="none">
+    <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="default" data-card="filled" data-pattern="none">
       <header data-webild-section="Header">
         <NavbarLoginTab
           brand={c.brand}
           logoSrc={R_BUSINESS_LOGO_LOCKUP}
           navItems={[...c.navItems]}
           primaryButton={c.primaryButton}
+          secondaryButton={c.secondaryButton}
           menuText={c.menuText}
           closeText={c.closeText}
           languageLabel={c.languageLabel}
