@@ -660,8 +660,8 @@ const HOME_COPY = {
         title: "Need help?",
         description: "Speak directly with our studio.",
         button: { text: "Contact Support", href: "#contact" },
-        imageSrc: "https://img.b2bpic.net/free-photo/everyone-is-happy-se-she-girl-is-walking-employees-that-sitting-sofa-waiting_146671-13679.jpg",
-        imageAlt: "Everyone is happy to se she. Girl is walking to the employees that sitting on sofa and waiting",
+        imageSrc: "https://img.b2bpic.net/free-photo/close-up-empty-business-space-with-conference-desk-briefing-meeting-nobody-startup-space-with-technology-plan-project-presentation-with-data-charts-analysis-no-people_482257-33711.jpg",
+        imageAlt: "Empty modern business office space with conference desk and presentation screen, no people",
       },
     },
     contact: {
@@ -970,7 +970,7 @@ const HOME_COPY = {
         description: "تحدث مباشرة مع فريقنا.",
         button: { text: "تواصل مع الدعم", href: "#contact" },
         imageSrc: "https://img.b2bpic.net/free-photo/close-up-empty-business-space-with-conference-desk-briefing-meeting-nobody-startup-space-with-technology-plan-project-presentation-with-data-charts-analysis-no-people_482257-33711.jpg",
-        imageAlt: "Close up of empty business space with conference desk for briefing meeting. Nobody in startup space with technology to p",
+        imageAlt: "Empty modern business office space with conference desk and presentation screen, no people",
       },
     },
     contact: {
