@@ -1019,7 +1019,7 @@ const HERO_WALL_ITEMS = [
     imageAlt: "Hospitality and restaurant smart ordering preview",
   },
   {
-    imageSrc: "https://img.b2bpic.net/free-photo/luxurious-modern-villa-nestled-mountain-gorge_23-2152008244.jpg",
+    imageSrc: "https://img.b2bpic.net/free-photo/luxurious-modern-villa-nestled-mountain-gorge_23-2152008244.jpg?_wi=2",
     imageAlt: "Luxury modern hillside villa web showcase",
   },
   {

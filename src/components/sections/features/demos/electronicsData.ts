@@ -270,7 +270,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     id: "vektor-one",
     category: "headphones",
     price: 549,
-    imageSrc: "https://img.b2bpic.net/free-photo/luxurious-modern-villa-nestled-mountain-gorge_23-2152008244.jpg",
+    imageSrc: "https://img.b2bpic.net/free-photo/luxurious-modern-villa-nestled-mountain-gorge_23-2152008244.jpg?_wi=1",
     imageAlt: { en: "Vektor One over-ear wireless headphones", ar: "سماعات Vektor One اللاسلكية" },
     name: { en: "Vektor One", ar: "Vektor One" },
     tagline: { en: "Flagship ANC planar-magnetic over-ears.", ar: "سماعات مغناطيسية رائدة بعزل ضوضاء متكيف." },
