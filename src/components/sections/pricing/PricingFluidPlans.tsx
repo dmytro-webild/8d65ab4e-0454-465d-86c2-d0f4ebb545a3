@@ -279,7 +279,7 @@ export default function PricingFluidPlans({
                         <th
                           key={col}
                           scope="col"
-                          className={`w-[20%] px-4 py-4 text-center text-[length:var(--text-small)] font-bold tracking-[-0.01em] ${colIndex === featuredColIndex ? "bg-secondary/[0.08] text-secondary" : "text-foreground"}`}
+                          className={`w-[20%] px-4 py-4 text-center text-[length:var(--text-small)] font-bold tracking-[-0.01em] text-foreground ${colIndex === featuredColIndex ? "bg-secondary/[0.08]" : ""}`}
                         >
                           {col}
                         </th>
