@@ -35,10 +35,10 @@ const INDUSTRY_CAROUSEL_COPY = {
         alt: "Modern glass office building facade",
       },
       {
-        image: "https://img.b2bpic.net/free-photo/modern-minimalist-office_23-2151958901.jpg",
+        image: "https://img.b2bpic.net/free-photo/modern-minimalist-office_23-2151780717.jpg",
         title: "Corporate Businesses",
         subtitle: "Enterprise portals & digital systems",
-        alt: "Minimalist executive workspace interior",
+        alt: "Modern and minimalist office",
       },
       {
         image: "https://img.b2bpic.net/free-photo/modern-minimalist-office_23-2151780730.jpg",
@@ -47,10 +47,10 @@ const INDUSTRY_CAROUSEL_COPY = {
         alt: "Refined consulting studio office space",
       },
       {
-        image: "https://img.b2bpic.net/free-photo/low-angle-photography-grey-concrete-building_250224-362.jpg",
+        image: "https://img.b2bpic.net/free-photo/closeup-shot-textured-facade-modern-building_181624-16993.jpg",
         title: "Law Firms",
         subtitle: "Authoritative design & inquiry flows",
-        alt: "Architectural grey concrete building facade",
+        alt: "Closeup shot of a textured facade of a modern building",
       },
       {
         image: "https://storage.googleapis.com/webild/users/user_3O479PwAKCuEZNArBASw1gFojtp/uploaded-1798459999535-wvgued6z.png",
@@ -94,10 +94,10 @@ const INDUSTRY_CAROUSEL_COPY = {
         alt: "واجهة مبنى مكتبي زجاجي حديث",
       },
       {
-        image: "https://img.b2bpic.net/free-photo/modern-minimalist-office_23-2151958901.jpg",
+        image: "https://img.b2bpic.net/free-photo/minimalist-office-interior-design_23-2151826272.jpg",
         title: "الشركات والمؤسسات",
         subtitle: "بوابات المؤسسات والأنظمة الرقمية",
-        alt: "مساحة عمل تنفيذية بتصميم معماري هادئ",
+        alt: "Minimalist office interior design",
       },
       {
         image: "https://img.b2bpic.net/free-photo/modern-minimalist-office_23-2151780730.jpg",
@@ -106,10 +106,10 @@ const INDUSTRY_CAROUSEL_COPY = {
         alt: "مكتب استشارات بتصميم عصري بسيط",
       },
       {
-        image: "https://img.b2bpic.net/free-photo/low-angle-photography-grey-concrete-building_250224-362.jpg",
+        image: "https://img.b2bpic.net/free-photo/monochromatic-urban-minimal-landscape_23-2151011547.jpg",
         title: "مكاتب المحاماة",
         subtitle: "تصميم رصين وتدفق استشارات منظم",
-        alt: "تصوير معماري لمبنى خرساني رمادي حديث",
+        alt: "Monochromatic urban minimal landscape",
       },
       {
         image: "https://storage.googleapis.com/webild/users/user_3O479PwAKCuEZNArBASw1gFojtp/uploaded-1798459999535-wvgued6z.png",
@@ -1027,8 +1027,8 @@ const HERO_WALL_ITEMS = [
     imageAlt: "Modern glass architectural office facade",
   },
   {
-    imageSrc: "https://img.b2bpic.net/free-photo/modern-minimalist-office_23-2151958901.jpg",
-    imageAlt: "Minimalist executive workspace interior",
+    imageSrc: "https://img.b2bpic.net/free-photo/still-life-office-chair-indoors_23-2151108702.jpg",
+    imageAlt: "Still life of office chair indoors",
   },
   {
     imageSrc: "https://img.b2bpic.net/free-photo/elegant-coffee-concept_23-2148093902.jpg",
@@ -1039,20 +1039,20 @@ const HERO_WALL_ITEMS = [
     imageAlt: "Curated fashion retail e-commerce aesthetic",
   },
   {
-    imageSrc: "https://img.b2bpic.net/free-photo/abstract-store-with-futuristic-concept_23-2150861874.jpg",
-    imageAlt: "Modern digital storefront environment",
+    imageSrc: "https://img.b2bpic.net/free-photo/woman-holding-smartphone-full-shot_23-2150170415.jpg",
+    imageAlt: "Woman holding smartphone full shot",
   },
   {
-    imageSrc: "https://img.b2bpic.net/free-photo/low-angle-photography-grey-concrete-building_250224-362.jpg",
-    imageAlt: "Minimalist architectural concrete geometry",
+    imageSrc: "https://img.b2bpic.net/free-photo/monochromatic-urban-minimal-landscape_23-2151011568.jpg",
+    imageAlt: "Monochromatic urban minimal landscape",
   },
   {
-    imageSrc: "https://img.b2bpic.net/free-photo/silver-sport-coupe-driving-highway_114579-4002.jpg",
-    imageAlt: "Silver sports coupe automotive showcase",
+    imageSrc: "https://img.b2bpic.net/free-photo/vertical-picture-part-grey-car_181624-33069.jpg",
+    imageAlt: "Vertical picture of part of a grey car",
   },
   {
-    imageSrc: "https://img.b2bpic.net/free-photo/levitating-product-display-with-headphones_23-2149670637.jpg",
-    imageAlt: "Studio-lit audio product display",
+    imageSrc: "https://img.b2bpic.net/free-photo/close-up-shot-specialized-radio-equipment-used-home-studio_482257-116675.jpg",
+    imageAlt: "Close up shot of specialized radio equipment used in home studio",
   },
   {
     imageSrc: "https://img.b2bpic.net/free-photo/modern-minimalist-office_23-2151780730.jpg",
