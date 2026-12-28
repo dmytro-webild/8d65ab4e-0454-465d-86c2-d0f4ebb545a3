@@ -668,9 +668,13 @@ const HOME_COPY = {
       tag: "Start Today",
       title: "Connect with R Business",
       mutedTitle: "R Business",
-      nameLabel: "Full name",
+      companyLabel: "Company / Business Name",
       emailLabel: "Work email",
-      companyLabel: "Company name",
+      whatsappLabel: "WhatsApp Number",
+      countryCodeLabel: "Country code",
+      instagramLabel: "Instagram page",
+      websiteLabel: "Website URL",
+      optionalText: "Optional",
       messageLabel: "Project scope",
       submitText: "Start Project",
       note: "Replies within 2 hours",
@@ -678,8 +682,11 @@ const HOME_COPY = {
       sendingText: "Sending inquiry...",
       errorText: "Failed to send, please try again",
       placeholders: {
-        name: "Your name",
-        company: "Your company name",
+        company: "Your company or business name",
+        email: "you@email.com",
+        whatsapp: "Phone number",
+        instagram: "@yourbrand",
+        website: "https://yourwebsite.com",
         message: "Tell us about your project",
       },
       info: {
@@ -970,9 +977,13 @@ const HOME_COPY = {
       tag: "ابدأ اليوم",
       title: "تواصل مع R Business",
       mutedTitle: "R Business",
-      nameLabel: "الاسم الكامل",
+      companyLabel: "اسم الشركة / النشاط التجاري",
       emailLabel: "البريد الإلكتروني للعمل",
-      companyLabel: "اسم الشركة",
+      whatsappLabel: "رقم الواتساب",
+      countryCodeLabel: "رمز الدولة",
+      instagramLabel: "صفحة إنستغرام",
+      websiteLabel: "رابط الموقع الإلكتروني",
+      optionalText: "اختياري",
       messageLabel: "نطاق المشروع",
       submitText: "ابدأ المشروع",
       note: "نرد خلال ساعتين",
@@ -980,8 +991,11 @@ const HOME_COPY = {
       sendingText: "جارٍ إرسال الاستفسار...",
       errorText: "تعذر الإرسال، يرجى المحاولة مرة أخرى",
       placeholders: {
-        name: "اسمك الكريم",
-        company: "اسم شركتك",
+        company: "اسم شركتك أو نشاطك التجاري",
+        email: "you@email.com",
+        whatsapp: "رقم الهاتف",
+        instagram: "@yourbrand",
+        website: "https://yourwebsite.com",
         message: "أخبرنا عن مشروعك",
       },
       info: {
@@ -1174,29 +1188,21 @@ const TESTIMONIALS_COPY = {
         quote:
           "R Business reshaped how clients experience our brand online. The new site feels sharper, faster, and turned casual visitors into qualified inquiries from the first week.",
         name: "Tariq Al-Harthi",
-        role: "Managing Director",
-        company: "Al-Harthi Estates",
       },
       {
         quote:
           "Their attention to both bilingual typography and real business workflows made the entire launch effortless.",
         name: "Layla Mansour",
-        role: "Founder",
-        company: "Sora Roasters",
       },
       {
         quote:
           "We asked for a digital showroom that matched the precision of our vehicles. They delivered an interactive experience that exceeded every expectation across desktop and mobile.",
         name: "Omar Haddad",
-        role: "Commercial Lead",
-        company: "Veloce Motors",
       },
       {
         quote:
           "Clear communication, thoughtful design decisions, and zero clutter — our customers immediately noticed the upgrade.",
         name: "Noura Al-Kindi",
-        role: "Co-Founder",
-        company: "Qimma Advisory",
       },
     ],
   },
@@ -1217,29 +1223,21 @@ const TESTIMONIALS_COPY = {
         quote:
           "أعادت R Business صياغة طريقة تفاعل عملائنا مع علامتنا عبر الإنترنت. أصبح الموقع أسرع وأكثر فخامة، وحوّل الزيارات إلى استفسارات فعلية منذ الأسبوع الأول.",
         name: "طارق الحارثي",
-        role: "المدير التنفيذي",
-        company: "الحارثي للعقارات",
       },
       {
         quote:
           "اهتمامهم بالتصميم ثنائي اللغة وبساطة تدفق العمل جعل إطلاق المتجر تجربة سلسة للغاية.",
         name: "ليلى منصور",
-        role: "المؤسسة",
-        company: "سورا روسترز",
       },
       {
         quote:
           "طلبنا صالة عرض رقمية تعكس دقة سياراتنا، فقدموا لنا تجربة تفاعلية تجاوزت كل التوقعات على الحاسوب والهاتف.",
         name: "عمر حداد",
-        role: "رئيس المبيعات",
-        company: "فيلوتشي موتورز",
       },
       {
         quote:
           "تواصل واضح وقرارات تصميم مدروسة دون أي تعقيد — لاحظ عملاؤنا الفرق فور الإطلاق.",
         name: "نورة الكندي",
-        role: "شريكة مؤسسة",
-        company: "قمة للاستشارات",
       },
     ],
   },
@@ -1423,9 +1421,13 @@ export default function HomePage() {
           tag={c.contact.tag}
           title={c.contact.title}
           mutedTitle={c.contact.mutedTitle}
-          nameLabel={c.contact.nameLabel}
-          emailLabel={c.contact.emailLabel}
           companyLabel={c.contact.companyLabel}
+          emailLabel={c.contact.emailLabel}
+          whatsappLabel={c.contact.whatsappLabel}
+          countryCodeLabel={c.contact.countryCodeLabel}
+          instagramLabel={c.contact.instagramLabel}
+          websiteLabel={c.contact.websiteLabel}
+          optionalText={c.contact.optionalText}
           messageLabel={c.contact.messageLabel}
           submitText={c.contact.submitText}
           variant="reply"

@@ -2,7 +2,7 @@ import { useRef } from "react";
 import { motion, useInView, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import { ArrowRight, Mail, Phone } from "lucide-react";
+import { ArrowRight, ChevronDown, Globe, Mail, Phone } from "lucide-react";
 import FluidPanel from "@/components/kit/FluidPanel";
 import MutedAccentTitle from "@/components/kit/MutedAccentTitle";
 import { useImageReady, useKitMotion } from "@/components/kit/kitMotion";
@@ -12,6 +12,47 @@ import { InstagramIcon, WhatsAppIcon } from "@/components/SocialIcons";
 import ButtonMagnetic from "@/components/buttons/ButtonMagnetic";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
+
+const COUNTRY_CODES = [
+  { code: "+968", country: "OM", label: "Oman (+968)" },
+  { code: "+971", country: "AE", label: "UAE (+971)" },
+  { code: "+966", country: "SA", label: "Saudi Arabia (+966)" },
+  { code: "+974", country: "QA", label: "Qatar (+974)" },
+  { code: "+965", country: "KW", label: "Kuwait (+965)" },
+  { code: "+973", country: "BH", label: "Bahrain (+973)" },
+  { code: "+962", country: "JO", label: "Jordan (+962)" },
+  { code: "+961", country: "LB", label: "Lebanon (+961)" },
+  { code: "+20", country: "EG", label: "Egypt (+20)" },
+  { code: "+212", country: "MA", label: "Morocco (+212)" },
+  { code: "+216", country: "TN", label: "Tunisia (+216)" },
+  { code: "+213", country: "DZ", label: "Algeria (+213)" },
+  { code: "+964", country: "IQ", label: "Iraq (+964)" },
+  { code: "+967", country: "YE", label: "Yemen (+967)" },
+  { code: "+970", country: "PS", label: "Palestine (+970)" },
+  { code: "+963", country: "SY", label: "Syria (+963)" },
+  { code: "+249", country: "SD", label: "Sudan (+249)" },
+  { code: "+218", country: "LY", label: "Libya (+218)" },
+  { code: "+44", country: "GB", label: "United Kingdom (+44)" },
+  { code: "+1", country: "US", label: "USA / Canada (+1)" },
+  { code: "+49", country: "DE", label: "Germany (+49)" },
+  { code: "+33", country: "FR", label: "France (+33)" },
+  { code: "+39", country: "IT", label: "Italy (+39)" },
+  { code: "+34", country: "ES", label: "Spain (+34)" },
+  { code: "+31", country: "NL", label: "Netherlands (+31)" },
+  { code: "+41", country: "CH", label: "Switzerland (+41)" },
+  { code: "+46", country: "SE", label: "Sweden (+46)" },
+  { code: "+90", country: "TR", label: "Turkey (+90)" },
+  { code: "+91", country: "IN", label: "India (+91)" },
+  { code: "+92", country: "PK", label: "Pakistan (+92)" },
+  { code: "+60", country: "MY", label: "Malaysia (+60)" },
+  { code: "+65", country: "SG", label: "Singapore (+65)" },
+  { code: "+81", country: "JP", label: "Japan (+81)" },
+  { code: "+82", country: "KR", label: "South Korea (+82)" },
+  { code: "+86", country: "CN", label: "China (+86)" },
+  { code: "+61", country: "AU", label: "Australia (+61)" },
+  { code: "+55", country: "BR", label: "Brazil (+55)" },
+  { code: "+27", country: "ZA", label: "South Africa (+27)" },
+] as const;
 
 type ContactInfo = {
   phone?: string;
@@ -30,11 +71,23 @@ type ContactFluidFormProps = {
   tag?: string;
   title?: string;
   mutedTitle?: string;
-  nameLabel?: string;
-  emailLabel?: string;
   companyLabel?: string;
+  emailLabel?: string;
+  whatsappLabel?: string;
+  countryCodeLabel?: string;
+  instagramLabel?: string;
+  websiteLabel?: string;
+  optionalText?: string;
   messageLabel?: string;
-  placeholders?: { name?: string; company?: string; message?: string };
+  defaultCountryCode?: string;
+  placeholders?: {
+    company?: string;
+    email?: string;
+    whatsapp?: string;
+    instagram?: string;
+    website?: string;
+    message?: string;
+  };
   submitText?: string;
   successText?: string;
   sendingText?: string;
@@ -70,10 +123,15 @@ const ContactFluidForm = ({
   tag = "Contact",
   title = "Talk to a real person.",
   mutedTitle = "a real person.",
-  nameLabel = "Name",
+  companyLabel = "Company / Business Name",
   emailLabel = "Work email",
-  companyLabel = "Company",
+  whatsappLabel = "WhatsApp Number",
+  countryCodeLabel = "Country code",
+  instagramLabel = "Instagram page",
+  websiteLabel = "Website URL",
+  optionalText = "Optional",
   messageLabel = "Message",
+  defaultCountryCode = "+968",
   placeholders,
   submitText = "Send message",
   successText = "Message sent, thank you",
@@ -105,6 +163,21 @@ const ContactFluidForm = ({
     transition: { duration: base, ease, delay },
   });
 
+  const inputClass =
+    "h-11 w-full rounded-xl border border-border bg-background/70 px-3.5 text-start text-[length:var(--text-body)] text-foreground placeholder:text-muted-foreground/70 focus:border-secondary/60 focus:bg-muted/70 focus:outline-none";
+
+  const requiredMark = (
+    <span className="ms-1 text-secondary" aria-hidden="true">
+      *
+    </span>
+  );
+
+  const optionalBadge = (
+    <span className="ms-1.5 text-[length:var(--text-label)] font-normal text-muted-foreground/70">
+      ({optionalText})
+    </span>
+  );
+
   return (
     <section aria-label={ariaLabel ?? title} className={cn("relative py-[var(--section-space)] text-foreground", className)}>
       <div className="mx-auto w-[var(--container)]">
@@ -119,21 +192,132 @@ const ContactFluidForm = ({
             {form.honeypot}
             <div className="grid gap-5 sm:grid-cols-2">
               <label className="flex flex-col gap-2 text-start text-[length:var(--text-small)] font-medium text-muted-foreground">
-                {nameLabel}
-                <input type="text" name="name" autoComplete="name" placeholder={placeholders?.name ?? "Your name"} className="h-11 w-full rounded-xl border border-border bg-background/70 px-3.5 text-start text-[length:var(--text-body)] text-foreground placeholder:text-muted-foreground/70 focus:border-secondary/60 focus:bg-muted/70 focus:outline-none" />
+                <span>
+                  {companyLabel}
+                  {requiredMark}
+                </span>
+                <input
+                  type="text"
+                  name="company"
+                  required
+                  aria-required="true"
+                  autoComplete="organization"
+                  placeholder={placeholders?.company ?? "Your company or business name"}
+                  className={inputClass}
+                />
               </label>
               <label className="flex flex-col gap-2 text-start text-[length:var(--text-small)] font-medium text-muted-foreground">
-                {emailLabel}
-                <input type="email" name="email" autoComplete="email" placeholder="you@email.com" className="h-11 w-full rounded-xl border border-border bg-background/70 px-3.5 text-start text-[length:var(--text-body)] text-foreground placeholder:text-muted-foreground/70 focus:border-secondary/60 focus:bg-muted/70 focus:outline-none" />
+                <span>
+                  {emailLabel}
+                  {requiredMark}
+                </span>
+                <input
+                  type="email"
+                  name="email"
+                  required
+                  aria-required="true"
+                  autoComplete="email"
+                  placeholder={placeholders?.email ?? "you@email.com"}
+                  className={inputClass}
+                />
               </label>
             </div>
-            <label className="flex flex-col gap-2 text-start text-[length:var(--text-small)] font-medium text-muted-foreground">
-              {companyLabel}
-              <input type="text" name="company" autoComplete="organization" placeholder={placeholders?.company ?? "Your company"} className="h-11 w-full rounded-xl border border-border bg-background/70 px-3.5 text-start text-[length:var(--text-body)] text-foreground placeholder:text-muted-foreground/70 focus:border-secondary/60 focus:bg-muted/70 focus:outline-none" />
-            </label>
+            <div className="flex flex-col gap-2 text-start text-[length:var(--text-small)] font-medium text-muted-foreground">
+              <label htmlFor="contact-whatsapp-number">
+                {whatsappLabel}
+                {requiredMark}
+              </label>
+              <div className="flex gap-2.5" dir="ltr">
+                <div className="relative w-[8.5rem] shrink-0 sm:w-[9.5rem]">
+                  <select
+                    id="contact-whatsapp-code"
+                    name="countryCode"
+                    required
+                    aria-required="true"
+                    aria-label={countryCodeLabel}
+                    defaultValue={defaultCountryCode}
+                    className="h-11 w-full appearance-none rounded-xl border border-border bg-background/70 ps-3 pe-8 text-[length:var(--text-small)] font-medium text-foreground tabular-nums focus:border-secondary/60 focus:bg-muted/70 focus:outline-none"
+                  >
+                    {COUNTRY_CODES.map((entry) => (
+                      <option key={`${entry.country}-${entry.code}`} value={entry.code} className="bg-popover text-foreground">
+                        {entry.country} {entry.code}
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronDown
+                    size={14}
+                    aria-hidden="true"
+                    className="pointer-events-none absolute end-2.5 top-1/2 -translate-y-1/2 text-muted-foreground"
+                  />
+                </div>
+                <input
+                  id="contact-whatsapp-number"
+                  type="tel"
+                  name="whatsapp"
+                  required
+                  aria-required="true"
+                  autoComplete="tel-national"
+                  inputMode="tel"
+                  placeholder={placeholders?.whatsapp ?? "Phone number"}
+                  className={cn(inputClass, "min-w-0 flex-1 text-left tabular-nums")}
+                />
+              </div>
+            </div>
+            <div className="grid gap-5 sm:grid-cols-2">
+              <label className="flex flex-col gap-2 text-start text-[length:var(--text-small)] font-medium text-muted-foreground">
+                <span>
+                  {instagramLabel}
+                  {optionalBadge}
+                </span>
+                <div className="relative" dir="ltr">
+                  <InstagramIcon
+                    size={15}
+                    className="pointer-events-none absolute start-3.5 top-1/2 -translate-y-1/2 text-muted-foreground/70"
+                  />
+                  <input
+                    type="text"
+                    name="instagram"
+                    dir="ltr"
+                    placeholder={placeholders?.instagram ?? "@yourbrand"}
+                    className={cn(inputClass, "ps-10 text-left")}
+                  />
+                </div>
+              </label>
+              <label className="flex flex-col gap-2 text-start text-[length:var(--text-small)] font-medium text-muted-foreground">
+                <span>
+                  {websiteLabel}
+                  {optionalBadge}
+                </span>
+                <div className="relative" dir="ltr">
+                  <Globe
+                    size={15}
+                    aria-hidden="true"
+                    className="pointer-events-none absolute start-3.5 top-1/2 -translate-y-1/2 text-muted-foreground/70"
+                  />
+                  <input
+                    type="url"
+                    name="website"
+                    dir="ltr"
+                    autoComplete="url"
+                    placeholder={placeholders?.website ?? "https://yourwebsite.com"}
+                    className={cn(inputClass, "ps-10 text-left")}
+                  />
+                </div>
+              </label>
+            </div>
             <label className="flex flex-1 flex-col gap-2 text-start text-[length:var(--text-small)] font-medium text-muted-foreground">
-              {messageLabel}
-              <textarea name="message" rows={5} placeholder={placeholders?.message ?? "Tell us a little about your team"} className="min-h-32 w-full flex-1 resize-none rounded-xl border border-border bg-background/70 px-3.5 py-3 text-start text-[length:var(--text-body)] text-foreground placeholder:text-muted-foreground/70 focus:border-secondary/60 focus:bg-muted/70 focus:outline-none" />
+              <span>
+                {messageLabel}
+                {requiredMark}
+              </span>
+              <textarea
+                name="message"
+                rows={4}
+                required
+                aria-required="true"
+                placeholder={placeholders?.message ?? "Tell us a little about your project"}
+                className="min-h-28 w-full flex-1 resize-none rounded-xl border border-border bg-background/70 px-3.5 py-3 text-start text-[length:var(--text-body)] text-foreground placeholder:text-muted-foreground/70 focus:border-secondary/60 focus:bg-muted/70 focus:outline-none"
+              />
             </label>
             <ButtonMagnetic type="submit" disabled={form.sent || form.sending} ariaLive="polite" className="btn-primary w-full">
               {form.sent ? successText : form.sending ? sendingText : form.failed ? errorText : submitText}
