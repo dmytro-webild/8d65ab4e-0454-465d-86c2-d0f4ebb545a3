@@ -215,7 +215,7 @@ export interface AxisCopy {
 
 export const AXIS_CLOUD_COPY: Record<DemoLocale, AxisCopy> = {
   en: {
-    brand: "Axis Cloud",
+    brand: "Vektor Audio",
     statusPill: "v2.4 Live",
     nav: [
       { id: "overview", label: "Overview" },
@@ -289,7 +289,7 @@ export const AXIS_CLOUD_COPY: Record<DemoLocale, AxisCopy> = {
     ],
     overviewBanner: {
       eyebrow: "14-day free trial",
-      title: "Spin up your Axis Cloud workspace in seconds.",
+      title: "Spin up your Vektor Audio workspace in seconds.",
       desc: "Try every Growth feature with sample product data. Invite teammates anytime, cancel with one click.",
       cta: "Launch free trial",
       secondaryCta: "Compare plans",
@@ -431,7 +431,7 @@ export const AXIS_CLOUD_COPY: Record<DemoLocale, AxisCopy> = {
     workflow: {
       eyebrow: "How it works",
       title: "From scattered updates to predictable launches in 4 steps.",
-      subline: "Click through each stage below to test-drive how a team sets up Axis Cloud.",
+      subline: "Click through each stage below to test-drive how a team sets up Vektor Audio.",
       prevLabel: "Previous step",
       nextLabel: "Next step",
       steps: [
@@ -614,7 +614,7 @@ export const AXIS_CLOUD_COPY: Record<DemoLocale, AxisCopy> = {
     },
     trial: {
       eyebrow: "14-day free trial",
-      title: "Launch your Axis Cloud workspace now.",
+      title: "Launch your Vektor Audio workspace now.",
       subline: "Test-drive onboarding below. Select your plan, configure a workspace name, and preview your launch checklist.",
       selectedPlanLabel: "Selected plan",
       changePlanHint: "Switch plan anytime",
@@ -642,7 +642,7 @@ export const AXIS_CLOUD_COPY: Record<DemoLocale, AxisCopy> = {
       validationMsg: "Please enter your name, a valid work email, and a workspace name.",
       readyBadge: "Workspace ready",
       readyTitle: "Your preview workspace is live.",
-      readyDesc: "Complete the quick-start checklist below to see how Axis Cloud welcomes new teams.",
+      readyDesc: "Complete the quick-start checklist below to see how Vektor Audio welcomes new teams.",
       trialEndsLabel: "Trial window",
       planSummaryLabel: "Plan",
       checklistTitle: "Quick-start checklist",
@@ -657,7 +657,7 @@ export const AXIS_CLOUD_COPY: Record<DemoLocale, AxisCopy> = {
     },
   },
   ar: {
-    brand: "أكسيس كلاود",
+    brand: "فيكتور أوديو",
     statusPill: "v2.4 مباشر",
     nav: [
       { id: "overview", label: "نظرة عامة" },
@@ -731,7 +731,7 @@ export const AXIS_CLOUD_COPY: Record<DemoLocale, AxisCopy> = {
     ],
     overviewBanner: {
       eyebrow: "تجربة مجانية 14 يوماً",
-      title: "جهّز مساحة عمل أكسيس كلاود خلال ثوانٍ.",
+      title: "جهّز مساحة عمل فيكتور أوديو خلال ثوانٍ.",
       desc: "جرّب جميع مزايا خطة النمو ببيانات نموذجية. ادعُ فريقك في أي وقت وألغِ الاشتراك بنقرة واحدة.",
       cta: "ابدأ التجربة المجانية",
       secondaryCta: "مقارنة الباقات",
@@ -873,7 +873,7 @@ export const AXIS_CLOUD_COPY: Record<DemoLocale, AxisCopy> = {
     workflow: {
       eyebrow: "كيف يعمل",
       title: "من التحديثات المبعثرة إلى إطلاقات منضبطة في 4 خطوات.",
-      subline: "تنقل بين الخطوات أدناه لتجربة طريقة إعداد أكسيس كلاود عملياً.",
+      subline: "تنقل بين الخطوات أدناه لتجربة طريقة إعداد فيكتور أوديو عملياً.",
       prevLabel: "الخطوة السابقة",
       nextLabel: "الخطوة التالية",
       steps: [
@@ -1056,7 +1056,7 @@ export const AXIS_CLOUD_COPY: Record<DemoLocale, AxisCopy> = {
     },
     trial: {
       eyebrow: "تجربة مجانية 14 يوماً",
-      title: "أطلق مساحة عمل أكسيس كلاود الآن.",
+      title: "أطلق مساحة عمل فيكتور أوديو الآن.",
       subline: "جرّب خطوات التهيئة أدناه: اختر باقتك واسم مساحة العمل واستعرض قائمة الانطلاقة السريعة.",
       selectedPlanLabel: "الباقة المختارة",
       changePlanHint: "يمكنك تغيير الباقة في أي وقت",
@@ -1084,7 +1084,7 @@ export const AXIS_CLOUD_COPY: Record<DemoLocale, AxisCopy> = {
       validationMsg: "يرجى إدخال الاسم، وبريد إلكتروني صحيح، واسم مساحة العمل.",
       readyBadge: "المساحة جاهزة",
       readyTitle: "مساحة العمل التجريبية أصبحت جاهزة.",
-      readyDesc: "جرّب إكمال قائمة البداية السريعة أدناه لاستعراض رحلة الفرق الجديدة في أكسيس كلاود.",
+      readyDesc: "جرّب إكمال قائمة البداية السريعة أدناه لاستعراض رحلة الفرق الجديدة في فيكتور أوديو.",
       trialEndsLabel: "مدة التجربة",
       planSummaryLabel: "الباقة",
       checklistTitle: "قائمة البداية السريعة",
