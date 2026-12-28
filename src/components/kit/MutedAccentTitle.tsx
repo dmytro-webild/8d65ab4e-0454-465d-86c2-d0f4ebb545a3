@@ -30,7 +30,7 @@ export default function MutedAccentTitle({ text, muted, as = "h2", className = "
   return (
     <Tag initial={reduce ? false : "hide"} {...trigger} className={`${wrap === "pretty" ? "text-pretty" : "text-balance"} ${className}`} aria-label={text}>
       {words.map((word, i) => (
-        <div key={`${word}-${i}`} aria-hidden="true" className="inline-block overflow-hidden pb-[0.15em] -mb-[0.15em] align-bottom mr-[0.24em] last:mr-0">
+        <div key={`${word}-${i}`} aria-hidden="true" className="inline-block overflow-hidden pb-[0.15em] -mb-[0.15em] align-bottom me-[0.24em] last:me-0">
           <motion.div
             className={isMuted(i) ? "inline-block text-muted-foreground" : "inline-block"}
             variants={{ hide: { y: "105%" }, show: { y: "0%" } }}

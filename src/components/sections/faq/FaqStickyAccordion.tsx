@@ -60,14 +60,14 @@ const FaqStickyAccordion = ({
       <div className="mx-auto grid w-[var(--container)] gap-[clamp(2rem,4vw,3.5rem)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start lg:gap-12">
         <div className="min-w-0 lg:sticky lg:top-28">
           {label && (
-            <motion.div {...rise(0)} className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-1.5 text-foreground/85">
+            <motion.div {...rise(0)} className="liquid-glass inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-deep">
               <Sparkle size={12} fill="currentColor" aria-hidden="true" />
-              <p className="whitespace-nowrap text-[length:var(--text-small)]">{label}</p>
+              <p className="whitespace-nowrap text-[length:var(--text-small)] font-semibold">{label}</p>
             </motion.div>
           )}
           {title && <MutedAccentTitle as="h2" text={title} muted={mutedTitle} className="mt-5 max-w-[18ch] text-[length:var(--text-h1)]" />}
           {description && (
-            <motion.p {...rise(0.12)} className="mt-6 max-w-[28rem] text-balance text-[length:var(--text-body-lg)] leading-[1.55] text-muted-foreground">
+            <motion.p {...rise(0.12)} className="mt-6 max-w-[28rem] text-balance text-[length:var(--text-body-lg)] leading-[1.6] text-muted-foreground">
               {description}
             </motion.p>
           )}
@@ -86,14 +86,14 @@ const FaqStickyAccordion = ({
                   <motion.div
                     variants={{ hide: { opacity: 0, y: 24, scale: 0.96 }, show: { opacity: 1, y: 0, scale: 1 } }}
                     transition={{ duration: kit.base, ease: kit.ease, delay: 0.5 }}
-                    className="w-full max-w-[20rem] rounded-[var(--radius)] border border-white/15 bg-black/30 p-4 text-white backdrop-blur-md"
+                    className="liquid-glass-dark w-full max-w-[20rem] rounded-[var(--radius)] p-4 text-start text-white"
                   >
-                    {contactCard.title && <h3 className="text-[length:var(--text-h3)] font-medium tracking-[-0.02em]">{contactCard.title}</h3>}
-                    {contactCard.description && <p className="mt-2 text-balance text-[length:var(--text-small)] leading-[1.5] text-white/75">{contactCard.description}</p>}
+                    {contactCard.title && <h3 className="text-[length:var(--text-h3)] font-bold tracking-[-0.02em]">{contactCard.title}</h3>}
+                    {contactCard.description && <p className="mt-2 text-balance text-[length:var(--text-small)] leading-[1.55] text-white/80">{contactCard.description}</p>}
                     {contactCard.button && (
-                      <a href={contactCard.button.href} className="mt-4 inline-flex min-h-10 w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-white px-4 text-[length:var(--text-small)] font-medium text-black transition-opacity duration-300 hover:opacity-90">
+                      <a href={contactCard.button.href} className="mt-4 inline-flex min-h-10 w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-secondary px-4 text-[length:var(--text-small)] font-semibold text-deep transition-opacity duration-300 hover:opacity-90">
                         {contactCard.button.text}
-                        <ArrowRight size={14} aria-hidden="true" />
+                        <ArrowRight size={14} aria-hidden="true" className="rtl:rotate-180" />
                       </a>
                     )}
                   </motion.div>
@@ -107,7 +107,7 @@ const FaqStickyAccordion = ({
           initial={reduce ? false : "hide"}
           whileInView="show"
           viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-          className="kit-card min-w-0 px-5 py-2 lg:px-6"
+          className="kit-card min-w-0 px-5 py-2 lg:px-7"
         >
           {items.map((item, i) => {
             const isOpen = open === i;
@@ -118,22 +118,22 @@ const FaqStickyAccordion = ({
                     aria-hidden="true"
                     variants={{ hide: { scaleX: 0 }, show: { scaleX: 1 } }}
                     transition={{ duration: 0.8, ease: kit.ease, delay: i * 0.05 }}
-                    className="absolute inset-x-0 top-0 h-px origin-left bg-border"
+                    className="absolute inset-x-0 top-0 h-px origin-left bg-border rtl:origin-right"
                   />
                 )}
                 <button
                   type="button"
                   aria-expanded={isOpen}
                   onClick={() => setOpen(isOpen ? -1 : i)}
-                  className="flex w-full items-start gap-4 py-5 text-left"
+                  className="flex w-full items-start gap-4 py-5 text-start"
                 >
-                  <p aria-hidden="true" className="w-6 shrink-0 pt-[0.15em] text-[length:var(--text-small)] tabular-nums text-muted-foreground">{String(i + 1).padStart(2, "0")}</p>
-                  <p className="min-w-0 flex-1 text-balance text-[length:var(--text-body-lg)] font-medium leading-[1.4] [overflow-wrap:anywhere]">{item.question}</p>
+                  <p aria-hidden="true" className="w-6 shrink-0 pt-[0.15em] text-[length:var(--text-small)] font-semibold tabular-nums text-muted-foreground">{String(i + 1).padStart(2, "0")}</p>
+                  <p className="min-w-0 flex-1 text-balance text-[length:var(--text-body-lg)] font-semibold leading-[1.4] text-deep [overflow-wrap:anywhere]">{item.question}</p>
                   <motion.div
                     aria-hidden="true"
                     animate={{ rotate: isOpen ? 45 : 0 }}
                     transition={{ duration: kit.fast, ease: kit.ease }}
-                    className="grid size-7 shrink-0 place-items-center rounded-md border border-border text-foreground"
+                    className={`grid size-7 shrink-0 place-items-center rounded-full border transition-colors ${isOpen ? "border-deep bg-secondary text-deep" : "border-border text-foreground"}`}
                   >
                     <Plus size={14} />
                   </motion.div>
@@ -151,7 +151,7 @@ const FaqStickyAccordion = ({
                         initial={reduce ? false : { y: 12 }}
                         animate={{ y: 0 }}
                         transition={{ duration: kit.base, ease: kit.ease }}
-                        className="pb-6 pl-10 pr-11 text-balance text-[length:var(--text-body)] leading-[1.55] text-muted-foreground"
+                        className="pb-6 ps-10 pe-11 text-balance text-start text-[length:var(--text-body)] leading-[1.6] text-muted-foreground"
                       >
                         {item.answer}
                       </motion.p>

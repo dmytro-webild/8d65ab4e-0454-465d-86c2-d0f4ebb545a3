@@ -78,32 +78,32 @@ type SliderChrome = {
 
 const SLIDER_CHROME: Record<ServiceDemoTheme, SliderChrome> = {
   ecommerce: {
-    tabDot: "bg-[#c2592a]",
-    beforeBadge: "border-[#c4c6cc] bg-white/95 text-[#3f3f46]",
-    afterBadge: "border-[#f5c79e]/30 bg-[#2a1912]/90 text-[#fcd9a8]",
-    handleBar: "bg-[#b44a1c] shadow-[0_0_0_1px_rgba(252,248,243,0.7)]",
-    handleKnob: "border-[#f0d8c4] bg-[#fcf8f3] text-[#8a3410] shadow-[0_8px_28px_rgba(31,20,16,0.32)]",
+    tabDot: "bg-[#ffc66d]",
+    beforeBadge: "border-[#c7cec8] bg-white/95 text-[#3c4a43]",
+    afterBadge: "border-[#ffc66d]/35 bg-[#142820]/95 text-[#ffc66d]",
+    handleBar: "bg-[#ffc66d] shadow-[0_0_0_1px_rgba(20,40,32,0.55)]",
+    handleKnob: "border-[#ffc66d]/60 bg-[#142820] text-[#ffc66d] shadow-[0_8px_28px_rgba(20,40,32,0.34)]",
   },
   ordering: {
-    tabDot: "bg-[#0d9488]",
-    beforeBadge: "border-white/20 bg-[#171a1d]/95 text-[#d1d5db]",
-    afterBadge: "border-[#0d9488]/25 bg-white/95 text-[#0f766e]",
-    handleBar: "bg-[#0f2922] shadow-[0_0_0_1px_rgba(255,255,255,0.75)]",
-    handleKnob: "border-[#0d9488]/30 bg-white text-[#0f2922] shadow-[0_8px_28px_rgba(15,41,34,0.28)]",
+    tabDot: "bg-[#c5f4a4]",
+    beforeBadge: "border-white/20 bg-[#191919]/95 text-[#d1d5db]",
+    afterBadge: "border-[#142820]/18 bg-[#c5f4a4]/95 text-[#142820]",
+    handleBar: "bg-[#142820] shadow-[0_0_0_1px_rgba(245,244,239,0.85)]",
+    handleKnob: "border-[#142820]/20 bg-white text-[#142820] shadow-[0_8px_28px_rgba(20,40,32,0.28)]",
   },
   booking: {
-    tabDot: "bg-[#38bdf8]",
-    beforeBadge: "border-[#c7bfb1] bg-[#faf7f2]/95 text-[#52493f]",
-    afterBadge: "border-[#38bdf8]/35 bg-[#0b162c]/90 text-[#7dd3fc]",
-    handleBar: "bg-[#38bdf8] shadow-[0_0_0_1px_rgba(11,22,44,0.65)]",
-    handleKnob: "border-[#38bdf8]/40 bg-[#0f2040] text-[#7dd3fc] shadow-[0_8px_28px_rgba(8,18,36,0.45)]",
+    tabDot: "bg-[#6cb9f3]",
+    beforeBadge: "border-[#cfd2ca] bg-[#f5f4ef]/95 text-[#49554f]",
+    afterBadge: "border-[#6cb9f3]/35 bg-[#10211c]/95 text-[#6cb9f3]",
+    handleBar: "bg-[#6cb9f3] shadow-[0_0_0_1px_rgba(20,40,32,0.65)]",
+    handleKnob: "border-[#6cb9f3]/45 bg-[#142820] text-[#6cb9f3] shadow-[0_8px_28px_rgba(8,18,14,0.45)]",
   },
   portals: {
-    tabDot: "bg-[#8b5cf6]",
-    beforeBadge: "border-[#bcc6d6] bg-white/95 text-[#475569]",
-    afterBadge: "border-[#a78bfa]/35 bg-[#141022]/90 text-[#c4b5fd]",
-    handleBar: "bg-[#7c3aed] shadow-[0_0_0_1px_rgba(245,243,255,0.55)]",
-    handleKnob: "border-[#a78bfa]/40 bg-[#1b1530] text-[#ddd6fe] shadow-[0_8px_28px_rgba(12,10,20,0.48)]",
+    tabDot: "bg-[#142820]",
+    beforeBadge: "border-[#c4cfc9] bg-white/95 text-[#42544b]",
+    afterBadge: "border-[#c5f4a4]/35 bg-[#0e1d17]/95 text-[#c5f4a4]",
+    handleBar: "bg-[#c5f4a4] shadow-[0_0_0_1px_rgba(20,40,32,0.65)]",
+    handleKnob: "border-[#c5f4a4]/45 bg-[#142820] text-[#c5f4a4] shadow-[0_8px_28px_rgba(8,18,14,0.48)]",
   },
 };
 
@@ -222,38 +222,38 @@ const PANEL_BODY_PALETTES: Record<ServiceDemoTheme, { before: PanelBodyPalette; 
       areaOpacity: "0",
       dotFill: "#71717a",
       dotRing: "#71717a",
-      stepLineDone: "border-l border-[#a1a1aa]",
-      stepLinePending: "border-l border-[#b4b4bd]",
+      stepLineDone: "border-s border-[#a1a1aa]",
+      stepLinePending: "border-s border-[#b4b4bd]",
       stepDotDone: "rounded-none border border-[#71717a] bg-[#d4d4d8] text-[#52525b]",
       stepDotPending: "rounded-none border border-[#a1a1aa] bg-[#e4e4e7]",
       stepTime: "text-[#52525b]",
       note: "rounded-none border border-[#b4b4bd] bg-[#e4e4e7] text-[#52525b]",
     },
     after: {
-      divider: "border-[#eadbcb]",
-      subDivider: "border-[#f0e4d7]",
-      surface: "rounded-xl border border-[#ebd9c5] bg-[#f5ebe0]",
-      avatar: "rounded-lg bg-[#efe2d3] text-[#6d3419]",
-      textPrimary: "text-[#261812]",
-      textMuted: "text-[#6e5648]",
-      pillDone: "rounded-full bg-[#e3f3ea] text-[#17593a]",
-      pillPending: "rounded-full bg-[#fdefdb] text-[#9a4b0b]",
-      deltaPrimary: "rounded-full bg-[#e3f3ea] text-[#17593a]",
-      deltaSecondary: "rounded-full bg-[#fdefdb] text-[#9a4b0b]",
-      barLast: "rounded-t-lg bg-[#b44a1c]",
-      barMid: "rounded-t-lg bg-[#d97736]",
-      barBase: "rounded-t-lg bg-[#ebd0b8]",
-      lineColor: "#b44a1c",
-      areaColor: "#e69a57",
+      divider: "border-[#dfe5df]",
+      subDivider: "border-[#eaece6]",
+      surface: "rounded-xl border border-[#dfe5df] bg-[#f5f4ef]",
+      avatar: "rounded-lg bg-[#142820] text-[#ffc66d]",
+      textPrimary: "text-[#142820]",
+      textMuted: "text-[#557065]",
+      pillDone: "rounded-full bg-[#c5f4a4]/60 text-[#142820]",
+      pillPending: "rounded-full bg-[#ffc66d]/35 text-[#6d4806]",
+      deltaPrimary: "rounded-full bg-[#c5f4a4]/65 text-[#142820]",
+      deltaSecondary: "rounded-full bg-[#ffc66d]/35 text-[#6d4806]",
+      barLast: "rounded-t-lg bg-[#142820]",
+      barMid: "rounded-t-lg bg-[#557065]",
+      barBase: "rounded-t-lg bg-[#ffc66d]/75",
+      lineColor: "#142820",
+      areaColor: "#ffc66d",
       areaOpacity: "0.38",
-      dotFill: "#fcf8f3",
-      dotRing: "#b44a1c",
-      stepLineDone: "bg-[#b44a1c]",
-      stepLinePending: "bg-[#ebd9c5]",
-      stepDotDone: "rounded-full bg-[#b44a1c] text-white",
-      stepDotPending: "rounded-full border border-[#d6b89c] bg-[#fcf8f3]",
-      stepTime: "rounded-md bg-[#f5ebe0] text-[#8a3410]",
-      note: "rounded-xl border border-[#ebd9c5] bg-[#f5ebe0] text-[#6e5648]",
+      dotFill: "#f5f4ef",
+      dotRing: "#142820",
+      stepLineDone: "bg-[#142820]",
+      stepLinePending: "bg-[#d6ddd7]",
+      stepDotDone: "rounded-full bg-[#142820] text-[#ffc66d]",
+      stepDotPending: "rounded-full border border-[#557065]/45 bg-[#f5f4ef]",
+      stepTime: "rounded-md bg-[#f5f4ef] text-[#142820]",
+      note: "rounded-xl border border-[#dfe5df] bg-[#f5f4ef] text-[#557065]",
     },
   },
   ordering: {
@@ -276,38 +276,38 @@ const PANEL_BODY_PALETTES: Record<ServiceDemoTheme, { before: PanelBodyPalette; 
       areaOpacity: "0",
       dotFill: "#9ca3af",
       dotRing: "#4b5563",
-      stepLineDone: "border-l border-[#4b5563]",
-      stepLinePending: "border-l border-[#3f444c]",
+      stepLineDone: "border-s border-[#4b5563]",
+      stepLinePending: "border-s border-[#3f444c]",
       stepDotDone: "rounded-none border border-[#6b7280] bg-[#374151] text-[#9ca3af]",
       stepDotPending: "rounded-none border border-[#4b5563] bg-[#1f2327]",
       stepTime: "text-[#9ca3af]",
       note: "rounded-none border border-[#3f444c] bg-[#1f2327] text-[#9ca3af]",
     },
     after: {
-      divider: "border-[#e3ede8]",
-      subDivider: "border-[#e9f2ee]",
-      surface: "rounded-2xl border border-[#e3ede8] bg-[#f6faf8]",
-      avatar: "rounded-xl bg-[#ccfbf1] text-[#0f766e]",
-      textPrimary: "text-[#0f2922]",
-      textMuted: "text-[#4b6b62]",
-      pillDone: "rounded-full bg-[#ccfbf1] text-[#0f766e]",
-      pillPending: "rounded-full bg-[#ffedd5] text-[#c2410c]",
-      deltaPrimary: "rounded-full bg-[#ccfbf1] text-[#0f766e]",
-      deltaSecondary: "rounded-full bg-[#ffedd5] text-[#c2410c]",
-      barLast: "rounded-t-full bg-[#e85d35]",
-      barMid: "rounded-t-full bg-[#0d9488]",
-      barBase: "rounded-t-full bg-[#99d8cf]",
-      lineColor: "#0d9488",
-      areaColor: "#0d9488",
-      areaOpacity: "0.32",
+      divider: "border-[#dfe5df]",
+      subDivider: "border-[#e9eee9]",
+      surface: "rounded-2xl border border-[#dfe5df] bg-[#f5f4ef]",
+      avatar: "rounded-xl bg-[#c5f4a4] text-[#142820]",
+      textPrimary: "text-[#142820]",
+      textMuted: "text-[#557065]",
+      pillDone: "rounded-full bg-[#c5f4a4] text-[#142820]",
+      pillPending: "rounded-full bg-[#ffc66d]/35 text-[#6d4806]",
+      deltaPrimary: "rounded-full bg-[#c5f4a4] text-[#142820]",
+      deltaSecondary: "rounded-full bg-[#ffc66d]/35 text-[#6d4806]",
+      barLast: "rounded-t-full bg-[#142820]",
+      barMid: "rounded-t-full bg-[#557065]",
+      barBase: "rounded-t-full bg-[#c5f4a4]",
+      lineColor: "#142820",
+      areaColor: "#c5f4a4",
+      areaOpacity: "0.45",
       dotFill: "#ffffff",
-      dotRing: "#e85d35",
-      stepLineDone: "bg-[#0d9488]",
-      stepLinePending: "bg-[#cfe3dc]",
-      stepDotDone: "rounded-full bg-[#0d9488] text-white",
-      stepDotPending: "rounded-full border border-[#99d8cf] bg-white",
-      stepTime: "rounded-full bg-[#ffedd5] text-[#c2410c]",
-      note: "rounded-2xl border border-[#d6e4de] bg-[#f0f7f4] text-[#3f5f56]",
+      dotRing: "#142820",
+      stepLineDone: "bg-[#142820]",
+      stepLinePending: "bg-[#d6ddd7]",
+      stepDotDone: "rounded-full bg-[#142820] text-[#c5f4a4]",
+      stepDotPending: "rounded-full border border-[#557065]/40 bg-white",
+      stepTime: "rounded-full bg-[#c5f4a4]/60 text-[#142820]",
+      note: "rounded-2xl border border-[#d6ddd7] bg-[#f5f4ef] text-[#557065]",
     },
   },
   booking: {
@@ -330,38 +330,38 @@ const PANEL_BODY_PALETTES: Record<ServiceDemoTheme, { before: PanelBodyPalette; 
       areaOpacity: "0",
       dotFill: "#8e8274",
       dotRing: "#a69b8d",
-      stepLineDone: "border-l border-dashed border-[#a69b8d]",
-      stepLinePending: "border-l border-dashed border-[#a69b8d]",
+      stepLineDone: "border-s border-dashed border-[#a69b8d]",
+      stepLinePending: "border-s border-dashed border-[#a69b8d]",
       stepDotDone: "rounded-none border border-[#968a7b] bg-[#ebe5dc]",
       stepDotPending: "rounded-none border border-[#968a7b] bg-[#ebe5dc]",
       stepTime: "text-[#6b6257]",
       note: "rounded-none border border-dashed border-[#b8ae9f] bg-[#ebe5dc] text-[#5e554a]",
     },
     after: {
-      divider: "border-[#38bdf8]/20",
-      subDivider: "border-[#38bdf8]/12",
-      surface: "rounded-xl border border-[#38bdf8]/20 bg-[#0b162c]/70",
-      avatar: "rounded-lg bg-[#38bdf8]/18 text-[#7dd3fc]",
+      divider: "border-[#6cb9f3]/20",
+      subDivider: "border-[#6cb9f3]/12",
+      surface: "rounded-xl border border-[#6cb9f3]/20 bg-[#10211c]/70",
+      avatar: "rounded-lg bg-[#6cb9f3]/18 text-[#7dd3fc]",
       textPrimary: "text-[#f0f7ff]",
       textMuted: "text-[#94b3d4]",
-      pillDone: "rounded-full bg-[#38bdf8]/20 text-[#7dd3fc]",
+      pillDone: "rounded-full bg-[#6cb9f3]/20 text-[#7dd3fc]",
       pillPending: "rounded-full bg-[#6366f1]/25 text-[#c7d2fe]",
-      deltaPrimary: "rounded-full bg-[#38bdf8]/20 text-[#bae6fd]",
+      deltaPrimary: "rounded-full bg-[#6cb9f3]/20 text-[#bae6fd]",
       deltaSecondary: "rounded-full bg-[#6366f1]/25 text-[#c7d2fe]",
-      barLast: "rounded-t-md bg-[#38bdf8]",
+      barLast: "rounded-t-md bg-[#6cb9f3]",
       barMid: "rounded-t-md bg-[#0ea5e9]/75",
-      barBase: "rounded-t-md bg-[#38bdf8]/35",
-      lineColor: "#38bdf8",
-      areaColor: "#38bdf8",
+      barBase: "rounded-t-md bg-[#6cb9f3]/35",
+      lineColor: "#6cb9f3",
+      areaColor: "#6cb9f3",
       areaOpacity: "0.38",
       dotFill: "#f0f7ff",
       dotRing: "#0284c7",
-      stepLineDone: "bg-[#38bdf8]",
-      stepLinePending: "bg-[#38bdf8]/25",
-      stepDotDone: "rounded-full bg-[#38bdf8] text-[#081224] shadow-[0_0_0_4px_rgba(56,189,248,0.16)]",
-      stepDotPending: "rounded-full border border-[#7dd3fc]/45 bg-[#0b162c]",
-      stepTime: "rounded-md bg-[#0b162c]/80 text-[#7dd3fc]",
-      note: "rounded-xl border border-[#38bdf8]/25 bg-[#0b162c]/75 text-[#b5cde7]",
+      stepLineDone: "bg-[#6cb9f3]",
+      stepLinePending: "bg-[#6cb9f3]/25",
+      stepDotDone: "rounded-full bg-[#6cb9f3] text-[#081224] shadow-[0_0_0_4px_rgba(56,189,248,0.16)]",
+      stepDotPending: "rounded-full border border-[#7dd3fc]/45 bg-[#10211c]",
+      stepTime: "rounded-md bg-[#10211c]/80 text-[#7dd3fc]",
+      note: "rounded-xl border border-[#6cb9f3]/25 bg-[#10211c]/75 text-[#b5cde7]",
     },
   },
   portals: {
@@ -384,38 +384,38 @@ const PANEL_BODY_PALETTES: Record<ServiceDemoTheme, { before: PanelBodyPalette; 
       areaOpacity: "0",
       dotFill: "#64748b",
       dotRing: "#94a3b8",
-      stepLineDone: "border-l border-dashed border-[#94a3b8]",
-      stepLinePending: "border-l border-dashed border-[#cbd5e1]",
+      stepLineDone: "border-s border-dashed border-[#94a3b8]",
+      stepLinePending: "border-s border-dashed border-[#cbd5e1]",
       stepDotDone: "rounded-none border border-[#94a3b8] bg-[#e2e8f0]",
       stepDotPending: "rounded-none border border-[#94a3b8] bg-[#f8fafc]",
       stepTime: "text-[#64748b]",
       note: "rounded-none border border-dashed border-[#cbd5e1] bg-[#eef2f6] text-[#526072]",
     },
     after: {
-      divider: "border-[#a78bfa]/20",
-      subDivider: "border-[#a78bfa]/15",
-      surface: "rounded-xl border border-[#a78bfa]/18 bg-[#1e1733]",
-      avatar: "rounded-lg bg-[#7c3aed]/25 text-[#ddd6fe]",
-      textPrimary: "text-[#f5f3ff]",
-      textMuted: "text-[#b2a4d1]",
-      pillDone: "rounded-full bg-[#7c3aed]/30 text-[#ddd6fe]",
-      pillPending: "rounded-full bg-[#c084fc]/20 text-[#f3e8ff]",
-      deltaPrimary: "rounded-full bg-[#7c3aed]/30 text-[#ddd6fe]",
-      deltaSecondary: "rounded-full bg-[#7c3aed]/30 text-[#ddd6fe]",
-      barLast: "rounded-t-md bg-[#a78bfa]",
-      barMid: "rounded-t-md bg-[#7c3aed]",
-      barBase: "rounded-t-md bg-[#4c1d95]",
-      lineColor: "#a78bfa",
-      areaColor: "#8b5cf6",
-      areaOpacity: "0.48",
-      dotFill: "#f5f3ff",
-      dotRing: "#7c3aed",
-      stepLineDone: "bg-[#a78bfa]",
-      stepLinePending: "bg-[#a78bfa]/25",
-      stepDotDone: "rounded-full bg-[#8b5cf6] text-white",
-      stepDotPending: "rounded-full border border-[#a78bfa]/45 bg-[#151124]",
-      stepTime: "rounded-md bg-[#151124] text-[#c4b5fd]",
-      note: "rounded-xl border border-[#a78bfa]/20 bg-[#1e1733] text-[#c4b5fd]",
+      divider: "border-[#c5f4a4]/18",
+      subDivider: "border-[#c5f4a4]/12",
+      surface: "rounded-xl border border-[#c5f4a4]/18 bg-[#142820]",
+      avatar: "rounded-lg bg-[#c5f4a4]/20 text-[#c5f4a4]",
+      textPrimary: "text-[#f5f4ef]",
+      textMuted: "text-[#a9bfb4]",
+      pillDone: "rounded-full bg-[#c5f4a4]/22 text-[#c5f4a4]",
+      pillPending: "rounded-full bg-[#ffc66d]/22 text-[#ffc66d]",
+      deltaPrimary: "rounded-full bg-[#c5f4a4]/22 text-[#c5f4a4]",
+      deltaSecondary: "rounded-full bg-[#c5f4a4]/22 text-[#c5f4a4]",
+      barLast: "rounded-t-md bg-[#c5f4a4]",
+      barMid: "rounded-t-md bg-[#557065]",
+      barBase: "rounded-t-md bg-[#28483c]",
+      lineColor: "#c5f4a4",
+      areaColor: "#c5f4a4",
+      areaOpacity: "0.35",
+      dotFill: "#142820",
+      dotRing: "#c5f4a4",
+      stepLineDone: "bg-[#c5f4a4]",
+      stepLinePending: "bg-[#c5f4a4]/22",
+      stepDotDone: "rounded-full bg-[#c5f4a4] text-[#142820]",
+      stepDotPending: "rounded-full border border-[#c5f4a4]/40 bg-[#0e1d17]",
+      stepTime: "rounded-md bg-[#0e1d17] text-[#c5f4a4]",
+      note: "rounded-xl border border-[#c5f4a4]/18 bg-[#142820] text-[#c5f4a4]",
     },
   },
 };
@@ -479,6 +479,7 @@ const renderPanelStats = (
         </div>
         {stat.delta && (
           <p
+            dir={/[\u0600-\u06FF]/.test(stat.delta) ? undefined : "ltr"}
             className={`${layout === "stack" ? "shrink-0" : "mt-2 inline-block"} px-2 py-0.5 text-[length:var(--text-label)] font-medium tabular-nums ${
               idx === 0 ? palette.deltaPrimary : palette.deltaSecondary
             }`}
@@ -574,7 +575,7 @@ const renderPanelSteps = (
           {next && (
             <div
               aria-hidden="true"
-              className={`absolute left-[0.58rem] top-[1.35rem] h-[calc(100%-1.35rem)] w-px ${
+              className={`absolute start-[0.58rem] top-[1.35rem] h-[calc(100%-1.35rem)] w-px ${
                 next.done ? palette.stepLineDone : palette.stepLinePending
               }`}
             />
@@ -630,7 +631,7 @@ const EcommerceLayer = ({ item, mode }: { item: ServiceComparisonItem; mode: "be
 
   return (
     <StageFrame
-      bgClassName={after ? "bg-[#1f1410] text-[#faf4ec]" : "bg-[#e5e7eb] text-[#27272a]"}
+      bgClassName={after ? "bg-[#142820] text-[#f5f4ef]" : "bg-[#e5e7eb] text-[#27272a]"}
       layoutClassName="grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] lg:gap-12"
       backdrop={
         after ? (
@@ -719,7 +720,7 @@ const EcommerceLayer = ({ item, mode }: { item: ServiceComparisonItem; mode: "be
             <div
               className={`grid size-9 shrink-0 place-items-center ${
                 after
-                  ? "rounded-xl bg-[#b44a1c] text-white"
+                  ? "rounded-xl bg-[#142820] text-white"
                   : "rounded-none border border-[#a1a1aa] bg-[#e4e4e7] text-[#52525b]"
               }`}
               aria-hidden="true"
@@ -765,10 +766,10 @@ const EcommerceLayer = ({ item, mode }: { item: ServiceComparisonItem; mode: "be
             (after ? (
               <a
                 href={panel.actionHref ?? "#contact"}
-                className="mt-4 flex w-full items-center justify-center gap-1.5 rounded-xl border border-transparent bg-[#b44a1c] px-4 py-2.5 text-[length:var(--text-small)] font-medium text-white transition-colors hover:bg-[#993d15] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b44a1c] focus-visible:ring-offset-2 focus-visible:ring-offset-[#fcf8f3]"
+                className="mt-4 flex w-full items-center justify-center gap-1.5 rounded-xl border border-transparent bg-[#142820] px-4 py-2.5 text-[length:var(--text-small)] font-medium text-white transition-colors hover:bg-[#0e1d17] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#142820] focus-visible:ring-offset-2 focus-visible:ring-offset-[#fcf8f3]"
               >
                 <span>{panel.action}</span>
-                <ArrowUpRight size={15} aria-hidden="true" />
+                <ArrowUpRight size={15} className="rtl:-scale-x-100" aria-hidden="true" />
               </a>
             ) : (
               <div className="mt-4 flex w-full items-center justify-center gap-1.5 rounded-none border border-[#a1a1aa] bg-[#d4d4d8] px-4 py-2.5 text-[length:var(--text-small)] font-medium text-[#52525b]">
@@ -799,7 +800,7 @@ const OrderingLayer = ({ item, mode }: { item: ServiceComparisonItem; mode: "bef
 
   return (
     <StageFrame
-      bgClassName={after ? "bg-[#f0f6f3] text-[#0f2922]" : "bg-[#1e2124] text-[#d1d5db]"}
+      bgClassName={after ? "bg-[#f5f4ef] text-[#142820]" : "bg-[#1e2124] text-[#d1d5db]"}
       layoutClassName="grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] lg:gap-12"
       backdrop={
         after ? (
@@ -825,7 +826,7 @@ const OrderingLayer = ({ item, mode }: { item: ServiceComparisonItem; mode: "bef
         <div
           className={`inline-flex items-center gap-2 px-3 py-1 text-[length:var(--text-label)] font-medium ${
             after
-              ? "rounded-full border border-[#0d9488]/25 bg-white text-[#0f766e]"
+              ? "rounded-full border border-[#142820]/25 bg-white text-[#142820]"
               : "rounded-none border border-[#4b5563] bg-[#2a2e33] text-[#9ca3af]"
           }`}
         >
@@ -859,7 +860,7 @@ const OrderingLayer = ({ item, mode }: { item: ServiceComparisonItem; mode: "bef
             {item.points.map((point) => (
               <li key={point} className="flex items-center gap-2.5">
                 {after ? (
-                  <div className="grid size-5 shrink-0 place-items-center rounded-full bg-[#0d9488] text-white">
+                  <div className="grid size-5 shrink-0 place-items-center rounded-full bg-[#142820] text-white">
                     <Check size={12} strokeWidth={2.75} aria-hidden="true" />
                   </div>
                 ) : (
@@ -892,7 +893,7 @@ const OrderingLayer = ({ item, mode }: { item: ServiceComparisonItem; mode: "bef
             <div
               className={`grid size-9 shrink-0 place-items-center ${
                 after
-                  ? "rounded-2xl bg-[#ccfbf1] text-[#0f766e]"
+                  ? "rounded-2xl bg-[#c5f4a4] text-[#142820]"
                   : "rounded-none border border-[#4b5563] bg-[#1e2124] text-[#9ca3af]"
               }`}
               aria-hidden="true"
@@ -948,10 +949,10 @@ const OrderingLayer = ({ item, mode }: { item: ServiceComparisonItem; mode: "bef
             (after ? (
               <a
                 href={panel.actionHref ?? "#contact"}
-                className="mt-4 flex w-full items-center justify-center gap-1.5 rounded-full border border-transparent bg-[#0f2922] px-4 py-2.5 text-[length:var(--text-small)] font-medium text-white transition-colors hover:bg-[#163b31] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0d9488] focus-visible:ring-offset-2"
+                className="mt-4 flex w-full items-center justify-center gap-1.5 rounded-full border border-transparent bg-[#0f2922] px-4 py-2.5 text-[length:var(--text-small)] font-medium text-white transition-colors hover:bg-[#163b31] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#142820] focus-visible:ring-offset-2"
               >
                 <span>{panel.action}</span>
-                <ArrowUpRight size={15} aria-hidden="true" />
+                <ArrowUpRight size={15} className="rtl:-scale-x-100" aria-hidden="true" />
               </a>
             ) : (
               <div className="mt-4 flex w-full items-center justify-center gap-1.5 rounded-none border border-[#4b5563] bg-[#32373d] px-4 py-2.5 text-[length:var(--text-small)] font-medium text-[#9ca3af]">
@@ -983,7 +984,7 @@ const BookingLayer = ({ item, mode }: { item: ServiceComparisonItem; mode: "befo
 
   return (
     <StageFrame
-      bgClassName={after ? "bg-[#0b162c] text-[#f0f7ff]" : "bg-[#ebe5dc] text-[#3f3932]"}
+      bgClassName={after ? "bg-[#10211c] text-[#f0f7ff]" : "bg-[#ebe5dc] text-[#3f3932]"}
       layoutClassName="grid items-center gap-8 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,1fr)] lg:gap-12"
       backdrop={
         after ? (
@@ -1009,7 +1010,7 @@ const BookingLayer = ({ item, mode }: { item: ServiceComparisonItem; mode: "befo
         <div
           className={`relative z-10 order-2 min-w-0 p-[clamp(1.15rem,2.1vw,1.65rem)] lg:order-1 ${
             after
-              ? "rounded-2xl border border-[#38bdf8]/25 bg-[#112240]/85 text-[#f0f7ff] backdrop-blur-md shadow-[0_24px_60px_-24px_rgba(3,10,24,0.75)]"
+              ? "rounded-2xl border border-[#6cb9f3]/25 bg-[#142820]/85 text-[#f0f7ff] backdrop-blur-md shadow-[0_24px_60px_-24px_rgba(3,10,24,0.75)]"
               : "rounded-none border border-dashed border-[#a69b8d] bg-[#f5f1ea] text-[#4c443b]"
           }`}
         >
@@ -1017,7 +1018,7 @@ const BookingLayer = ({ item, mode }: { item: ServiceComparisonItem; mode: "befo
             <div
               className={`grid size-9 shrink-0 place-items-center ${
                 after
-                  ? "rounded-xl bg-[#38bdf8]/20 text-[#7dd3fc] border border-[#38bdf8]/35"
+                  ? "rounded-xl bg-[#6cb9f3]/20 text-[#7dd3fc] border border-[#6cb9f3]/35"
                   : "rounded-none border border-[#a69b8d] bg-[#e6dfd4] text-[#6b6257]"
               }`}
               aria-hidden="true"
@@ -1031,7 +1032,7 @@ const BookingLayer = ({ item, mode }: { item: ServiceComparisonItem; mode: "befo
               <p
                 className={`shrink-0 whitespace-nowrap border px-2.5 py-0.5 text-[length:var(--text-label)] ${
                   after
-                    ? "rounded-full border-[#38bdf8]/30 bg-[#38bdf8]/12 text-[#bae6fd]"
+                    ? "rounded-full border-[#6cb9f3]/30 bg-[#6cb9f3]/12 text-[#bae6fd]"
                     : "rounded-none border-[#b8ae9f] text-[#6b6257]"
                 }`}
               >
@@ -1061,10 +1062,10 @@ const BookingLayer = ({ item, mode }: { item: ServiceComparisonItem; mode: "befo
             (after ? (
               <a
                 href={panel.actionHref ?? "#contact"}
-                className="mt-5 flex w-full items-center justify-center gap-1.5 rounded-xl border border-transparent bg-[#38bdf8] px-4 py-2.5 text-[length:var(--text-small)] font-semibold text-[#081224] transition-colors hover:bg-[#7dd3fc] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38bdf8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#112240]"
+                className="mt-5 flex w-full items-center justify-center gap-1.5 rounded-xl border border-transparent bg-[#6cb9f3] px-4 py-2.5 text-[length:var(--text-small)] font-semibold text-[#081224] transition-colors hover:bg-[#7dd3fc] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6cb9f3] focus-visible:ring-offset-2 focus-visible:ring-offset-[#142820]"
               >
                 <span>{panel.action}</span>
-                <ArrowUpRight size={15} aria-hidden="true" />
+                <ArrowUpRight size={15} className="rtl:-scale-x-100" aria-hidden="true" />
               </a>
             ) : (
               <div className="mt-5 flex w-full items-center justify-center gap-1.5 rounded-none border border-[#a69b8d] bg-[#e2dbd0] px-4 py-2.5 text-[length:var(--text-small)] font-medium text-[#5e554a]">
@@ -1079,7 +1080,7 @@ const BookingLayer = ({ item, mode }: { item: ServiceComparisonItem; mode: "befo
         <div
           className={`inline-flex items-center gap-2 px-3 py-1 text-[length:var(--text-label)] font-medium ${
             after
-              ? "rounded-full border border-[#38bdf8]/30 bg-[#38bdf8]/12 text-[#7dd3fc]"
+              ? "rounded-full border border-[#6cb9f3]/30 bg-[#6cb9f3]/12 text-[#7dd3fc]"
               : "rounded-none border border-dashed border-[#a69b8d] bg-[#f5f1ea] text-[#6b6257]"
           }`}
         >
@@ -1109,7 +1110,7 @@ const BookingLayer = ({ item, mode }: { item: ServiceComparisonItem; mode: "befo
             {item.points.map((point) => (
               <li key={point} className="flex items-center gap-2.5">
                 {after ? (
-                  <div className="grid size-5 shrink-0 place-items-center rounded-full bg-[#38bdf8]/20 text-[#7dd3fc]">
+                  <div className="grid size-5 shrink-0 place-items-center rounded-full bg-[#6cb9f3]/20 text-[#7dd3fc]">
                     <Check size={12} strokeWidth={2.75} aria-hidden="true" />
                   </div>
                 ) : (
@@ -1151,7 +1152,7 @@ const PortalsLayer = ({ item, mode }: { item: ServiceComparisonItem; mode: "befo
 
   return (
     <StageFrame
-      bgClassName={after ? "bg-[#0c0a14] text-[#f5f3ff]" : "bg-[#e8ecf2] text-[#334155]"}
+      bgClassName={after ? "bg-[#0e1d17] text-[#f5f4ef]" : "bg-[#e8ecf2] text-[#334155]"}
       layoutClassName="flex flex-col justify-center gap-7"
       backdrop={
         after ? (
@@ -1178,7 +1179,7 @@ const PortalsLayer = ({ item, mode }: { item: ServiceComparisonItem; mode: "befo
           <div
             className={`inline-flex items-center gap-2 px-3 py-1 text-[length:var(--text-label)] font-medium ${
               after
-                ? "rounded-full border border-[#a78bfa]/35 bg-[#7c3aed]/20 text-[#ddd6fe]"
+                ? "rounded-full border border-[#c5f4a4]/35 bg-[#c5f4a4]/20 text-[#c5f4a4]"
                 : "rounded-none border border-[#94a3b8] bg-white text-[#475569]"
             }`}
           >
@@ -1210,12 +1211,12 @@ const PortalsLayer = ({ item, mode }: { item: ServiceComparisonItem; mode: "befo
                   key={point}
                   className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-[length:var(--text-label)] ${
                     after
-                      ? "rounded-full border border-[#a78bfa]/25 bg-[#1b1530] text-[#e4ddff]"
+                      ? "rounded-full border border-[#c5f4a4]/25 bg-[#142820] text-[#c5f4a4]"
                       : "rounded-none border border-dashed border-[#94a3b8] bg-[#f4f6f9] text-[#475569]"
                   }`}
                 >
                   {after ? (
-                    <Check size={11} strokeWidth={2.75} className="shrink-0 text-[#a78bfa]" aria-hidden="true" />
+                    <Check size={11} strokeWidth={2.75} className="shrink-0 text-[#c5f4a4]" aria-hidden="true" />
                   ) : (
                     <span aria-hidden="true" className="grid size-[11px] shrink-0 place-items-center">
                       <span className="size-1.5 rounded-none border border-[#64748b]" />
@@ -1233,7 +1234,7 @@ const PortalsLayer = ({ item, mode }: { item: ServiceComparisonItem; mode: "befo
         <div
           className={`relative z-10 p-[clamp(1.1rem,2vw,1.5rem)] ${
             after
-              ? "rounded-2xl border border-[#a78bfa]/25 bg-[#151124]/90 text-[#f5f3ff] backdrop-blur-md shadow-[0_24px_60px_-24px_rgba(0,0,0,0.75)]"
+              ? "rounded-2xl border border-[#c5f4a4]/25 bg-[#0e1d17]/90 text-[#f5f3ff] backdrop-blur-md shadow-[0_24px_60px_-24px_rgba(0,0,0,0.75)]"
               : "rounded-none border border-dashed border-[#94a3b8] bg-[#f8fafc] text-[#334155]"
           }`}
         >
@@ -1242,7 +1243,7 @@ const PortalsLayer = ({ item, mode }: { item: ServiceComparisonItem; mode: "befo
               <div
                 className={`grid size-8 shrink-0 place-items-center ${
                   after
-                    ? "rounded-lg border border-transparent bg-[#7c3aed] text-white"
+                    ? "rounded-lg border border-transparent bg-[#c5f4a4] text-[#142820]"
                     : "rounded-none border border-[#94a3b8] bg-[#e2e8f0] text-[#475569]"
                 }`}
                 aria-hidden="true"
@@ -1256,7 +1257,7 @@ const PortalsLayer = ({ item, mode }: { item: ServiceComparisonItem; mode: "befo
                 <p
                   className={`shrink-0 whitespace-nowrap border px-2.5 py-0.5 text-[length:var(--text-label)] ${
                     after
-                      ? "rounded-full border-transparent bg-[#a78bfa]/15 text-[#c4b5fd]"
+                      ? "rounded-full border-transparent bg-[#c5f4a4]/15 text-[#c5f4a4]"
                       : "rounded-none border-[#cbd5e1] text-[#64748b]"
                   }`}
                 >
@@ -1269,10 +1270,10 @@ const PortalsLayer = ({ item, mode }: { item: ServiceComparisonItem; mode: "befo
               (after ? (
                 <a
                   href={panel.actionHref ?? "#contact"}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-transparent bg-[#7c3aed] px-4 py-2 text-[length:var(--text-small)] font-medium text-white transition-colors hover:bg-[#6d28d9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a78bfa] focus-visible:ring-offset-2 focus-visible:ring-offset-[#151124]"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-transparent bg-[#c5f4a4] px-4 py-2 text-[length:var(--text-small)] font-semibold text-[#142820] transition-colors hover:bg-[#b5e990] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c5f4a4] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0e1d17]"
                 >
                   <span>{panel.action}</span>
-                  <ArrowUpRight size={14} className="shrink-0" aria-hidden="true" />
+                  <ArrowUpRight size={14} className="shrink-0 rtl:-scale-x-100" aria-hidden="true" />
                 </a>
               ) : (
                 <div className="inline-flex items-center gap-1.5 rounded-none border border-[#94a3b8] bg-[#e2e8f0] px-4 py-2 text-[length:var(--text-small)] font-medium text-[#475569]">
@@ -1373,7 +1374,7 @@ export default function ServicesBeforeAfterSection({
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:items-end lg:gap-12">
           <div className="min-w-0">
             {label && (
-              <motion.div {...rise(0)} className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-1.5 text-[length:var(--text-small)] text-foreground/85">
+              <motion.div {...rise(0)} className="liquid-glass inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[length:var(--text-small)] font-semibold text-deep">
                 <Sparkle size={12} fill="currentColor" aria-hidden="true" />
                 <p>{label}</p>
               </motion.div>
@@ -1387,7 +1388,7 @@ export default function ServicesBeforeAfterSection({
           </div>
           {description && (
             <div className="min-w-0">
-              <motion.p {...rise(0.12)} className="text-balance text-[length:var(--text-body-lg)] leading-[1.55] text-muted-foreground">
+              <motion.p {...rise(0.12)} className="text-balance text-[length:var(--text-body-lg)] leading-[1.6] text-muted-foreground">
                 {description}
               </motion.p>
             </div>
@@ -1411,15 +1412,15 @@ export default function ServicesBeforeAfterSection({
                   role="tab"
                   aria-selected={selected}
                   onClick={() => setActive(index)}
-                  className={`inline-flex min-h-10 items-center gap-2 rounded-[var(--radius-button)] border px-4 text-[length:var(--text-small)] font-medium transition-colors duration-300 cursor-pointer ${
+                  className={`inline-flex min-h-10 items-center gap-2 rounded-[var(--radius-button)] border px-4 text-[length:var(--text-small)] font-semibold transition-colors duration-300 cursor-pointer ${
                     selected
-                      ? "border-primary bg-primary text-primary-foreground"
-                      : "border-border bg-card text-foreground/80 hover:bg-muted hover:text-foreground"
+                      ? "border-deep bg-deep text-primary-foreground shadow-[0_6px_18px_-8px_rgba(20,40,32,0.45)]"
+                      : "border-deep/12 bg-card text-foreground/80 hover:border-deep/25 hover:text-deep"
                   }`}
                 >
                   <span
                     aria-hidden="true"
-                    className={`size-2 shrink-0 rounded-full ${SLIDER_CHROME[tabTheme].tabDot}`}
+                    className={`size-2 shrink-0 rounded-full ${selected && tabTheme === "portals" ? "bg-secondary" : SLIDER_CHROME[tabTheme].tabDot}`}
                   />
                   <span>{item.title}</span>
                 </button>
