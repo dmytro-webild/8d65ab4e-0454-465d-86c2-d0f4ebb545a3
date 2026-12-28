@@ -109,7 +109,7 @@ const ContactFluidForm = ({
     <section aria-label={ariaLabel ?? title} className={cn("relative py-[var(--section-space)] text-foreground", className)}>
       <div className="mx-auto w-[var(--container)]">
         {tag && (
-          <motion.div {...rise(0)} className="liquid-glass inline-flex items-center rounded-full px-3.5 py-1.5 text-deep">
+          <motion.div {...rise(0)} className="liquid-glass inline-flex items-center rounded-full px-3.5 py-1.5 text-secondary">
             <p className="text-[length:var(--text-small)] font-semibold">{tag}</p>
           </motion.div>
         )}
@@ -120,20 +120,20 @@ const ContactFluidForm = ({
             <div className="grid gap-5 sm:grid-cols-2">
               <label className="flex flex-col gap-2 text-start text-[length:var(--text-small)] font-medium text-muted-foreground">
                 {nameLabel}
-                <input type="text" name="name" autoComplete="name" placeholder={placeholders?.name ?? "Your name"} className="h-11 w-full rounded-xl border border-deep/12 bg-background/70 px-3.5 text-start text-[length:var(--text-body)] text-foreground placeholder:text-muted-foreground/75 focus:border-deep/45 focus:bg-card focus:outline-none" />
+                <input type="text" name="name" autoComplete="name" placeholder={placeholders?.name ?? "Your name"} className="h-11 w-full rounded-xl border border-border bg-background/70 px-3.5 text-start text-[length:var(--text-body)] text-foreground placeholder:text-muted-foreground/70 focus:border-secondary/60 focus:bg-muted/70 focus:outline-none" />
               </label>
               <label className="flex flex-col gap-2 text-start text-[length:var(--text-small)] font-medium text-muted-foreground">
                 {emailLabel}
-                <input type="email" name="email" autoComplete="email" placeholder="you@email.com" className="h-11 w-full rounded-xl border border-deep/12 bg-background/70 px-3.5 text-start text-[length:var(--text-body)] text-foreground placeholder:text-muted-foreground/75 focus:border-deep/45 focus:bg-card focus:outline-none" />
+                <input type="email" name="email" autoComplete="email" placeholder="you@email.com" className="h-11 w-full rounded-xl border border-border bg-background/70 px-3.5 text-start text-[length:var(--text-body)] text-foreground placeholder:text-muted-foreground/70 focus:border-secondary/60 focus:bg-muted/70 focus:outline-none" />
               </label>
             </div>
             <label className="flex flex-col gap-2 text-start text-[length:var(--text-small)] font-medium text-muted-foreground">
               {companyLabel}
-              <input type="text" name="company" autoComplete="organization" placeholder={placeholders?.company ?? "Your company"} className="h-11 w-full rounded-xl border border-deep/12 bg-background/70 px-3.5 text-start text-[length:var(--text-body)] text-foreground placeholder:text-muted-foreground/75 focus:border-deep/45 focus:bg-card focus:outline-none" />
+              <input type="text" name="company" autoComplete="organization" placeholder={placeholders?.company ?? "Your company"} className="h-11 w-full rounded-xl border border-border bg-background/70 px-3.5 text-start text-[length:var(--text-body)] text-foreground placeholder:text-muted-foreground/70 focus:border-secondary/60 focus:bg-muted/70 focus:outline-none" />
             </label>
             <label className="flex flex-1 flex-col gap-2 text-start text-[length:var(--text-small)] font-medium text-muted-foreground">
               {messageLabel}
-              <textarea name="message" rows={5} placeholder={placeholders?.message ?? "Tell us a little about your team"} className="min-h-32 w-full flex-1 resize-none rounded-xl border border-deep/12 bg-background/70 px-3.5 py-3 text-start text-[length:var(--text-body)] text-foreground placeholder:text-muted-foreground/75 focus:border-deep/45 focus:bg-card focus:outline-none" />
+              <textarea name="message" rows={5} placeholder={placeholders?.message ?? "Tell us a little about your team"} className="min-h-32 w-full flex-1 resize-none rounded-xl border border-border bg-background/70 px-3.5 py-3 text-start text-[length:var(--text-body)] text-foreground placeholder:text-muted-foreground/70 focus:border-secondary/60 focus:bg-muted/70 focus:outline-none" />
             </label>
             <ButtonMagnetic type="submit" disabled={form.sent || form.sending} ariaLive="polite" className="btn-primary w-full">
               {form.sent ? successText : form.sending ? sendingText : form.failed ? errorText : submitText}

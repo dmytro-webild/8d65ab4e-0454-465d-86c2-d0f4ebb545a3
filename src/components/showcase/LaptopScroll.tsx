@@ -696,10 +696,10 @@ const LaptopDashboardScreen = ({
               <div
                 key={`${item.label}-${i}`}
                 className={`flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[12.5px] font-medium ${
-                  active ? "bg-deep text-primary-foreground" : "text-foreground/75"
+                  active ? "bg-secondary text-deep" : "text-foreground/75"
                 }`}
               >
-                <Icon size={14} className={active ? "text-secondary" : "text-muted-foreground"} aria-hidden="true" />
+                <Icon size={14} className={active ? "text-deep" : "text-muted-foreground"} aria-hidden="true" />
                 <p className="truncate">{item.label}</p>
               </div>
             );
@@ -730,7 +730,7 @@ const LaptopDashboardScreen = ({
         )}
 
         {dashboard.promo && (
-          <div className="mt-auto rounded-[var(--radius)] bg-deep p-3.5 text-primary-foreground">
+          <div className="mt-auto rounded-[var(--radius)] border border-white/10 bg-deep p-3.5 text-white">
             <p className="text-[12.5px] font-semibold">{dashboard.promo.title}</p>
             {dashboard.promo.progress !== undefined && (
               <div className="mt-2.5 h-1 overflow-hidden rounded-full bg-white/20">

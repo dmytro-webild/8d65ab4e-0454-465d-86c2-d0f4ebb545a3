@@ -215,7 +215,7 @@ export default function InteractiveDemosSection({
             {label && (
               <motion.div
                 {...rise(0)}
-                className="liquid-glass inline-flex items-center rounded-full px-3.5 py-1.5 text-[length:var(--text-small)] font-semibold text-deep"
+                className="liquid-glass inline-flex items-center rounded-full px-3.5 py-1.5 text-[length:var(--text-small)] font-semibold text-secondary"
               >
                 <p>{label}</p>
               </motion.div>
@@ -266,8 +266,8 @@ export default function InteractiveDemosSection({
                 onClick={() => selectDemo(demo.id)}
                 className={`group relative w-[76%] min-w-0 shrink-0 snap-start overflow-hidden rounded-[var(--radius-card)] border p-4 text-start transition-colors duration-300 sm:w-[46%] lg:w-auto ${
                   isActive
-                    ? "border-deep bg-deep text-primary-foreground shadow-[0_20px_40px_-20px_rgba(20,40,32,0.45)]"
-                    : "border-deep/10 bg-card text-foreground hover:border-deep/25 hover:bg-card"
+                    ? "border-secondary/60 bg-muted text-foreground shadow-[0_20px_44px_-22px_rgba(0,0,0,0.75)]"
+                    : "border-border bg-card text-foreground hover:border-secondary/30"
                 }`}
               >
                 {isActive && (
@@ -281,7 +281,7 @@ export default function InteractiveDemosSection({
                 <div className="flex items-center justify-between gap-2">
                   <span
                     className={`grid size-9 place-items-center rounded-xl transition-colors ${
-                      isActive ? "bg-secondary text-deep" : "bg-muted text-deep group-hover:bg-secondary/50"
+                      isActive ? "bg-secondary text-deep" : "bg-muted text-secondary group-hover:bg-secondary/20"
                     }`}
                   >
                     <Icon size={17} aria-hidden="true" />
@@ -296,16 +296,12 @@ export default function InteractiveDemosSection({
                 </div>
                 <p
                   className={`mt-3.5 text-[length:var(--text-body)] font-bold leading-snug ${
-                    isActive ? "text-primary-foreground" : "text-deep"
+                    isActive ? "text-foreground" : "text-foreground/85"
                   }`}
                 >
                   {demo.label}
                 </p>
-                <p
-                  className={`mt-0.5 truncate text-[length:var(--text-label)] ${
-                    isActive ? "text-primary-foreground/70" : "text-muted-foreground"
-                  }`}
-                >
+                <p className="mt-0.5 truncate text-[length:var(--text-label)] text-muted-foreground">
                   {demo.category}
                 </p>
               </button>
@@ -317,24 +313,24 @@ export default function InteractiveDemosSection({
         <motion.div
           ref={stageRef}
           {...rise(0.22)}
-          className="mt-5 overflow-hidden rounded-[calc(var(--radius-card)+0.25rem)] border border-deep/14 bg-card shadow-[0_32px_70px_-34px_rgba(20,40,32,0.32)]"
+          className="mt-5 overflow-hidden rounded-[calc(var(--radius-card)+0.25rem)] border border-border bg-card shadow-[0_32px_70px_-34px_rgba(0,0,0,0.8)]"
         >
           {/* Internal Browser Chrome Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-deep/10 bg-muted/60 px-4 py-3 sm:px-6">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-muted/60 px-4 py-3 sm:px-6">
             <div className="flex min-w-0 items-center gap-3">
               <div className="flex items-center gap-1.5" aria-hidden="true">
-                <span className="size-2.5 rounded-full bg-deep/20" />
-                <span className="size-2.5 rounded-full bg-deep/20" />
-                <span className="size-2.5 rounded-full bg-secondary ring-1 ring-deep/25" />
+                <span className="size-2.5 rounded-full bg-foreground/20" />
+                <span className="size-2.5 rounded-full bg-foreground/20" />
+                <span className="size-2.5 rounded-full bg-secondary" />
               </div>
-              <div className="min-w-0 truncate rounded-full border border-deep/10 bg-card px-3.5 py-1 text-[length:var(--text-label)] font-medium text-muted-foreground" dir="ltr">
+              <div className="min-w-0 truncate rounded-full border border-border bg-card px-3.5 py-1 text-[length:var(--text-label)] font-medium text-muted-foreground" dir="ltr">
                 {activeDemo.routePath}
               </div>
             </div>
 
             <div className="flex items-center gap-2">
-              <span className="hidden items-center gap-1.5 rounded-full bg-deep/8 px-3 py-1 text-[length:var(--text-label)] font-semibold text-deep sm:inline-flex">
-                <span className="size-2 rounded-full bg-deep animate-pulse" aria-hidden="true" />
+              <span className="hidden items-center gap-1.5 rounded-full bg-secondary/15 px-3 py-1 text-[length:var(--text-label)] font-semibold text-secondary sm:inline-flex">
+                <span className="size-2 rounded-full bg-secondary animate-pulse" aria-hidden="true" />
                 {c.liveBadge}
               </span>
               <div className="flex items-center gap-1">
@@ -342,7 +338,7 @@ export default function InteractiveDemosSection({
                   type="button"
                   onClick={() => stepDemo(-1)}
                   aria-label={c.prevLabel}
-                  className="grid size-8 place-items-center rounded-full border border-deep/12 bg-card text-deep transition-colors hover:bg-deep hover:text-secondary"
+                  className="grid size-8 place-items-center rounded-full border border-border bg-card text-foreground transition-colors hover:border-secondary hover:bg-secondary hover:text-deep"
                 >
                   <ArrowLeft size={14} aria-hidden="true" className="rtl:rotate-180" />
                 </button>
@@ -350,7 +346,7 @@ export default function InteractiveDemosSection({
                   type="button"
                   onClick={() => stepDemo(1)}
                   aria-label={c.nextLabel}
-                  className="grid size-8 place-items-center rounded-full border border-deep/12 bg-card text-deep transition-colors hover:bg-deep hover:text-secondary"
+                  className="grid size-8 place-items-center rounded-full border border-border bg-card text-foreground transition-colors hover:border-secondary hover:bg-secondary hover:text-deep"
                 >
                   <ArrowRight size={14} aria-hidden="true" className="rtl:rotate-180" />
                 </button>
@@ -381,7 +377,7 @@ export default function InteractiveDemosSection({
         <div className="mt-10">
           <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
             <div className="text-start">
-              <h3 className="text-[length:var(--text-h3)] font-bold text-deep">{c.includedHeading}</h3>
+              <h3 className="text-[length:var(--text-h3)] font-bold text-foreground">{c.includedHeading}</h3>
               <p className="mt-1 text-[length:var(--text-small)] text-muted-foreground">{c.includedSub}</p>
             </div>
           </div>
@@ -396,7 +392,7 @@ export default function InteractiveDemosSection({
                   type="button"
                   onClick={() => selectDemo(demo.id, true)}
                   className={`kit-card group flex h-full flex-col overflow-hidden text-start transition-all duration-300 hover:-translate-y-1 ${
-                    isActive ? "ring-2 ring-deep border-deep" : "hover:border-deep/25"
+                    isActive ? "ring-2 ring-secondary border-secondary" : "hover:border-secondary/35"
                   }`}
                 >
                   <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted">
@@ -405,10 +401,10 @@ export default function InteractiveDemosSection({
                       alt={demo.coverAlt}
                       className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-deep/60 via-transparent to-transparent" />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-deep/75 via-transparent to-transparent" />
                     <span
                       className={`absolute start-3 top-3 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold ${
-                        isActive ? "bg-secondary text-deep" : "bg-deep/80 text-primary-foreground backdrop-blur-sm"
+                        isActive ? "bg-secondary text-deep" : "bg-deep/85 text-foreground backdrop-blur-sm"
                       }`}
                     >
                       <Icon size={12} aria-hidden="true" />
@@ -416,14 +412,14 @@ export default function InteractiveDemosSection({
                     </span>
                   </div>
                   <div className="flex flex-1 flex-col p-4">
-                    <p className="text-[length:var(--text-body)] font-bold text-deep">{demo.brandName}</p>
+                    <p className="text-[length:var(--text-body)] font-bold text-foreground">{demo.brandName}</p>
                     <p className="text-[length:var(--text-label)] font-semibold text-muted-foreground">{demo.label}</p>
                     <p className="mt-2 line-clamp-2 text-[length:var(--text-small)] leading-[1.5] text-foreground/75">
                       {demo.summary}
                     </p>
                     <div className="mt-3 flex flex-wrap gap-1.5">
                       {demo.highlights.map((chip) => (
-                        <span key={chip} className="rounded-full bg-muted px-2 py-0.5 text-[11px] font-semibold text-deep/80">
+                        <span key={chip} className="rounded-full bg-muted px-2 py-0.5 text-[11px] font-semibold text-secondary/90">
                           {chip}
                         </span>
                       ))}
@@ -431,7 +427,7 @@ export default function InteractiveDemosSection({
                     <div className="mt-auto pt-4">
                       <span
                         className={`inline-flex items-center gap-1.5 text-[length:var(--text-label)] font-bold transition-colors ${
-                          isActive ? "text-deep" : "text-muted-foreground group-hover:text-deep"
+                          isActive ? "text-secondary" : "text-muted-foreground group-hover:text-secondary"
                         }`}
                       >
                         <span>{isActive ? c.activeLabel : c.openDemo}</span>

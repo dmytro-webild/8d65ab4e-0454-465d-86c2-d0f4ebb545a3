@@ -188,12 +188,12 @@ export default function AutomotiveDemo({ locale }: { locale: DemoLocale }) {
   const telemetry = c.modes[mode];
 
   return (
-    <div className="bg-deep text-primary-foreground">
+    <div className="bg-deep text-white">
       {/* Dark Showroom Header */}
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 px-5 py-4 sm:px-8">
         <div className="flex items-center gap-3">
           <span className="grid size-7 place-items-center rounded-md bg-secondary text-[11px] font-extrabold text-deep">V</span>
-          <span className="text-[length:var(--text-small)] font-bold uppercase tracking-[0.14em] text-primary-foreground">{c.brand}</span>
+          <span className="text-[length:var(--text-small)] font-bold uppercase tracking-[0.14em] text-white">{c.brand}</span>
         </div>
         <span className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[length:var(--text-label)] font-medium text-secondary">
           {c.modelName}
@@ -221,12 +221,12 @@ export default function AutomotiveDemo({ locale }: { locale: DemoLocale }) {
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-deep/90 via-transparent to-deep/20" />
             <div className="absolute start-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-deep/75 px-3 py-1 backdrop-blur-md">
               <span className="size-2 rounded-full bg-secondary" aria-hidden="true" />
-              <span className="text-[length:var(--text-label)] font-semibold text-primary-foreground">{finish.name}</span>
+              <span className="text-[length:var(--text-label)] font-semibold text-white">{finish.name}</span>
             </div>
             <div className="absolute inset-x-4 bottom-4 flex flex-wrap items-end justify-between gap-3">
               <div className="text-start">
                 <p className="text-[length:var(--text-label)] uppercase tracking-[0.12em] text-secondary">{c.eyebrow}</p>
-                <p className="mt-1 text-[length:var(--text-h3)] font-extrabold text-primary-foreground">{c.modelName}</p>
+                <p className="mt-1 text-[length:var(--text-h3)] font-extrabold text-white">{c.modelName}</p>
               </div>
               <p className="rounded-full bg-secondary px-3 py-1 text-[length:var(--text-label)] font-bold text-deep">{telemetry.label}</p>
             </div>
@@ -234,7 +234,7 @@ export default function AutomotiveDemo({ locale }: { locale: DemoLocale }) {
 
           {/* Finish Swatches Bar */}
           <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 bg-deep/80 px-4 py-3.5 sm:px-5">
-            <span className="text-[length:var(--text-label)] font-medium text-primary-foreground/70">{c.finishLabel}</span>
+            <span className="text-[length:var(--text-label)] font-medium text-white/70">{c.finishLabel}</span>
             <div className="flex items-center gap-2.5">
               {c.finishes.map((opt, idx) => {
                 const active = idx === finishIdx;
@@ -245,7 +245,7 @@ export default function AutomotiveDemo({ locale }: { locale: DemoLocale }) {
                     onClick={() => setFinishIdx(idx)}
                     aria-label={opt.name}
                     className={`flex items-center gap-2 rounded-full border px-2.5 py-1 text-[length:var(--text-label)] font-semibold transition-all ${
-                      active ? "border-secondary bg-white/10 text-secondary" : "border-white/15 bg-white/5 text-primary-foreground/75 hover:border-white/35"
+                      active ? "border-secondary bg-white/10 text-secondary" : "border-white/15 bg-white/5 text-white/75 hover:border-white/35"
                     }`}
                   >
                     <span className="size-3.5 rounded-full border border-white/40" style={{ backgroundColor: opt.swatch }} aria-hidden="true" />
@@ -259,13 +259,13 @@ export default function AutomotiveDemo({ locale }: { locale: DemoLocale }) {
 
         {/* Telemetry & Drive Mode Configurator */}
         <div className="min-w-0 text-start">
-          <h3 className="text-balance text-[length:var(--text-h2)] font-extrabold leading-[1.12] text-primary-foreground">
+          <h3 className="text-balance text-[length:var(--text-h2)] font-extrabold leading-[1.12] text-white">
             {c.headline}
           </h3>
 
           {/* Drive Mode Switch */}
           <div className="mt-5">
-            <p className="mb-2.5 text-[length:var(--text-label)] font-semibold uppercase tracking-[0.1em] text-primary-foreground/65">
+            <p className="mb-2.5 text-[length:var(--text-label)] font-semibold uppercase tracking-[0.1em] text-white/65">
               {c.modeLabel}
             </p>
             <div className="grid grid-cols-3 gap-2 rounded-full border border-white/12 bg-white/5 p-1">
@@ -277,7 +277,7 @@ export default function AutomotiveDemo({ locale }: { locale: DemoLocale }) {
                     type="button"
                     onClick={() => setMode(m)}
                     className={`rounded-full px-3 py-2 text-[length:var(--text-small)] font-bold transition-colors ${
-                      on ? "bg-secondary text-deep" : "text-primary-foreground/75 hover:text-primary-foreground"
+                      on ? "bg-secondary text-deep" : "text-white/75 hover:text-white"
                     }`}
                   >
                     {c.modes[m].label}
@@ -298,11 +298,11 @@ export default function AutomotiveDemo({ locale }: { locale: DemoLocale }) {
               return (
                 <div key={row.label}>
                   <div className="flex items-center justify-between gap-2 text-[length:var(--text-small)]">
-                    <span className="inline-flex items-center gap-2 text-primary-foreground/75">
+                    <span className="inline-flex items-center gap-2 text-white/75">
                       <Icon size={14} className="text-secondary" aria-hidden="true" />
                       {row.label}
                     </span>
-                    <span className="font-extrabold tabular-nums text-primary-foreground">{row.value}</span>
+                    <span className="font-extrabold tabular-nums text-white">{row.value}</span>
                   </div>
                   <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/12">
                     <motion.div
@@ -314,7 +314,7 @@ export default function AutomotiveDemo({ locale }: { locale: DemoLocale }) {
                 </div>
               );
             })}
-            <p className="border-t border-white/10 pt-3 text-[length:var(--text-label)] leading-[1.5] text-primary-foreground/70">
+            <p className="border-t border-white/10 pt-3 text-[length:var(--text-label)] leading-[1.5] text-white/70">
               {telemetry.note}
             </p>
           </div>
@@ -330,7 +330,7 @@ export default function AutomotiveDemo({ locale }: { locale: DemoLocale }) {
             </ButtonMagnetic>
             <ButtonMagnetic
               href="#contact"
-              className="inline-flex min-h-[2.85rem] items-center gap-2 rounded-full border border-white/25 px-5 text-[length:var(--text-small)] font-semibold text-primary-foreground transition-colors hover:border-secondary hover:text-secondary"
+              className="inline-flex min-h-[2.85rem] items-center gap-2 rounded-full border border-white/25 px-5 text-[length:var(--text-small)] font-semibold text-white transition-colors hover:border-secondary hover:text-secondary"
             >
               <span>{c.requestSpec}</span>
               <ArrowUpRight size={15} aria-hidden="true" className="rtl:-scale-x-100" />

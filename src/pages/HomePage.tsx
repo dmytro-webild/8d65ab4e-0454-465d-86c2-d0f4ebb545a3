@@ -1,4 +1,6 @@
-import HeroFluidDashboard from "@/components/sections/hero/HeroFluidDashboard";
+import Hero3DWall from "@/components/sections/hero/Hero3DWall";
+import WorkReelSection from "@/components/sections/features/WorkReelSection";
+import TestimonialsQuoteSection from "@/components/sections/testimonials/TestimonialsQuoteSection";
 import InteractiveDemosSection from "@/components/sections/features/InteractiveDemosSection";
 import LiquidGlassCarousel, { type LiquidGlassItem } from "@/components/library/osmo/sliders/LiquidGlassCarousel";
 import LaptopScroll, { type LaptopDashboardData } from "@/components/showcase/LaptopScroll";
@@ -998,27 +1000,290 @@ const HOME_COPY = {
   },
 } as const;
 
+const HERO_WALL_ITEMS = [
+  {
+    imageSrc: "https://img.b2bpic.net/free-photo/luxurious-modern-villa-nestled-mountain-gorge_23-2152008244.jpg",
+    imageAlt: "Luxury hillside real estate web platform preview",
+  },
+  {
+    imageSrc: "https://img.b2bpic.net/free-photo/beautiful-tropical-beach-front-hotel-resort-with-swimming-pool-paradise-destination-vacations-ge_1258-150769.jpg",
+    imageAlt: "Resort and hospitality booking website showcase",
+  },
+  {
+    imageSrc: "https://img.b2bpic.net/free-photo/silver-sport-coupe-driving-winding-road_114579-4002.jpg",
+    imageAlt: "Automotive showroom interactive configurator preview",
+  },
+  {
+    imageSrc: "https://img.b2bpic.net/free-photo/low-angle-photography-grey-concrete-building_250224-362.jpg",
+    imageAlt: "Architecture studio digital portfolio preview",
+  },
+  {
+    imageSrc: "https://img.b2bpic.net/free-photo/abstract-store-with-futuristic-concept_23-2150861874.jpg",
+    imageAlt: "Modern e-commerce storefront design preview",
+  },
+  {
+    imageSrc: "https://img.b2bpic.net/free-photo/modern-minimalist-office_23-2151958901.jpg",
+    imageAlt: "Corporate digital portal web experience preview",
+  },
+  {
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3O479PwAKCuEZNArBASw1gFojtp/uploaded-1798459999535-wvgued6z.png",
+    imageAlt: "Hospitality and restaurant smart ordering preview",
+  },
+  {
+    imageSrc: "https://img.b2bpic.net/free-photo/silhouette-person-city_23-2149211334.jpg",
+    imageAlt: "Enterprise strategy studio website showcase",
+  },
+  {
+    imageSrc: "https://img.b2bpic.net/free-photo/light-falling-wooden-abstract-design_53876-95420.jpg",
+    imageAlt: "Consulting and editorial web experience preview",
+  },
+  {
+    imageSrc: "photo://dark minimalist luxury web design dashboard interface on laptop screen",
+    imageAlt: "Dark-mode SaaS dashboard interface designed by R Business",
+  },
+  {
+    imageSrc: "photo://creative digital agency portfolio mockup dark theme screen",
+    imageAlt: "Creative agency dark portfolio mockup showcase",
+  },
+  {
+    imageSrc: "photo://modern luxury ecommerce website dark aesthetic desktop view",
+    imageAlt: "Luxury e-commerce dark theme storefront concept",
+  },
+];
+
+const WORK_REEL_COPY = {
+  en: {
+    tag: "Work Reel",
+    title: "Craft in motion across every screen.",
+    mutedTitle: "every screen.",
+    description:
+      "A closer look at how R Business turns brand ambition into bespoke web experiences, e-commerce storefronts, and connected digital systems.",
+    reelBadge: "2026 Studio Reel",
+    playLabel: "Play",
+    pauseLabel: "Pause",
+    muteLabel: "Mute",
+    unmuteLabel: "Unmute",
+    ctaButton: { text: "Explore live demos", href: "#integrations" },
+    chapters: [
+      {
+        index: "01",
+        label: "Brand & Direction",
+        title: "Strategic identity built for digital trust",
+        caption: "From positioning and typography to luminous visual systems that stand out in crowded markets.",
+        duration: "0:18",
+        posterSrc: "https://img.b2bpic.net/free-photo/low-angle-photography-grey-concrete-building_250224-362.jpg",
+        posterAlt: "Architecture and brand direction showcase",
+      },
+      {
+        index: "02",
+        label: "Web Experiences",
+        title: "Bespoke sites engineered to convert",
+        caption: "High-speed responsive websites pairing editorial craft with intuitive user journeys.",
+        duration: "0:34",
+        posterSrc: "https://img.b2bpic.net/free-photo/luxurious-modern-villa-nestled-mountain-gorge_23-2152008244.jpg",
+        posterAlt: "Luxury villa web experience preview",
+      },
+      {
+        index: "03",
+        label: "Smart Systems",
+        title: "Ordering, booking, and client portals",
+        caption: "Custom workflows that streamline operations across hospitality, retail, and enterprise teams.",
+        duration: "0:52",
+        posterSrc: "https://img.b2bpic.net/free-photo/modern-minimalist-office_23-2151958901.jpg",
+        posterAlt: "Smart business portal system preview",
+      },
+      {
+        index: "04",
+        label: "Launch & Scale",
+        title: "Continuous polish after day one",
+        caption: "Performance tuning, bilingual localization, and ongoing support as your business grows.",
+        duration: "1:08",
+        posterSrc: "https://img.b2bpic.net/free-photo/abstract-store-with-futuristic-concept_23-2150861874.jpg",
+        posterAlt: "Futuristic digital storefront preview",
+      },
+    ],
+  },
+  ar: {
+    tag: "عرض الأعمال",
+    title: "الإبداع في حركة على كل شاشة.",
+    mutedTitle: "على كل شاشة.",
+    description:
+      "نظرة عن قرب على كيفية تحويل R Business لطموح العلامات التجارية إلى تجارب رقمية غامرة ومتاجر إلكترونية وأنظمة متكاملة.",
+    reelBadge: "عرض استوديو 2026",
+    playLabel: "تشغيل",
+    pauseLabel: "إيقاف",
+    muteLabel: "كتم",
+    unmuteLabel: "تفعيل الصوت",
+    ctaButton: { text: "استكشف النماذج الحية", href: "#integrations" },
+    chapters: [
+      {
+        index: "01",
+        label: "الهوية والتوجيه",
+        title: "هوية استراتيجية تبني الثقة الرقمية",
+        caption: "من التموضع والخطوط إلى أنظمة بصرية متماسكة تمنح علامتك حضوراً استثنائياً.",
+        duration: "0:18",
+        posterSrc: "https://img.b2bpic.net/free-photo/low-angle-photography-grey-concrete-building_250224-362.jpg",
+        posterAlt: "معاينة الهوية والتوجه الإبداعي",
+      },
+      {
+        index: "02",
+        label: "تجارب الويب",
+        title: "مواقع مخصصة مصممة للتحويل",
+        caption: "مواقع فائقة السرعة ومتجاوبة تجمع بين الجمال التحريري وسهولة الاستخدام.",
+        duration: "0:34",
+        posterSrc: "https://img.b2bpic.net/free-photo/luxurious-modern-villa-nestled-mountain-gorge_23-2152008244.jpg",
+        posterAlt: "معاينة منصة عقارية فاخرة",
+      },
+      {
+        index: "03",
+        label: "الأنظمة الذكية",
+        title: "أنظمة طلب وحجز وبوابات عملاء",
+        caption: "مسارات عمل رقمية تبسّط العمليات في الضيافة والتجزئة والشركات.",
+        duration: "0:52",
+        posterSrc: "https://img.b2bpic.net/free-photo/modern-minimalist-office_23-2151958901.jpg",
+        posterAlt: "معاينة نظام أعمال ذكي",
+      },
+      {
+        index: "04",
+        label: "الإطلاق والنمو",
+        title: "تطوير مستمر بعد اليوم الأول",
+        caption: "تحسين الأداء ودعم اللغتين العربية والإنجليزية ومرافقة نمو مشروعك باستمرار.",
+        duration: "1:08",
+        posterSrc: "https://img.b2bpic.net/free-photo/abstract-store-with-futuristic-concept_23-2150861874.jpg",
+        posterAlt: "معاينة متجر رقمي متطور",
+      },
+    ],
+  },
+} as const;
+
+const TESTIMONIALS_COPY = {
+  en: {
+    tag: "Client Quotes",
+    title: "Trusted by ambitious founders & teams.",
+    mutedTitle: "founders & teams.",
+    description:
+      "Words from partners we collaborate with across real estate, hospitality, automotive, and digital commerce.",
+    summary: "Ready to elevate your digital presence?",
+    summaryHighlight: "Start your project with R Business.",
+    linkLabel: "Book a consultation →",
+    linkHref: "#contact",
+    prevLabel: "Previous quote",
+    nextLabel: "Next quote",
+    items: [
+      {
+        quote:
+          "R Business reshaped how clients experience our brand online. The new site feels sharper, faster, and turned casual visitors into qualified inquiries from the first week.",
+        name: "Tariq Al-Harthi",
+        role: "Managing Director",
+        company: "Al-Harthi Estates",
+      },
+      {
+        quote:
+          "Their attention to both bilingual typography and real business workflows made the entire launch effortless.",
+        name: "Layla Mansour",
+        role: "Founder",
+        company: "Sora Roasters",
+      },
+      {
+        quote:
+          "We asked for a digital showroom that matched the precision of our vehicles. They delivered an interactive experience that exceeded every expectation across desktop and mobile.",
+        name: "Omar Haddad",
+        role: "Commercial Lead",
+        company: "Veloce Motors",
+      },
+      {
+        quote:
+          "Clear communication, thoughtful design decisions, and zero clutter — our customers immediately noticed the upgrade.",
+        name: "Noura Al-Kindi",
+        role: "Co-Founder",
+        company: "Qimma Advisory",
+      },
+    ],
+  },
+  ar: {
+    tag: "آراء العملاء",
+    title: "شراكات يثق بها المؤسسون والفرق الطموحة.",
+    mutedTitle: "المؤسسون والفرق الطموحة.",
+    description:
+      "كلمات من شركائنا في قطاعات العقارات والضيافة والسيارات والتجارة الرقمية.",
+    summary: "هل أنت مستعد للارتقاء بحضورك الرقمي؟",
+    summaryHighlight: "ابدأ مشروعك مع R Business.",
+    linkLabel: "احجز استشارة ←",
+    linkHref: "#contact",
+    prevLabel: "الاقتباس السابق",
+    nextLabel: "الاقتباس التالي",
+    items: [
+      {
+        quote:
+          "أعادت R Business صياغة طريقة تفاعل عملائنا مع علامتنا عبر الإنترنت. أصبح الموقع أسرع وأكثر فخامة، وحوّل الزيارات إلى استفسارات فعلية منذ الأسبوع الأول.",
+        name: "طارق الحارثي",
+        role: "المدير التنفيذي",
+        company: "الحارثي للعقارات",
+      },
+      {
+        quote:
+          "اهتمامهم بالتصميم ثنائي اللغة وبساطة تدفق العمل جعل إطلاق المتجر تجربة سلسة للغاية.",
+        name: "ليلى منصور",
+        role: "المؤسسة",
+        company: "سورا روسترز",
+      },
+      {
+        quote:
+          "طلبنا صالة عرض رقمية تعكس دقة سياراتنا، فقدموا لنا تجربة تفاعلية تجاوزت كل التوقعات على الحاسوب والهاتف.",
+        name: "عمر حداد",
+        role: "رئيس المبيعات",
+        company: "فيلوتشي موتورز",
+      },
+      {
+        quote:
+          "تواصل واضح وقرارات تصميم مدروسة دون أي تعقيد — لاحظ عملاؤنا الفرق فور الإطلاق.",
+        name: "نورة الكندي",
+        role: "شريكة مؤسسة",
+        company: "قمة للاستشارات",
+      },
+    ],
+  },
+} as const;
+
 export default function HomePage() {
   const { locale } = useLocale();
   const c = HOME_COPY[locale];
+  const reel = WORK_REEL_COPY[locale];
+  const testimonials = TESTIMONIALS_COPY[locale];
   const dashboard = locale === "ar" ? STUDIO_DASHBOARD_AR : STUDIO_DASHBOARD_EN;
   const serviceItems = locale === "ar" ? SERVICE_ITEMS_AR : SERVICE_ITEMS_EN;
 
   return (
     <>
-      <div id="hero" data-webild-section="HeroFluidDashboard" data-webild-section-id="HeroFluidDashboard-1" data-section="hero">
-        <HeroFluidDashboard
+      <div id="hero" data-webild-section="Hero3DWall" data-webild-section-id="Hero3DWall-1" data-section="hero">
+        <Hero3DWall
           key={`hero-${locale}`}
+          brand="R Business"
+          logoMarkSrc={R_BUSINESS_LOGO_MARK}
           tag={c.hero.tag}
           title={c.hero.title}
           mutedTitle={c.hero.mutedTitle}
           description={c.hero.description}
           primaryButton={c.hero.primaryButton}
           secondaryButton={c.hero.secondaryButton}
-          variant="overview"
-          dashboard={dashboard}
-          logoMarkSrc={R_BUSINESS_LOGO_MARK}
-          introDelay={0.15}
+          scrollHint={locale === "ar" ? "شاهد عرض الأعمال" : "Watch our work reel"}
+          wallItems={HERO_WALL_ITEMS}
+        />
+      </div>
+
+      <div id="reel" data-webild-section="WorkReelSection" data-webild-section-id="WorkReelSection-1" data-section="reel">
+        <WorkReelSection
+          tag={reel.tag}
+          title={reel.title}
+          mutedTitle={reel.mutedTitle}
+          description={reel.description}
+          reelBadge={reel.reelBadge}
+          playLabel={reel.playLabel}
+          pauseLabel={reel.pauseLabel}
+          muteLabel={reel.muteLabel}
+          unmuteLabel={reel.unmuteLabel}
+          ctaButton={reel.ctaButton}
+          chapters={reel.chapters.map((chapter) => ({ ...chapter }))}
         />
       </div>
 
@@ -1122,6 +1387,23 @@ export default function HomePage() {
                   ? { ...step.ui, rows: [...step.ui.rows] }
                   : { ...step.ui, tasks: [...step.ui.tasks] },
           }))}
+        />
+      </div>
+
+      <div id="testimonials" data-webild-section="TestimonialsQuoteSection" data-webild-section-id="TestimonialsQuoteSection-1" data-section="testimonials">
+        <TestimonialsQuoteSection
+          key={`testimonials-${locale}`}
+          tag={testimonials.tag}
+          title={testimonials.title}
+          mutedTitle={testimonials.mutedTitle}
+          description={testimonials.description}
+          summary={testimonials.summary}
+          summaryHighlight={testimonials.summaryHighlight}
+          linkLabel={testimonials.linkLabel}
+          linkHref={testimonials.linkHref}
+          prevLabel={testimonials.prevLabel}
+          nextLabel={testimonials.nextLabel}
+          items={testimonials.items.map((item) => ({ ...item }))}
         />
       </div>
 

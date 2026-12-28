@@ -68,18 +68,18 @@ function FloatingGlassOrb({
         />
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-[1px] rounded-full border border-white/75 bg-[linear-gradient(145deg,rgba(255,255,255,0.68)_0%,rgba(255,255,255,0.22)_55%,rgba(255,255,255,0.48)_100%)] shadow-[inset_0_2px_4px_rgba(255,255,255,0.92),inset_0_-6px_12px_rgba(255,255,255,0.28)]"
+          className="pointer-events-none absolute inset-[1px] rounded-full border border-white/25 bg-[linear-gradient(145deg,rgba(14,28,21,0.78)_0%,rgba(8,16,12,0.56)_55%,rgba(16,32,24,0.72)_100%)] shadow-[inset_0_2px_4px_rgba(255,255,255,0.22),inset_0_-6px_12px_rgba(0,0,0,0.4)]"
         />
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute left-[18%] top-[10%] h-[30%] w-[56%] rounded-full bg-gradient-to-b from-white/80 to-transparent blur-[2px]"
+          className="pointer-events-none absolute left-[18%] top-[10%] h-[30%] w-[56%] rounded-full bg-gradient-to-b from-white/30 to-transparent blur-[2px]"
         />
         <span className="relative z-10 flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
           {children}
         </span>
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute end-[calc(100%+0.65rem)] top-1/2 hidden -translate-y-1/2 translate-x-1 whitespace-nowrap rounded-full border border-white/70 bg-white/85 px-3 py-1.5 text-[length:var(--text-label)] font-semibold text-deep opacity-0 shadow-[0_8px_24px_-8px_rgba(20,40,32,0.22)] backdrop-blur-xl transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100 sm:block rtl:group-hover:translate-x-0 rtl:-translate-x-1"
+          className="pointer-events-none absolute end-[calc(100%+0.65rem)] top-1/2 hidden -translate-y-1/2 translate-x-1 whitespace-nowrap rounded-full border border-border bg-card/95 px-3 py-1.5 text-[length:var(--text-label)] font-semibold text-foreground opacity-0 shadow-[0_12px_28px_-8px_rgba(0,0,0,0.65)] backdrop-blur-xl transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100 sm:block rtl:group-hover:translate-x-0 rtl:-translate-x-1"
         >
           {label}
         </span>

@@ -73,23 +73,25 @@ export default function FooterSubscribeWordmark({
     <section
       ref={ref}
       aria-label="Footer"
-      className={`relative overflow-x-clip border-t border-deep/10 bg-background pt-[clamp(4rem,8vw,7rem)] text-foreground ${className}`}
+      className={`relative overflow-x-clip border-t border-border bg-background pt-[clamp(4rem,8vw,7rem)] text-foreground ${className}`}
     >
       <div className="mx-auto w-[var(--container)]">
         <div className="grid gap-[clamp(2.5rem,5vw,5rem)] lg:grid-cols-[minmax(0,23rem)_minmax(0,1fr)]">
           <motion.div {...rise(0)} className="min-w-0">
             <a href="#" aria-label={brand} className="inline-flex items-center gap-3 text-foreground">
               {logoSrc ? (
-                <img
-                  src={logoSrc}
-                  alt={brand}
-                  loading="lazy"
-                  decoding="async"
-                  className="h-9 w-auto max-w-[12rem] object-contain mix-blend-multiply"
-                />
+                <span className="inline-flex items-center rounded-full bg-[#f5f4ef] px-3.5 py-2 shadow-[0_6px_20px_-10px_rgba(0,0,0,0.65)]">
+                  <img
+                    src={logoSrc}
+                    alt={brand}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-7 w-auto max-w-[11rem] object-contain"
+                  />
+                </span>
               ) : (
                 <>
-                  <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-deep text-secondary">
+                  <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-secondary text-deep">
                     <svg aria-hidden="true" viewBox="0 0 20 20" className="size-4 fill-current">
                       <rect x="1" y="1" width="7.5" height="7.5" rx="1.5" />
                       <rect x="1" y="11.5" width="7.5" height="7.5" rx="1.5" />
@@ -107,7 +109,7 @@ export default function FooterSubscribeWordmark({
             )}
             <form
               onSubmit={form.onSubmit}
-              className="mt-6 flex h-12 w-full max-w-[23rem] overflow-hidden rounded-full border border-deep/12 bg-card p-1 shadow-[0_6px_22px_-12px_rgba(20,40,32,0.18)]"
+              className="mt-6 flex h-12 w-full max-w-[23rem] overflow-hidden rounded-full border border-border bg-card p-1 shadow-[0_12px_30px_-14px_rgba(0,0,0,0.65)]"
             >
               {form.honeypot}
               <input
@@ -122,7 +124,7 @@ export default function FooterSubscribeWordmark({
                 type="submit"
                 disabled={form.sent || form.sending}
                 ariaLive="polite"
-                className="shrink-0 whitespace-nowrap rounded-full bg-deep px-5 text-[length:var(--text-small)] font-semibold text-primary-foreground transition-colors hover:bg-deep/90"
+                className="shrink-0 whitespace-nowrap rounded-full bg-primary px-5 text-[length:var(--text-small)] font-semibold text-primary-foreground transition-opacity hover:opacity-90"
               >
                 {form.sent ? successText : form.sending ? sendingText : form.failed ? errorText : subscribe.button}
               </ButtonMagnetic>
@@ -132,7 +134,7 @@ export default function FooterSubscribeWordmark({
           <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-[repeat(3,minmax(0,1fr))_minmax(0,1.45fr)]">
             {columns.map((column, i) => (
               <motion.div key={`${column.title}-${i}`} {...rise(1 + i)} className="min-w-0 text-start">
-                <p className="text-[length:var(--text-small)] font-semibold text-deep">{column.title}</p>
+                <p className="text-[length:var(--text-small)] font-semibold text-foreground">{column.title}</p>
                 <ul className="mt-4 flex flex-col gap-3">
                   {column.links.map((link, j) => (
                     <li key={`${link.text}-${j}`}>
@@ -141,7 +143,7 @@ export default function FooterSubscribeWordmark({
                         dir={link.dir}
                         target={link.external ? "_blank" : undefined}
                         rel={link.external ? "noopener noreferrer" : undefined}
-                        className="inline-block text-start text-[length:var(--text-body)] text-muted-foreground transition-colors [overflow-wrap:anywhere] hover:text-deep"
+                        className="inline-block text-start text-[length:var(--text-body)] text-muted-foreground transition-colors [overflow-wrap:anywhere] hover:text-secondary"
                       >
                         {link.text}
                       </a>
@@ -158,7 +160,7 @@ export default function FooterSubscribeWordmark({
           whileInView={{ scaleX: 1 }}
           viewport={{ once: true }}
           transition={{ duration: base, ease }}
-          className="mt-[clamp(3rem,6vw,5rem)] h-px origin-left bg-deep/12 rtl:origin-right"
+          className="mt-[clamp(3rem,6vw,5rem)] h-px origin-left bg-border rtl:origin-right"
         />
         <motion.div {...rise(2)} className="flex flex-col gap-4 py-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-[length:var(--text-small)] text-muted-foreground">{copyright}</p>
@@ -173,7 +175,7 @@ export default function FooterSubscribeWordmark({
                       target={social.external ? "_blank" : undefined}
                       rel={social.external ? "noopener noreferrer" : undefined}
                       ariaLabel={social.text}
-                      className="inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-full border border-deep/12 bg-card px-3.5 text-[length:var(--text-small)] font-medium text-deep transition-colors hover:border-deep/25 hover:bg-secondary hover:text-deep"
+                      className="inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-full border border-border bg-card px-3.5 text-[length:var(--text-small)] font-medium text-foreground transition-colors hover:border-secondary/50 hover:bg-secondary hover:text-deep"
                     >
                       {iconNode}
                       <span>{social.text}</span>
@@ -190,7 +192,7 @@ export default function FooterSubscribeWordmark({
         <motion.p
           dir="ltr"
           style={reduce ? { y: "22%" } : { y: wordY }}
-          className="whitespace-nowrap text-[length:26vw] font-extrabold leading-[0.8] tracking-[-0.06em] text-deep/[0.06] will-change-transform"
+          className="whitespace-nowrap text-[length:26vw] font-extrabold leading-[0.8] tracking-[-0.06em] text-secondary/[0.06] will-change-transform"
         >
           {brand}
         </motion.p>

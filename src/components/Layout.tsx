@@ -12,10 +12,11 @@ const COPY = {
     menuText: "Menu",
     closeText: "Close",
     navItems: [
-      { name: "Solutions", href: "#services" },
+      { name: "Work Reel", href: "#reel" },
+      { name: "Services", href: "#services" },
       { name: "Industries", href: "#integrations" },
-      { name: "Process", href: "#process" },
       { name: "Packages", href: "#pricing" },
+      { name: "Testimonials", href: "#testimonials" },
       { name: "FAQ", href: "#faq" },
     ],
     primaryButton: { text: "Start Project", href: "#contact" },
@@ -28,6 +29,7 @@ const COPY = {
         title: "Solutions",
         links: [
           { text: "Overview", href: "#hero" },
+          { text: "Work Reel", href: "#reel" },
           { text: "Industry Demos", href: "#integrations" },
           { text: "Services", href: "#services" },
           { text: "Packages", href: "#pricing" },
@@ -37,6 +39,7 @@ const COPY = {
         title: "Studio",
         links: [
           { text: "Our Process", href: "#process" },
+          { text: "Client Quotes", href: "#testimonials" },
           { text: "Client FAQ", href: "#faq" },
           { text: "Get in Touch", href: "#contact" },
         ],
@@ -81,10 +84,11 @@ const COPY = {
     menuText: "القائمة",
     closeText: "إغلاق",
     navItems: [
-      { name: "الحلول", href: "#services" },
+      { name: "عرض الأعمال", href: "#reel" },
+      { name: "الخدمات", href: "#services" },
       { name: "القطاعات", href: "#integrations" },
-      { name: "آلية العمل", href: "#process" },
       { name: "الباقات", href: "#pricing" },
+      { name: "آراء العملاء", href: "#testimonials" },
       { name: "الأسئلة", href: "#faq" },
     ],
     primaryButton: { text: "ابدأ مشروعك", href: "#contact" },
@@ -97,6 +101,7 @@ const COPY = {
         title: "الحلول",
         links: [
           { text: "نظرة عامة", href: "#hero" },
+          { text: "عرض الأعمال", href: "#reel" },
           { text: "نماذج القطاعات", href: "#integrations" },
           { text: "الخدمات", href: "#services" },
           { text: "الباقات", href: "#pricing" },
@@ -106,6 +111,7 @@ const COPY = {
         title: "الاستوديو",
         links: [
           { text: "آلية العمل", href: "#process" },
+          { text: "آراء العملاء", href: "#testimonials" },
           { text: "الأسئلة الشائعة", href: "#faq" },
           { text: "تواصل معنا", href: "#contact" },
         ],

@@ -821,7 +821,7 @@ const StepCard = ({ step, index }: { step: Step; index: number }) => {
       </motion.div>
       <div className="flex flex-1 flex-col px-3 pb-4 pt-6 text-start">
         <p aria-hidden="true" className="text-[length:var(--text-small)] font-semibold tabular-nums text-muted-foreground">{String(index + 1).padStart(2, "0")}</p>
-        <h3 className="mt-3 text-balance text-[length:var(--text-h3)] font-bold tracking-[-0.02em] text-deep [overflow-wrap:anywhere]">{step.title}</h3>
+        <h3 className="mt-3 text-balance text-[length:var(--text-h3)] font-bold tracking-[-0.02em] text-foreground [overflow-wrap:anywhere]">{step.title}</h3>
         {step.description && (
           <p className="mt-2.5 text-balance text-[length:var(--text-body)] leading-[1.6] text-muted-foreground">{step.description}</p>
         )}
@@ -854,7 +854,7 @@ export default function ProcessFluidSteps({
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:items-end lg:gap-12">
           <div className="min-w-0">
             {tag && (
-              <motion.div {...follow(0)} className="liquid-glass inline-flex items-center rounded-full px-3.5 py-1.5 text-deep">
+              <motion.div {...follow(0)} className="liquid-glass inline-flex items-center rounded-full px-3.5 py-1.5 text-secondary">
                 <p className="text-[length:var(--text-small)] font-semibold">{tag}</p>
               </motion.div>
             )}

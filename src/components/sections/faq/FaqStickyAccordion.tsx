@@ -61,7 +61,7 @@ const FaqStickyAccordion = ({
       <div className="mx-auto grid w-[var(--container)] gap-[clamp(2rem,4vw,3.5rem)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start lg:gap-12">
         <div className="min-w-0 lg:sticky lg:top-28">
           {label && (
-            <motion.div {...rise(0)} className="liquid-glass inline-flex items-center rounded-full px-3.5 py-1.5 text-deep">
+            <motion.div {...rise(0)} className="liquid-glass inline-flex items-center rounded-full px-3.5 py-1.5 text-secondary">
               <p className="whitespace-nowrap text-[length:var(--text-small)] font-semibold">{label}</p>
             </motion.div>
           )}
@@ -128,12 +128,12 @@ const FaqStickyAccordion = ({
                   className="flex w-full items-start gap-4 py-5 text-start"
                 >
                   <p aria-hidden="true" className="w-6 shrink-0 pt-[0.15em] text-[length:var(--text-small)] font-semibold tabular-nums text-muted-foreground">{String(i + 1).padStart(2, "0")}</p>
-                  <p className="min-w-0 flex-1 text-balance text-[length:var(--text-body-lg)] font-semibold leading-[1.4] text-deep [overflow-wrap:anywhere]">{item.question}</p>
+                  <p className="min-w-0 flex-1 text-balance text-[length:var(--text-body-lg)] font-semibold leading-[1.4] text-foreground [overflow-wrap:anywhere]">{item.question}</p>
                   <motion.div
                     aria-hidden="true"
                     animate={{ rotate: isOpen ? 45 : 0 }}
                     transition={{ duration: kit.fast, ease: kit.ease }}
-                    className={`grid size-7 shrink-0 place-items-center rounded-full border transition-colors ${isOpen ? "border-deep bg-secondary text-deep" : "border-border text-foreground"}`}
+                    className={`grid size-7 shrink-0 place-items-center rounded-full border transition-colors ${isOpen ? "border-secondary bg-secondary text-deep" : "border-border text-foreground"}`}
                   >
                     <Plus size={14} />
                   </motion.div>

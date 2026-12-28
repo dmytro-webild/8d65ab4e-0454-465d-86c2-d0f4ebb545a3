@@ -226,7 +226,7 @@ const backgroundOf = (element: HTMLElement) => {
     if (color && color !== "transparent" && color !== "rgba(0, 0, 0, 0)") return color;
     node = node.parentElement;
   }
-  return "#f5f4ef";
+  return "#060b08";
 };
 
 const roundCanvasImage = (image: HTMLImageElement, targetHeight: number) => {
@@ -318,7 +318,7 @@ const LiquidGlassCarousel = ({
       if (!renderer) return undefined;
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.setSize(W, H, false);
-      renderer.setClearColor(toColor(backgroundOf(wrapper), "#f5f4ef"), 1);
+      renderer.setClearColor(toColor(backgroundOf(wrapper), "#060b08"), 1);
       const scene = new THREE.Scene();
       const camera = new THREE.OrthographicCamera(-W / 2, W / 2, H / 2, -H / 2, -100, 100);
       camera.position.z = 10;
@@ -489,7 +489,7 @@ const LiquidGlassCarousel = ({
       lensScene.add(lensQuad);
 
       const applyLook = () => {
-        renderer.setClearColor(toColor(backgroundOf(wrapper), "#f5f4ef"), 1);
+        renderer.setClearColor(toColor(backgroundOf(wrapper), "#060b08"), 1);
         const current = sourceIndex(scroll);
         measurePanel();
         recomputeTotal();
@@ -842,7 +842,7 @@ const LiquidGlassCarousel = ({
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:items-end lg:gap-12">
           <div className="min-w-0">
             {label && (
-              <motion.div {...rise(0)} className="liquid-glass inline-flex items-center rounded-full px-3.5 py-1.5 text-[length:var(--text-small)] font-semibold text-deep">
+              <motion.div {...rise(0)} className="liquid-glass inline-flex items-center rounded-full px-3.5 py-1.5 text-[length:var(--text-small)] font-semibold text-secondary">
                 <p>{label}</p>
               </motion.div>
             )}
@@ -990,7 +990,7 @@ const LiquidGlassCarousel = ({
           type="button"
           ariaLabel={prevLabel}
           onClick={() => handleStep(-1)}
-          className="liquid-glass inline-flex size-12 items-center justify-center rounded-full text-deep transition-colors hover:bg-white"
+          className="liquid-glass inline-flex size-12 items-center justify-center rounded-full text-foreground transition-colors hover:border-secondary/50 hover:text-secondary"
         >
           <svg viewBox="0 0 18 18" fill="none" aria-hidden="true" className="size-4 -scale-x-100 rtl:scale-x-100">
             <path d="M2 9h13M10 4l5 5-5 5" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
@@ -1009,7 +1009,7 @@ const LiquidGlassCarousel = ({
                 onClick={() => handleJump(index)}
                 className={cn(
                   "h-2 rounded-full transition-all duration-300 cursor-pointer",
-                  isActive ? "w-7 bg-deep" : "w-2 bg-deep/25 hover:bg-deep/50",
+                  isActive ? "w-7 bg-secondary" : "w-2 bg-foreground/25 hover:bg-foreground/55",
                 )}
               />
             );
@@ -1020,7 +1020,7 @@ const LiquidGlassCarousel = ({
           type="button"
           ariaLabel={nextLabel}
           onClick={() => handleStep(1)}
-          className="inline-flex size-12 items-center justify-center rounded-full bg-deep text-primary-foreground shadow-[0_8px_24px_-8px_rgba(20,40,32,0.45)] transition-colors hover:bg-deep/90"
+          className="inline-flex size-12 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-[0_8px_24px_-8px_rgba(197,244,164,0.45)] transition-opacity hover:opacity-90"
         >
           <svg viewBox="0 0 18 18" fill="none" aria-hidden="true" className="size-4 rtl:-scale-x-100">
             <path d="M2 9h13M10 4l5 5-5 5" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />

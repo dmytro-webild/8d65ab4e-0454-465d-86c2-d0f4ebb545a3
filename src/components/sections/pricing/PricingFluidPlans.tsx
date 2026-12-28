@@ -114,7 +114,7 @@ export default function PricingFluidPlans({
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:items-end lg:gap-12">
           <div className="min-w-0">
             {label && (
-              <motion.div {...rise(0)} className="liquid-glass inline-flex items-center rounded-full px-3.5 py-1.5 text-[length:var(--text-small)] font-semibold text-deep">
+              <motion.div {...rise(0)} className="liquid-glass inline-flex items-center rounded-full px-3.5 py-1.5 text-[length:var(--text-small)] font-semibold text-secondary">
                 <p>{label}</p>
               </motion.div>
             )}
@@ -263,7 +263,7 @@ export default function PricingFluidPlans({
         {comparison && comparison.rows.length > 0 && (
           <motion.div {...rise(0.1)} className="mt-[clamp(3.5rem,6vw,5.5rem)]">
             <div className="mb-6 flex flex-col gap-2 text-start sm:flex-row sm:items-end sm:justify-between">
-              <h3 className="text-[length:var(--text-h2)] font-bold tracking-[-0.025em] text-deep">{comparison.title}</h3>
+              <h3 className="text-[length:var(--text-h2)] font-bold tracking-[-0.025em] text-foreground">{comparison.title}</h3>
             </div>
             <div className="kit-card overflow-hidden">
               <div className="overflow-x-auto [scrollbar-width:thin]">
@@ -280,7 +280,7 @@ export default function PricingFluidPlans({
                         <th
                           key={col}
                           scope="col"
-                          className={`w-[20%] px-4 py-4 text-center text-[length:var(--text-small)] font-bold tracking-[-0.01em] ${colIndex === featuredColIndex ? "bg-deep/[0.04] text-deep" : "text-foreground"}`}
+                          className={`w-[20%] px-4 py-4 text-center text-[length:var(--text-small)] font-bold tracking-[-0.01em] ${colIndex === featuredColIndex ? "bg-secondary/[0.08] text-secondary" : "text-foreground"}`}
                         >
                           {col}
                         </th>
@@ -304,7 +304,7 @@ export default function PricingFluidPlans({
                           return (
                             <td
                               key={`${row.feature}-${col}`}
-                              className={`px-4 py-4 text-center ${colIndex === featuredColIndex ? "bg-deep/[0.025]" : ""}`}
+                              className={`px-4 py-4 text-center ${colIndex === featuredColIndex ? "bg-secondary/[0.04]" : ""}`}
                             >
                               {included ? (
                                 <span className="inline-grid size-6 place-items-center rounded-full bg-secondary text-deep" aria-label="Included">
@@ -340,7 +340,7 @@ export default function PricingFluidPlans({
                     {closingCta.title}
                   </h3>
                   {closingCta.description && (
-                    <p className="mt-4 max-w-[34rem] text-balance text-[length:var(--text-body-lg)] leading-[1.6] text-primary-foreground/80">
+                    <p className="mt-4 max-w-[34rem] text-balance text-[length:var(--text-body-lg)] leading-[1.6] text-white/80">
                       {closingCta.description}
                     </p>
                   )}
