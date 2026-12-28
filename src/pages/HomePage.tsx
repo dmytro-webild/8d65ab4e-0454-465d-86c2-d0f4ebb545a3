@@ -115,8 +115,8 @@ const HOME_COPY = {
           description:
             "Architectural listing platforms with curated dossiers, interactive filtering, and private viewing inquiries.",
           capabilities: ["Listing Dossiers", "Private Viewings", "Bilingual Search"],
-          image: "photo://modern luxury architectural residential villa exterior warm daylight",
-          alt: "Modern luxury architectural villa exterior in warm daylight",
+          image: "https://img.b2bpic.net/free-photo/relax-area-resort_1150-10728.jpg",
+          alt: "relax area at resort",
         },
         {
           id: "architecture",
@@ -126,8 +126,8 @@ const HOME_COPY = {
           description:
             "Minimal monograph websites that let spatial photography, drawings, and project stories take center stage.",
           capabilities: ["Project Monographs", "Client Briefs", "Press Archives"],
-          image: "photo://minimalist contemporary architectural building facade concrete glass natural light",
-          alt: "Minimalist contemporary architectural building facade in natural light",
+          image: "https://img.b2bpic.net/free-photo/abstract-city-building-shadows_23-2149283218.jpg",
+          alt: "Abstract city building shadows",
         },
         {
           id: "corporate",
@@ -137,8 +137,8 @@ const HOME_COPY = {
           description:
             "Composed corporate websites and client portals designed to project institutional credibility across markets.",
           capabilities: ["Company Portals", "Investor Pages", "Multi-Language"],
-          image: "photo://modern minimalist corporate executive office interior warm wood glass",
-          alt: "Modern minimalist corporate office interior with warm wood and glass",
+          image: "https://img.b2bpic.net/free-photo/empty-office-room_1098-21839.jpg",
+          alt: "Empty office room",
         },
         {
           id: "consulting",
@@ -148,8 +148,8 @@ const HOME_COPY = {
           description:
             "Focused digital homes for advisory practices with structured service explanations and seamless call booking.",
           capabilities: ["Session Booking", "Service Scope", "Lead Intake"],
-          image: "photo://calm minimalist business strategy meeting room architectural table daylight",
-          alt: "Calm minimalist business consulting meeting room in daylight",
+          image: "https://img.b2bpic.net/free-photo/empty-company-meeting-room-with-papers-business-office-workstation-filled-with-important-annual-documents-used-corporate-job-startup-workspace-with-executive-projects_482257-61665.jpg",
+          alt: "Empty company meeting room with papers in business office, workstation filled with important annual documents used for c",
         },
         {
           id: "law",
@@ -159,8 +159,8 @@ const HOME_COPY = {
           description:
             "Quiet, restrained websites structured for practice areas, partner profiles, and confidential client inquiries.",
           capabilities: ["Practice Areas", "Partner Profiles", "Secure Inquiries"],
-          image: "photo://refined modern law firm library interior dark wood warm architectural lighting",
-          alt: "Refined modern law firm library interior with warm lighting",
+          image: "https://img.b2bpic.net/free-photo/front-view-desk-concept-with-copy-space_23-2148459686.jpg",
+          alt: "Front view of desk concept with copy space",
         },
         {
           id: "restaurants",
@@ -181,8 +181,8 @@ const HOME_COPY = {
           description:
             "Warm, tactile storefronts pairing seasonal menus with pickup ordering and effortless product discovery.",
           capabilities: ["Interactive Menu", "Pickup Orders", "Brand Storytelling"],
-          image: "photo://specialty artisan coffee shop pour over latte ceramic cup sunlit minimalist table",
-          alt: "Specialty artisan coffee shop table with ceramic cup in sunlight",
+          image: "https://img.b2bpic.net/free-photo/coffee-maker-machine-table_23-2148937234.jpg",
+          alt: "Coffee maker machine on table",
         },
         {
           id: "retail",
@@ -192,8 +192,8 @@ const HOME_COPY = {
           description:
             "Lookbook-driven online stores with fluid product browsing, variant selection, and smooth bilingual checkout.",
           capabilities: ["Variant Catalog", "Cart & Checkout", "Inventory Ready"],
-          image: "photo://minimalist luxury fashion boutique interior neutral linen garments natural light",
-          alt: "Minimalist luxury fashion boutique interior in soft natural light",
+          image: "https://img.b2bpic.net/free-photo/artist-props-photography-studio_23-2148885628.jpg",
+          alt: "Artist props for photography in studio",
         },
       ] as IndustryGalleryItem[],
     },
@@ -583,8 +583,8 @@ const HOME_COPY = {
           description:
             "منصات معمارية لعرض العقارات مع ملفات تفصيلية وفلاتر ذكية وحجز معاينات خاصة.",
           capabilities: ["ملفات العقارات", "حجز معاينة", "بحث ثنائي اللغة"],
-          image: "photo://modern luxury architectural residential villa exterior warm daylight",
-          alt: "واجهة فيلا معمارية حديثة فاخرة في ضوء النهار الدافئ",
+          image: "https://img.b2bpic.net/free-photo/large-house-with-garden-front_1203-2106.jpg",
+          alt: "Large house with garden in front",
         },
         {
           id: "architecture",
@@ -594,8 +594,8 @@ const HOME_COPY = {
           description:
             "مواقع هادئة تبرز جمال التصوير المعماري والمخططات وقصص المشاريع بوضوح.",
           capabilities: ["ملفات المشاريع", "طلبات العملاء", "أرشيف الأعمال"],
-          image: "photo://minimalist contemporary architectural building facade concrete glass natural light",
-          alt: "واجهة مبنى معماري حديث من الخرسانة والزجاج",
+          image: "https://img.b2bpic.net/free-photo/modern-white-villa-with-sculpture-palm-trees_23-2152016399.jpg",
+          alt: "Modern white villa with sculpture and palm trees",
         },
         {
           id: "corporate",
@@ -605,8 +605,8 @@ const HOME_COPY = {
           description:
             "مواقع وبوابات مؤسسية رصينة تعكس المصداقية والاحترافية في مختلف الأسواق.",
           capabilities: ["بوابات الشركات", "صفحات التعريف", "متعدد اللغات"],
-          image: "photo://modern minimalist corporate executive office interior warm wood glass",
-          alt: "مكتب شركات حديث بتصميم هادئ من الخشب والزجاج",
+          image: "https://img.b2bpic.net/free-photo/modern-kitchen-interior-with-leather-chair-minimalist-dining-area-with-ribbed-cabinet_169016-72047.jpg",
+          alt: "Modern kitchen interior with leather chair minimalist dining area with ribbed cabinet",
         },
         {
           id: "consulting",
@@ -616,8 +616,8 @@ const HOME_COPY = {
           description:
             "منصات رقمية واضحة للمكاتب الاستشارية مع شرح منظم للخدمات وحجز سلس للمكالمات.",
           capabilities: ["حجز الجلسات", "نطاق الخدمات", "استقبال الطلبات"],
-          image: "photo://calm minimalist business strategy meeting room architectural table daylight",
-          alt: "قاعة اجتماعات استشارية هادئة ومضاءة طبيعياً",
+          image: "https://img.b2bpic.net/free-photo/young-entrepreneurs-working-together_23-2148499825.jpg",
+          alt: "Young entrepreneurs working together",
         },
         {
           id: "law",
@@ -627,8 +627,8 @@ const HOME_COPY = {
           description:
             "مواقع متزنة وواضحة تضم مجالات الممارسة وملفات الشركاء وقنوات تواصل سرية.",
           capabilities: ["مجالات الممارسة", "ملفات الشركاء", "استفسارات آمنة"],
-          image: "photo://refined modern law firm library interior dark wood warm architectural lighting",
-          alt: "مكتبة مكتب محاماة حديث بتصميم راقٍ وإضاءة دافئة",
+          image: "https://img.b2bpic.net/free-photo/classic-old-fashioned-library-space-with-elegant-wooden-interiors_482257-125296.jpg",
+          alt: "Classic and old fashioned library space with elegant wooden interiors",
         },
         {
           id: "restaurants",
@@ -649,8 +649,8 @@ const HOME_COPY = {
           description:
             "واجهات دافئة تجمع بين القوائم الموسمية وطلبات الاستلام وتصفح المنتجات بسهولة.",
           capabilities: ["قائمة تفاعلية", "طلبات الاستلام", "قصة العلامة"],
-          image: "photo://specialty artisan coffee shop pour over latte ceramic cup sunlit minimalist table",
-          alt: "مقهى مختص بأكواب سيراميك وإضاءة شمس هادئة",
+          image: "https://img.b2bpic.net/free-photo/coffee-maker-machine-table_23-2148937232.jpg",
+          alt: "Coffee maker machine on table",
         },
         {
           id: "retail",
@@ -660,8 +660,8 @@ const HOME_COPY = {
           description:
             "متاجر إلكترونية أنيقة مع تصفح سلس للمجموعات وخيارات المقاسات وسلة دفع ثنائية اللغة.",
           capabilities: ["كتالوج بالخيارات", "سلة ودفع", "إدارة المخزون"],
-          image: "photo://minimalist luxury fashion boutique interior neutral linen garments natural light",
-          alt: "متجر أزياء فاخر بتصميم بسيط وإضاءة طبيعية",
+          image: "https://img.b2bpic.net/free-photo/close-up-young-woman-buttoning-her-shirt_23-2148161314.jpg",
+          alt: "Close-up of young woman buttoning her shirt",
         },
       ] as IndustryGalleryItem[],
     },
