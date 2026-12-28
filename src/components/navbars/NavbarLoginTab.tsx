@@ -5,7 +5,6 @@ import { AnimatePresence, animate, motion, useMotionValue, useMotionValueEvent, 
 import { Globe } from "lucide-react";
 import { useKitMotion } from "@/components/kit/kitMotion";
 import useMenuDialog from "@/components/kit/useMenuDialog";
-import ButtonMagnetic from "@/components/buttons/ButtonMagnetic";
 
 type NavItem = { name: string; href: string };
 type Button = { text: string; href: string };
@@ -23,19 +22,19 @@ type NavbarLoginTabProps = {
 };
 
 const DEFAULT_ITEMS: NavItem[] = [
-  { name: "Features", href: "#process" },
-  { name: "Use cases", href: "#services" },
-  { name: "Pricing", href: "#pricing" },
-  { name: "Demo", href: "#contact" },
-  { name: "Blog", href: "#faq" },
+  { name: "About", href: "#about" },
+  { name: "Industries", href: "#industries" },
+  { name: "Selected Work", href: "#work" },
+  { name: "Solutions", href: "#services" },
+  { name: "Packages", href: "#pricing" },
+  { name: "FAQ", href: "#faq" },
 ];
 
 export default function NavbarLoginTab({
   brand = "R Business",
   logoSrc,
   navItems = DEFAULT_ITEMS,
-  primaryButton = { text: "Start for free", href: "#pricing" },
-  secondaryButton = { text: "Log in", href: "#" },
+  primaryButton = { text: "Start Project", href: "#contact" },
   menuText = "Menu",
   closeText = "Close",
   languageLabel,
@@ -44,8 +43,8 @@ export default function NavbarLoginTab({
   const reduce = useReducedMotion();
   const { ease, base } = useKitMotion();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
-  const plateRef = useRef<HTMLDivElement>(null);
   const hidden = useRef(false);
   const y = useMotionValue("0%");
   const { scrollY } = useScroll();
@@ -53,61 +52,54 @@ export default function NavbarLoginTab({
 
   useMotionValueEvent(scrollY, "change", (now) => {
     const prev = scrollY.getPrevious() ?? 0;
-    if (plateRef.current) plateRef.current.dataset.solid = now > 40 ? "true" : "false";
-    const hide = now > 160 && now > prev;
+    setScrolled(now > 24);
+    const hide = now > 220 && now > prev;
     if (hide === hidden.current || reduce) return;
     hidden.current = hide;
-    animate(y, hide ? "-120%" : "0%", { duration: base * 0.7, ease });
+    animate(y, hide ? "-120%" : "0%", { duration: base * 0.65, ease });
   });
-
-  const mark = (
-    <svg aria-hidden="true" viewBox="0 0 20 20" className="size-[1.125rem] shrink-0 fill-current">
-      <rect x="1" y="1" width="7.5" height="7.5" rx="1.5" />
-      <rect x="1" y="11.5" width="7.5" height="7.5" rx="1.5" />
-      <rect x="11.5" y="11.5" width="7.5" height="7.5" rx="1.5" />
-    </svg>
-  );
 
   return (
     <>
-      <motion.nav aria-label="Main" style={{ y }} className="fixed inset-x-0 top-0 z-50 px-[var(--gutter)] pt-3">
+      <motion.nav
+        aria-label="Main"
+        style={{ y }}
+        className="fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-300"
+      >
         <div
-          ref={plateRef}
-          data-solid="false"
-          className="liquid-glass mx-auto max-w-[var(--max-w)] rounded-full transition-[background-color,box-shadow] duration-500 data-[solid=true]:shadow-[0_18px_48px_-14px_rgba(0,0,0,0.75),0_1px_0_0_rgba(255,255,255,0.16)_inset,0_0_0_1px_rgba(197,244,164,0.18)]"
+          className={`transition-[background-color,border-color,box-shadow] duration-300 ${
+            scrolled
+              ? "border-b border-border bg-background/90 backdrop-blur-xl"
+              : "border-b border-transparent bg-transparent"
+          }`}
         >
           <motion.div
-            initial={reduce ? false : { opacity: 0, y: -12 }}
+            initial={reduce ? false : { opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: base, ease, delay: 0.12 }}
-            className="flex h-[3.85rem] items-center gap-[clamp(0.75rem,2vw,2rem)] px-4 sm:px-5 lg:px-6"
+            transition={{ duration: base, ease, delay: 0.08 }}
+            className="mx-auto flex h-[4.75rem] w-[var(--container)] items-center justify-between gap-6"
           >
-            <a href="#" aria-label={brand} className="flex shrink-0 items-center gap-2 text-foreground">
+            <a href="#hero" aria-label={brand} className="flex shrink-0 items-center text-foreground">
               {logoSrc ? (
-                <span className="inline-flex items-center rounded-full bg-[#f5f4ef] px-3 py-1.5 shadow-[0_4px_14px_-6px_rgba(0,0,0,0.55)]">
-                  <img
-                    src={logoSrc}
-                    alt={brand}
-                    loading="eager"
-                    decoding="async"
-                    className="h-[1.35rem] w-auto max-w-[8.5rem] object-contain sm:h-[1.5rem]"
-                  />
-                </span>
+                <img
+                  src={logoSrc}
+                  alt={brand}
+                  loading="eager"
+                  decoding="async"
+                  className="h-[1.85rem] w-auto max-w-[10.5rem] object-contain sm:h-[2rem]"
+                />
               ) : (
-                <>
-                  {mark}
-                  <p className="text-[length:var(--text-h3)] font-bold leading-none tracking-[-0.03em]">{brand}</p>
-                </>
+                <span className="text-[length:var(--text-h3)] font-bold tracking-[-0.03em]">{brand}</span>
               )}
             </a>
 
             {navItems.length > 0 && (
-              <ul className="hidden min-w-0 items-center gap-1 lg:mx-auto lg:flex">
+              <ul className="hidden min-w-0 items-center gap-7 lg:flex">
                 {navItems.map((item, i) => (
                   <li key={`${item.href}-${i}`}>
                     <a
                       href={item.href}
-                      className="inline-flex h-9 items-center rounded-full px-3.5 text-[length:var(--text-small)] font-medium text-foreground/80 transition-colors duration-200 hover:bg-secondary/12 hover:text-secondary"
+                      className="text-[length:var(--text-small)] font-medium text-foreground/72 transition-colors duration-200 hover:text-foreground"
                     >
                       {item.name}
                     </a>
@@ -116,38 +108,33 @@ export default function NavbarLoginTab({
               </ul>
             )}
 
-            <div className="ms-auto flex shrink-0 items-center gap-2 lg:ms-0">
+            <div className="flex shrink-0 items-center gap-2.5">
               {languageLabel && onToggleLanguage && (
-                <ButtonMagnetic
+                <button
                   type="button"
                   onClick={onToggleLanguage}
-                  ariaLabel={`Switch language to ${languageLabel}`}
-                  className="inline-flex h-10 items-center gap-1.5 rounded-full border border-border bg-white/[0.06] px-3 text-[length:var(--text-label)] font-semibold text-foreground transition-colors duration-200 hover:border-secondary/45 hover:bg-secondary/15 hover:text-secondary"
+                  aria-label={`Switch language to ${languageLabel}`}
+                  className="inline-flex h-10 items-center gap-1.5 rounded-full border border-border bg-card/80 px-3.5 text-[length:var(--text-label)] font-semibold text-foreground transition-colors duration-200 hover:border-foreground/30 hover:bg-muted"
                 >
                   <Globe size={14} aria-hidden="true" className="text-muted-foreground" />
                   <span>{languageLabel}</span>
-                </ButtonMagnetic>
-              )}
-              {secondaryButton && (
-                <ButtonMagnetic href={secondaryButton.href} className="btn-secondary hidden !min-h-10 !px-4 xl:inline-flex">
-                  <p>{secondaryButton.text}</p>
-                </ButtonMagnetic>
+                </button>
               )}
               {primaryButton && (
-                <ButtonMagnetic href={primaryButton.href} className="btn-primary hidden !min-h-10 !px-4 lg:inline-flex">
-                  <p>{primaryButton.text}</p>
-                </ButtonMagnetic>
+                <a href={primaryButton.href} className="btn-primary hidden !min-h-10 !px-5 lg:inline-flex">
+                  <span>{primaryButton.text}</span>
+                </a>
               )}
-              <ButtonMagnetic
+              <button
                 type="button"
-                ariaExpanded={open}
-                ariaLabel={open ? closeText : menuText}
+                aria-expanded={open}
+                aria-label={open ? closeText : menuText}
                 onClick={() => setOpen((value) => !value)}
-                className="flex size-10 flex-col items-center justify-center gap-[0.3rem] rounded-full border border-border bg-white/[0.06] text-foreground transition-colors hover:bg-secondary/15 hover:text-secondary lg:hidden"
+                className="flex size-10 flex-col items-center justify-center gap-[0.3rem] rounded-full border border-border bg-card/90 text-foreground transition-colors hover:border-foreground/30 lg:hidden"
               >
-                <div aria-hidden="true" className={`h-px w-4 bg-current transition-transform duration-300 ${open ? "translate-y-[0.19rem] rotate-45" : ""}`} />
-                <div aria-hidden="true" className={`h-px w-4 bg-current transition-transform duration-300 ${open ? "-translate-y-[0.19rem] -rotate-45" : ""}`} />
-              </ButtonMagnetic>
+                <span aria-hidden="true" className={`h-px w-4 bg-current transition-transform duration-300 ${open ? "translate-y-[0.19rem] rotate-45" : ""}`} />
+                <span aria-hidden="true" className={`h-px w-4 bg-current transition-transform duration-300 ${open ? "-translate-y-[0.19rem] -rotate-45" : ""}`} />
+              </button>
             </div>
           </motion.div>
         </div>
@@ -164,42 +151,35 @@ export default function NavbarLoginTab({
             initial={reduce ? { opacity: 0 } : { y: "-100%" }}
             animate={reduce ? { opacity: 1 } : { y: "0%" }}
             exit={reduce ? { opacity: 0 } : { y: "-100%" }}
-            transition={{ duration: base, ease }}
-            className="liquid-glass fixed inset-x-0 top-0 z-[45] flex max-h-svh flex-col overflow-y-auto rounded-b-[var(--radius-card)] px-[var(--gutter)] pb-7 pt-[6rem] lg:hidden"
+            transition={{ duration: base * 0.85, ease }}
+            className="fixed inset-x-0 top-0 z-[45] flex max-h-svh flex-col overflow-y-auto border-b border-border bg-background px-[var(--gutter)] pb-8 pt-[6.25rem] lg:hidden"
           >
-            <ul className="flex flex-col">
+            <ul className="flex flex-col divide-y divide-border">
               {navItems.map((item, i) => (
-                <li key={`${i}-${item.href}`} className="overflow-hidden pb-[0.15em] -mb-[0.15em]">
+                <li key={`${i}-${item.href}`}>
                   <motion.a
                     href={item.href}
                     onClick={() => setOpen(false)}
-                    initial={reduce ? false : { y: "110%" }}
-                    animate={{ y: "0%" }}
-                    transition={{ duration: base, ease, delay: 0.12 + i * 0.05 }}
-                    className="block py-2.5 text-start text-[length:var(--text-h2)] font-bold leading-[1.2] text-foreground transition-colors hover:text-secondary [overflow-wrap:anywhere]"
+                    initial={reduce ? false : { opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: base * 0.7, ease, delay: 0.08 + i * 0.04 }}
+                    className="block py-4 text-start text-[length:var(--text-h2)] font-semibold tracking-[-0.02em] text-foreground transition-colors hover:text-muted-foreground"
                   >
                     {item.name}
                   </motion.a>
                 </li>
               ))}
             </ul>
-            {(primaryButton || secondaryButton) && (
+            {primaryButton && (
               <motion.div
-                initial={reduce ? false : { opacity: 0, y: 16 }}
+                initial={reduce ? false : { opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: base, ease, delay: 0.22 + navItems.length * 0.05 }}
-                className="mt-7 grid gap-2.5"
+                transition={{ duration: base * 0.7, ease, delay: 0.25 }}
+                className="mt-7"
               >
-                {primaryButton && (
-                  <ButtonMagnetic href={primaryButton.href} onClick={() => setOpen(false)} className="btn-primary w-full">
-                    <p>{primaryButton.text}</p>
-                  </ButtonMagnetic>
-                )}
-                {secondaryButton && (
-                  <ButtonMagnetic href={secondaryButton.href} onClick={() => setOpen(false)} className="btn-secondary w-full">
-                    <p>{secondaryButton.text}</p>
-                  </ButtonMagnetic>
-                )}
+                <a href={primaryButton.href} onClick={() => setOpen(false)} className="btn-primary w-full">
+                  <span>{primaryButton.text}</span>
+                </a>
               </motion.div>
             )}
           </motion.div>

@@ -1,57 +1,30 @@
-import { useRef } from "react";
-import { motion, useInView, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { clsx, type ClassValue } from "clsx";
-import { twMerge } from "tailwind-merge";
+import { motion, useReducedMotion } from "motion/react";
 import { ArrowRight, ChevronDown, Globe, Mail, Phone } from "lucide-react";
-import FluidPanel from "@/components/kit/FluidPanel";
-import MutedAccentTitle from "@/components/kit/MutedAccentTitle";
-import { useImageReady, useKitMotion } from "@/components/kit/kitMotion";
-import Media from "@/components/kit/Media";
+import { useKitMotion } from "@/components/kit/kitMotion";
 import { useSiteForm } from "@/components/kit/submitForm";
 import { InstagramIcon, WhatsAppIcon } from "@/components/SocialIcons";
-import ButtonMagnetic from "@/components/buttons/ButtonMagnetic";
-
-const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
 const COUNTRY_CODES = [
-  { code: "+968", country: "OM", label: "Oman (+968)" },
-  { code: "+971", country: "AE", label: "UAE (+971)" },
-  { code: "+966", country: "SA", label: "Saudi Arabia (+966)" },
-  { code: "+974", country: "QA", label: "Qatar (+974)" },
-  { code: "+965", country: "KW", label: "Kuwait (+965)" },
-  { code: "+973", country: "BH", label: "Bahrain (+973)" },
-  { code: "+962", country: "JO", label: "Jordan (+962)" },
-  { code: "+961", country: "LB", label: "Lebanon (+961)" },
-  { code: "+20", country: "EG", label: "Egypt (+20)" },
-  { code: "+212", country: "MA", label: "Morocco (+212)" },
-  { code: "+216", country: "TN", label: "Tunisia (+216)" },
-  { code: "+213", country: "DZ", label: "Algeria (+213)" },
-  { code: "+964", country: "IQ", label: "Iraq (+964)" },
-  { code: "+967", country: "YE", label: "Yemen (+967)" },
-  { code: "+970", country: "PS", label: "Palestine (+970)" },
-  { code: "+963", country: "SY", label: "Syria (+963)" },
-  { code: "+249", country: "SD", label: "Sudan (+249)" },
-  { code: "+218", country: "LY", label: "Libya (+218)" },
-  { code: "+44", country: "GB", label: "United Kingdom (+44)" },
-  { code: "+1", country: "US", label: "USA / Canada (+1)" },
-  { code: "+49", country: "DE", label: "Germany (+49)" },
-  { code: "+33", country: "FR", label: "France (+33)" },
-  { code: "+39", country: "IT", label: "Italy (+39)" },
-  { code: "+34", country: "ES", label: "Spain (+34)" },
-  { code: "+31", country: "NL", label: "Netherlands (+31)" },
-  { code: "+41", country: "CH", label: "Switzerland (+41)" },
-  { code: "+46", country: "SE", label: "Sweden (+46)" },
-  { code: "+90", country: "TR", label: "Turkey (+90)" },
-  { code: "+91", country: "IN", label: "India (+91)" },
-  { code: "+92", country: "PK", label: "Pakistan (+92)" },
-  { code: "+60", country: "MY", label: "Malaysia (+60)" },
-  { code: "+65", country: "SG", label: "Singapore (+65)" },
-  { code: "+81", country: "JP", label: "Japan (+81)" },
-  { code: "+82", country: "KR", label: "South Korea (+82)" },
-  { code: "+86", country: "CN", label: "China (+86)" },
-  { code: "+61", country: "AU", label: "Australia (+61)" },
-  { code: "+55", country: "BR", label: "Brazil (+55)" },
-  { code: "+27", country: "ZA", label: "South Africa (+27)" },
+  { code: "+968", country: "OM" },
+  { code: "+971", country: "AE" },
+  { code: "+966", country: "SA" },
+  { code: "+974", country: "QA" },
+  { code: "+965", country: "KW" },
+  { code: "+973", country: "BH" },
+  { code: "+962", country: "JO" },
+  { code: "+961", country: "LB" },
+  { code: "+20", country: "EG" },
+  { code: "+212", country: "MA" },
+  { code: "+44", country: "GB" },
+  { code: "+1", country: "US" },
+  { code: "+49", country: "DE" },
+  { code: "+33", country: "FR" },
+  { code: "+39", country: "IT" },
+  { code: "+34", country: "ES" },
+  { code: "+90", country: "TR" },
+  { code: "+91", country: "IN" },
+  { code: "+65", country: "SG" },
+  { code: "+61", country: "AU" },
 ] as const;
 
 type ContactInfo = {
@@ -70,7 +43,7 @@ type ContactInfo = {
 type ContactFluidFormProps = {
   tag?: string;
   title?: string;
-  mutedTitle?: string;
+  description?: string;
   companyLabel?: string;
   emailLabel?: string;
   whatsappLabel?: string;
@@ -92,143 +65,184 @@ type ContactFluidFormProps = {
   successText?: string;
   sendingText?: string;
   errorText?: string;
-  variant?: "reply" | "calendar" | "status";
-  avatars?: Avatar[];
   note?: string;
   contactInfo?: ContactInfo;
-  calendar?: Calendar;
-  status?: Status;
-  imageSrc?: string;
-  imageAlt?: string;
   ariaLabel?: string;
   className?: string;
 };
 
-type Avatar = { imageSrc?: string; imageAlt?: string; initials?: string };
-type Calendar = { title?: string; days?: { label: string; date: string }[]; activeDay?: number; slots?: string[]; buttonText?: string; href?: string };
-type Status = { online?: string; responseLabel?: string; responseValue?: string; queue?: { title: string; meta: string; done?: boolean }[] };
-
-const px = (id: number) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=160`;
-
-const DEFAULT_AVATARS: Avatar[] = [
-  { imageSrc: px(1181686), imageAlt: "Support teammate portrait", initials: "MV" },
-  { imageSrc: px(2182970), imageAlt: "Support teammate portrait", initials: "MS" },
-  { imageSrc: px(8790862), imageAlt: "Support teammate portrait", initials: "EM" },
-];
-
-const row = { hide: { opacity: 0, y: 8 }, show: { opacity: 1, y: 0 } };
-const pop = { hide: { opacity: 0, scale: 0.8 }, show: { opacity: 1, scale: 1 } };
-
-const ContactFluidForm = ({
-  tag = "Contact",
-  title = "Talk to a real person.",
-  mutedTitle = "a real person.",
+export default function ContactFluidForm({
+  tag = "Start a Project",
+  title = "Let's build something exceptional.",
+  description = "Tell us about your business and goals. We'll respond directly to plan your next step.",
   companyLabel = "Company / Business Name",
-  emailLabel = "Work email",
+  emailLabel = "Business Email",
   whatsappLabel = "WhatsApp Number",
   countryCodeLabel = "Country code",
-  instagramLabel = "Instagram page",
+  instagramLabel = "Instagram Page",
   websiteLabel = "Website URL",
   optionalText = "Optional",
-  messageLabel = "Message",
+  messageLabel = "Project Scope",
   defaultCountryCode = "+968",
   placeholders,
-  submitText = "Send message",
-  successText = "Message sent, thank you",
-  sendingText = "Sending...",
-  errorText = "Not sent, please try again",
-  variant = "reply",
-  avatars = DEFAULT_AVATARS,
-  note = "Replies in under 2 hours",
+  submitText = "Send Inquiry",
+  successText = "Inquiry sent successfully",
+  sendingText = "Sending inquiry...",
+  errorText = "Unable to send, please try again",
+  note,
   contactInfo,
-  calendar = {},
-  status = {},
-  imageSrc,
-  imageAlt,
   ariaLabel,
-  className,
-}: ContactFluidFormProps) => {
-  const mediaRef = useRef<HTMLDivElement>(null);
-  const form = useSiteForm();
-  const reduce = Boolean(useReducedMotion());
-  const mediaInView = useInView(mediaRef, { once: true, margin: "0px 0px -10% 0px" });
-  const mediaReady = useImageReady(mediaRef, mediaInView);
+  className = "",
+}: ContactFluidFormProps) {
+  const reduce = useReducedMotion() ?? false;
   const { ease, base } = useKitMotion();
-  const { scrollYProgress } = useScroll({ target: mediaRef, offset: ["start end", "end start"] });
-  const drift = useTransform(scrollYProgress, [0, 1], ["-4%", "4%"]);
+  const form = useSiteForm();
+
   const rise = (delay: number) => ({
     initial: reduce ? false : { opacity: 0, y: 16 },
     whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true },
+    viewport: { once: true, margin: "0px 0px -8% 0px" },
     transition: { duration: base, ease, delay },
   });
 
   const inputClass =
-    "h-11 w-full rounded-xl border border-border bg-background/70 px-3.5 text-start text-[length:var(--text-body)] text-foreground placeholder:text-muted-foreground/70 focus:border-secondary/60 focus:bg-muted/70 focus:outline-none";
-
-  const requiredMark = (
-    <span className="ms-1 text-secondary" aria-hidden="true">
-      *
-    </span>
-  );
-
-  const optionalBadge = (
-    <span className="ms-1.5 text-[length:var(--text-label)] font-normal text-muted-foreground/70">
-      ({optionalText})
-    </span>
-  );
+    "h-12 w-full rounded-xl border border-border bg-card px-4 text-start text-[length:var(--text-body)] text-foreground placeholder:text-muted-foreground/70 transition-colors focus:border-foreground focus:outline-none";
 
   return (
-    <section aria-label={ariaLabel ?? title} className={cn("relative py-[var(--section-space)] text-foreground", className)}>
+    <section
+      aria-label={ariaLabel ?? title}
+      className={`relative bg-background py-[var(--section-space)] text-foreground ${className}`}
+    >
       <div className="mx-auto w-[var(--container)]">
-        {tag && (
-          <motion.div {...rise(0)} className="liquid-glass inline-flex items-center rounded-full px-3.5 py-1.5 text-secondary">
-            <p className="text-[length:var(--text-small)] font-semibold">{tag}</p>
-          </motion.div>
-        )}
-        <MutedAccentTitle text={title} muted={mutedTitle} as="h2" className="mt-5 max-w-[18ch] text-[length:var(--text-h1)] [overflow-wrap:anywhere]" />
-        <div className="mt-[clamp(2rem,4vw,3.5rem)] grid gap-[var(--gap)] lg:grid-cols-2">
-          <motion.form {...rise(0.1)} onSubmit={form.onSubmit} className="kit-card flex flex-col gap-5 p-6 sm:p-7">
+        <div className="grid gap-[clamp(3rem,6vw,5.5rem)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start">
+          {/* Left column: editorial intro & direct contact links */}
+          <div className="min-w-0 text-start">
+            <motion.p {...rise(0)} className="eyebrow text-muted-foreground">
+              {tag}
+            </motion.p>
+            <motion.h2
+              {...rise(0.06)}
+              className="mt-4 max-w-[16ch] text-[length:var(--text-h1)] font-semibold leading-[1.1] tracking-[-0.03em] text-foreground rtl:leading-[1.26] rtl:tracking-normal"
+            >
+              {title}
+            </motion.h2>
+            <motion.p
+              {...rise(0.12)}
+              className="mt-5 max-w-[38ch] text-balance text-[length:var(--text-body-lg)] leading-[1.65] text-muted-foreground"
+            >
+              {description}
+            </motion.p>
+
+            {contactInfo && (
+              <motion.div {...rise(0.18)} className="mt-10 space-y-5 border-t border-border pt-8">
+                {contactInfo.email && contactInfo.emailHref && (
+                  <a
+                    href={contactInfo.emailHref}
+                    className="group flex items-center gap-3.5 text-foreground transition-colors hover:text-muted-foreground"
+                  >
+                    <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-border bg-card">
+                      <Mail size={16} aria-hidden="true" />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-[12px] font-medium text-muted-foreground">{contactInfo.emailLabel}</p>
+                      <p dir="ltr" className="text-[length:var(--text-body)] font-semibold">{contactInfo.email}</p>
+                    </div>
+                  </a>
+                )}
+
+                {contactInfo.phone && contactInfo.phoneHref && (
+                  <a
+                    href={contactInfo.phoneHref}
+                    className="group flex items-center gap-3.5 text-foreground transition-colors hover:text-muted-foreground"
+                  >
+                    <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-border bg-card">
+                      <Phone size={16} aria-hidden="true" />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-[12px] font-medium text-muted-foreground">{contactInfo.phoneLabel}</p>
+                      <p dir="ltr" className="text-[length:var(--text-body)] font-semibold tabular-nums">{contactInfo.phone}</p>
+                    </div>
+                  </a>
+                )}
+
+                <div className="flex flex-wrap gap-2.5 pt-2">
+                  {contactInfo.whatsappHref && (
+                    <a
+                      href={contactInfo.whatsappHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex h-10 items-center gap-2 rounded-full border border-border bg-card px-4 text-[length:var(--text-small)] font-semibold text-foreground transition-colors hover:border-foreground/35 hover:bg-muted"
+                    >
+                      <WhatsAppIcon size={15} />
+                      <span>{contactInfo.whatsappLabel}</span>
+                    </a>
+                  )}
+                  {contactInfo.instagramHref && (
+                    <a
+                      href={contactInfo.instagramHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex h-10 items-center gap-2 rounded-full border border-border bg-card px-4 text-[length:var(--text-small)] font-semibold text-foreground transition-colors hover:border-foreground/35 hover:bg-muted"
+                    >
+                      <InstagramIcon size={15} />
+                      <span>{contactInfo.instagramLabel}</span>
+                    </a>
+                  )}
+                </div>
+
+                {note && (
+                  <p className="pt-1 text-[length:var(--text-small)] text-muted-foreground">
+                    {note}
+                  </p>
+                )}
+              </motion.div>
+            )}
+          </div>
+
+          {/* Right column: minimal editorial form */}
+          <motion.form
+            {...rise(0.1)}
+            onSubmit={form.onSubmit}
+            className="flex flex-col gap-5 rounded-[var(--radius-card)] border border-border bg-card p-[clamp(1.75rem,3.5vw,2.75rem)]"
+          >
             {form.honeypot}
             <div className="grid gap-5 sm:grid-cols-2">
-              <label className="flex flex-col gap-2 text-start text-[length:var(--text-small)] font-medium text-muted-foreground">
+              <label className="flex flex-col gap-2 text-start text-[length:var(--text-small)] font-medium text-foreground">
                 <span>
-                  {companyLabel}
-                  {requiredMark}
+                  {companyLabel} <span className="text-muted-foreground">*</span>
                 </span>
                 <input
                   type="text"
                   name="company"
                   required
                   aria-required="true"
-                  autoComplete="organization"
-                  placeholder={placeholders?.company ?? "Your company or business name"}
+                  placeholder={placeholders?.company}
                   className={inputClass}
                 />
               </label>
-              <label className="flex flex-col gap-2 text-start text-[length:var(--text-small)] font-medium text-muted-foreground">
+
+              <label className="flex flex-col gap-2 text-start text-[length:var(--text-small)] font-medium text-foreground">
                 <span>
-                  {emailLabel}
-                  {requiredMark}
+                  {emailLabel} <span className="text-muted-foreground">*</span>
                 </span>
                 <input
                   type="email"
                   name="email"
                   required
                   aria-required="true"
-                  autoComplete="email"
+                  dir="ltr"
                   placeholder={placeholders?.email ?? "you@email.com"}
                   className={inputClass}
                 />
               </label>
             </div>
-            <div className="flex flex-col gap-2 text-start text-[length:var(--text-small)] font-medium text-muted-foreground">
+
+            <div className="flex flex-col gap-2 text-start text-[length:var(--text-small)] font-medium text-foreground">
               <label htmlFor="contact-whatsapp-number">
-                {whatsappLabel}
-                {requiredMark}
+                {whatsappLabel} <span className="text-muted-foreground">*</span>
               </label>
               <div className="flex gap-2.5" dir="ltr">
-                <div className="relative w-[8.5rem] shrink-0 sm:w-[9.5rem]">
+                <div className="relative w-[8.25rem] shrink-0">
                   <select
                     id="contact-whatsapp-code"
                     name="countryCode"
@@ -236,10 +250,10 @@ const ContactFluidForm = ({
                     aria-required="true"
                     aria-label={countryCodeLabel}
                     defaultValue={defaultCountryCode}
-                    className="h-11 w-full appearance-none rounded-xl border border-border bg-background/70 ps-3 pe-8 text-[length:var(--text-small)] font-medium text-foreground tabular-nums focus:border-secondary/60 focus:bg-muted/70 focus:outline-none"
+                    className="h-12 w-full appearance-none rounded-xl border border-border bg-card ps-3.5 pe-8 text-[length:var(--text-small)] font-medium text-foreground tabular-nums focus:border-foreground focus:outline-none"
                   >
                     {COUNTRY_CODES.map((entry) => (
-                      <option key={`${entry.country}-${entry.code}`} value={entry.code} className="bg-popover text-foreground">
+                      <option key={`${entry.country}-${entry.code}`} value={entry.code}>
                         {entry.country} {entry.code}
                       </option>
                     ))}
@@ -247,7 +261,7 @@ const ContactFluidForm = ({
                   <ChevronDown
                     size={14}
                     aria-hidden="true"
-                    className="pointer-events-none absolute end-2.5 top-1/2 -translate-y-1/2 text-muted-foreground"
+                    className="pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 text-muted-foreground"
                   />
                 </div>
                 <input
@@ -258,41 +272,43 @@ const ContactFluidForm = ({
                   aria-required="true"
                   autoComplete="tel-national"
                   inputMode="tel"
-                  placeholder={placeholders?.whatsapp ?? "Phone number"}
-                  className={cn(inputClass, "min-w-0 flex-1 text-left tabular-nums")}
+                  placeholder={placeholders?.whatsapp}
+                  className={`${inputClass} min-w-0 flex-1 text-left tabular-nums`}
                 />
               </div>
             </div>
+
             <div className="grid gap-5 sm:grid-cols-2">
-              <label className="flex flex-col gap-2 text-start text-[length:var(--text-small)] font-medium text-muted-foreground">
+              <label className="flex flex-col gap-2 text-start text-[length:var(--text-small)] font-medium text-foreground">
                 <span>
-                  {instagramLabel}
-                  {optionalBadge}
+                  {instagramLabel}{" "}
+                  <span className="text-xs font-normal text-muted-foreground">({optionalText})</span>
                 </span>
                 <div className="relative" dir="ltr">
                   <InstagramIcon
                     size={15}
-                    className="pointer-events-none absolute start-3.5 top-1/2 -translate-y-1/2 text-muted-foreground/70"
+                    className="pointer-events-none absolute start-3.5 top-1/2 -translate-y-1/2 text-muted-foreground"
                   />
                   <input
                     type="text"
                     name="instagram"
                     dir="ltr"
                     placeholder={placeholders?.instagram ?? "@yourbrand"}
-                    className={cn(inputClass, "ps-10 text-left")}
+                    className={`${inputClass} ps-10 text-left`}
                   />
                 </div>
               </label>
-              <label className="flex flex-col gap-2 text-start text-[length:var(--text-small)] font-medium text-muted-foreground">
+
+              <label className="flex flex-col gap-2 text-start text-[length:var(--text-small)] font-medium text-foreground">
                 <span>
-                  {websiteLabel}
-                  {optionalBadge}
+                  {websiteLabel}{" "}
+                  <span className="text-xs font-normal text-muted-foreground">({optionalText})</span>
                 </span>
                 <div className="relative" dir="ltr">
                   <Globe
                     size={15}
                     aria-hidden="true"
-                    className="pointer-events-none absolute start-3.5 top-1/2 -translate-y-1/2 text-muted-foreground/70"
+                    className="pointer-events-none absolute start-3.5 top-1/2 -translate-y-1/2 text-muted-foreground"
                   />
                   <input
                     type="url"
@@ -300,226 +316,38 @@ const ContactFluidForm = ({
                     dir="ltr"
                     autoComplete="url"
                     placeholder={placeholders?.website ?? "https://yourwebsite.com"}
-                    className={cn(inputClass, "ps-10 text-left")}
+                    className={`${inputClass} ps-10 text-left`}
                   />
                 </div>
               </label>
             </div>
-            <label className="flex flex-1 flex-col gap-2 text-start text-[length:var(--text-small)] font-medium text-muted-foreground">
+
+            <label className="flex flex-col gap-2 text-start text-[length:var(--text-small)] font-medium text-foreground">
               <span>
-                {messageLabel}
-                {requiredMark}
+                {messageLabel} <span className="text-muted-foreground">*</span>
               </span>
               <textarea
                 name="message"
                 rows={4}
                 required
                 aria-required="true"
-                placeholder={placeholders?.message ?? "Tell us a little about your project"}
-                className="min-h-28 w-full flex-1 resize-none rounded-xl border border-border bg-background/70 px-3.5 py-3 text-start text-[length:var(--text-body)] text-foreground placeholder:text-muted-foreground/70 focus:border-secondary/60 focus:bg-muted/70 focus:outline-none"
+                placeholder={placeholders?.message}
+                className="min-h-32 w-full resize-none rounded-xl border border-border bg-card px-4 py-3 text-start text-[length:var(--text-body)] text-foreground placeholder:text-muted-foreground/70 transition-colors focus:border-foreground focus:outline-none"
               />
             </label>
-            <ButtonMagnetic type="submit" disabled={form.sent || form.sending} ariaLive="polite" className="btn-primary w-full">
-              {form.sent ? successText : form.sending ? sendingText : form.failed ? errorText : submitText}
-              <ArrowRight size={14} aria-hidden="true" className="rtl:rotate-180" />
-            </ButtonMagnetic>
-          </motion.form>
-          <motion.div
-            ref={mediaRef}
-            initial={reduce ? false : "hide"}
-            animate={reduce || (mediaInView && mediaReady) ? "show" : "hide"}
-            className="min-w-0"
-          >
-            <motion.div
-              variants={{ hide: { clipPath: "inset(48% 0% 48% 0% round 14px)" }, show: { clipPath: "inset(0% 0% 0% 0% round 14px)" } }}
-              transition={{ duration: 0.9, ease }}
-              className={cn(
-                "relative overflow-hidden rounded-[var(--radius-image)] lg:aspect-auto lg:h-full",
-                contactInfo && variant === "reply" ? "min-h-[24rem]" : "aspect-[4/3] min-h-[17rem]",
-              )}
+
+            <button
+              type="submit"
+              disabled={form.sent || form.sending}
+              aria-live="polite"
+              className="btn-primary mt-1 w-full disabled:opacity-70"
             >
-              <motion.div style={reduce ? undefined : { y: drift }} className="absolute inset-x-0 -inset-y-[6%] will-change-transform">
-                <FluidPanel seed={120} imageSrc={imageSrc} imageAlt={imageAlt} className="h-full w-full" />
-              </motion.div>
-              <div className="absolute inset-0 flex items-center justify-center p-4 sm:p-6">
-                <motion.div
-                  variants={{ hide: { opacity: 0, y: 24, scale: 0.96 }, show: { opacity: 1, y: 0, scale: 1, transition: { duration: base, ease, delay: 0.2, delayChildren: 0.3, staggerChildren: 0.06 } } }}
-                  className={cn(
-                    "liquid-glass-dark text-white",
-                    variant === "reply" && !contactInfo
-                      ? "flex w-max max-w-full items-center gap-3.5 rounded-full p-3 pe-5"
-                      : variant === "reply" && contactInfo
-                        ? "flex w-full max-w-[23rem] flex-col gap-5 rounded-[var(--radius-card)] p-5 sm:p-6"
-                        : "flex w-full max-w-[21rem] flex-col gap-3 rounded-[var(--radius)] p-3",
-                  )}
-                >
-                  {variant === "reply" && (
-                    <>
-                      <div className="flex flex-wrap items-center gap-3">
-                        {avatars.length > 0 && (
-                          <div className="flex shrink-0">
-                            {avatars.map((avatar, index) => (
-                              <motion.div
-                                key={index}
-                                variants={pop}
-                                className="-ms-2 flex size-9 items-center justify-center overflow-hidden rounded-full border-2 border-deep bg-white text-deep first:ms-0"
-                              >
-                                {avatar.imageSrc ? (
-                                  <Media src={avatar.imageSrc} alt={avatar.imageAlt ?? ""} loading="lazy" decoding="async" className="size-full object-cover saturate-[0.9]" />
-                                ) : (
-                                  <p className="text-[length:var(--text-label)] font-semibold leading-none">{avatar.initials}</p>
-                                )}
-                              </motion.div>
-                            ))}
-                          </div>
-                        )}
-                        {note && (
-                          <motion.div variants={row} className="flex items-center gap-2 whitespace-nowrap text-[length:var(--text-small)] font-medium leading-[1.3]">
-                            <span className="size-2 shrink-0 rounded-full bg-secondary" aria-hidden="true" />
-                            <p>{note}</p>
-                          </motion.div>
-                        )}
-                      </div>
-
-                      {contactInfo && (
-                        <>
-                          <div aria-hidden="true" className="h-px w-full bg-white/12" />
-                          <div className="flex flex-col gap-2.5">
-                            {contactInfo.phone && contactInfo.phoneHref && (
-                              <motion.a
-                                variants={row}
-                                href={contactInfo.phoneHref}
-                                className="group flex items-center gap-3.5 rounded-xl border border-white/12 bg-white/[0.06] px-4 py-3 text-start transition-colors hover:border-secondary/60 hover:bg-white/[0.12]"
-                              >
-                                <span className="grid size-9 shrink-0 place-items-center rounded-full bg-secondary text-deep transition-transform group-hover:scale-105">
-                                  <Phone size={15} aria-hidden="true" />
-                                </span>
-                                <span className="min-w-0 flex-1">
-                                  {contactInfo.phoneLabel && (
-                                    <span className="block text-[length:var(--text-label)] text-white/70">{contactInfo.phoneLabel}</span>
-                                  )}
-                                  <span dir="ltr" className="block text-[length:var(--text-body)] font-semibold leading-[1.3] text-white tabular-nums">
-                                    {contactInfo.phone}
-                                  </span>
-                                </span>
-                              </motion.a>
-                            )}
-                            {contactInfo.email && contactInfo.emailHref && (
-                              <motion.a
-                                variants={row}
-                                href={contactInfo.emailHref}
-                                className="group flex items-center gap-3.5 rounded-xl border border-white/12 bg-white/[0.06] px-4 py-3 text-start transition-colors hover:border-secondary/60 hover:bg-white/[0.12]"
-                              >
-                                <span className="grid size-9 shrink-0 place-items-center rounded-full bg-secondary text-deep transition-transform group-hover:scale-105">
-                                  <Mail size={15} aria-hidden="true" />
-                                </span>
-                                <span className="min-w-0 flex-1">
-                                  {contactInfo.emailLabel && (
-                                    <span className="block text-[length:var(--text-label)] text-white/70">{contactInfo.emailLabel}</span>
-                                  )}
-                                  <span dir="ltr" className="block text-[length:var(--text-small)] font-semibold leading-[1.35] text-white [overflow-wrap:anywhere]">
-                                    {contactInfo.email}
-                                  </span>
-                                </span>
-                              </motion.a>
-                            )}
-                          </div>
-
-                          {(contactInfo.whatsappHref || contactInfo.instagramHref) && (
-                            <motion.div variants={row} className="flex flex-wrap items-center gap-2.5">
-                              {contactInfo.whatsappHref && (
-                                <ButtonMagnetic
-                                  href={contactInfo.whatsappHref}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  ariaLabel={contactInfo.whatsappLabel ?? "WhatsApp"}
-                                  className="inline-flex min-h-10 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-secondary px-4 text-[length:var(--text-small)] font-semibold text-deep transition-opacity hover:opacity-90"
-                                >
-                                  <WhatsAppIcon size={16} className="shrink-0" />
-                                  <span>{contactInfo.whatsappLabel ?? "WhatsApp"}</span>
-                                </ButtonMagnetic>
-                              )}
-                              {contactInfo.instagramHref && (
-                                <ButtonMagnetic
-                                  href={contactInfo.instagramHref}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  ariaLabel={contactInfo.instagramLabel ?? "Instagram"}
-                                  className="inline-flex min-h-10 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-white/25 bg-white/[0.08] px-4 text-[length:var(--text-small)] font-semibold text-white transition-colors hover:border-secondary/60 hover:text-secondary"
-                                >
-                                  <InstagramIcon size={16} className="shrink-0" />
-                                  <span>{contactInfo.instagramLabel ?? "Instagram"}</span>
-                                </ButtonMagnetic>
-                              )}
-                            </motion.div>
-                          )}
-                        </>
-                      )}
-                    </>
-                  )}
-                  {variant === "calendar" && (
-                    <>
-                      {calendar.title && <motion.p variants={row} className="text-[length:var(--text-small)] font-medium leading-[1.3]">{calendar.title}</motion.p>}
-                      {calendar.days && calendar.days.length > 0 && (
-                        <motion.div variants={row} className="grid auto-cols-fr grid-flow-col gap-1 border-y border-white/10 py-2">
-                          {calendar.days.map((day, index) => (
-                            <div key={index} className={cn("flex flex-col items-center gap-1 rounded-lg py-1.5", index === calendar.activeDay ? "bg-white text-black" : "text-white/70")}>
-                              <p className="text-[length:var(--text-label)] leading-none">{day.label}</p>
-                              <p className="text-[length:var(--text-small)] font-medium leading-none tabular-nums">{day.date}</p>
-                            </div>
-                          ))}
-                        </motion.div>
-                      )}
-                      {calendar.slots && calendar.slots.length > 0 && (
-                        <div className="flex flex-wrap gap-2">
-                          {calendar.slots.map((slot, index) => (
-                            <motion.p key={index} variants={pop} className={cn("whitespace-nowrap rounded-full px-2.5 py-1 text-[length:var(--text-label)] leading-none tabular-nums", index === 0 ? "bg-white text-black" : "border border-white/30 text-white")}>
-                              {slot}
-                            </motion.p>
-                          ))}
-                        </div>
-                      )}
-                      {calendar.buttonText && (
-                        <motion.a variants={row} href={calendar.href ?? "#"} className="flex h-9 items-center justify-center whitespace-nowrap rounded-lg bg-white px-3 text-[length:var(--text-small)] font-medium text-black">
-                          {calendar.buttonText}
-                        </motion.a>
-                      )}
-                    </>
-                  )}
-                  {variant === "status" && (
-                    <>
-                      {status.online && (
-                        <motion.div variants={row} className="flex items-center gap-2">
-                          <div aria-hidden="true" className="size-2 shrink-0 rounded-full bg-emerald-400" />
-                          <p className="text-[length:var(--text-small)] font-medium leading-[1.3]">{status.online}</p>
-                        </motion.div>
-                      )}
-                      {status.responseValue && (
-                        <motion.div variants={row} className="flex items-baseline justify-between gap-4 border-t border-white/10 pt-3">
-                          <p className="text-[length:var(--text-small)] text-white/70">{status.responseLabel}</p>
-                          <p className="whitespace-nowrap text-[length:var(--text-h3)] font-medium leading-none tabular-nums">{status.responseValue}</p>
-                        </motion.div>
-                      )}
-                      {status.queue && status.queue.length > 0 && (
-                        <div className="flex flex-col">
-                          {status.queue.map((item, index) => (
-                            <motion.div key={index} variants={row} className="flex items-center justify-between gap-3 border-t border-white/10 py-2">
-                              <p className="min-w-0 text-[length:var(--text-small)] leading-[1.3] [overflow-wrap:anywhere]">{item.title}</p>
-                              <p className={cn("shrink-0 whitespace-nowrap rounded-full px-2 py-0.5 text-[length:var(--text-label)]", item.done ? "bg-white text-black" : "border border-white/30 text-white")}>{item.meta}</p>
-                            </motion.div>
-                          ))}
-                        </div>
-                      )}
-                    </>
-                  )}
-                </motion.div>
-              </div>
-            </motion.div>
-          </motion.div>
+              <span>{form.sent ? successText : form.sending ? sendingText : form.failed ? errorText : submitText}</span>
+              <ArrowRight size={15} aria-hidden="true" className="rtl:rotate-180" />
+            </button>
+          </motion.form>
         </div>
       </div>
     </section>
   );
-};
-
-export default ContactFluidForm;
+}
