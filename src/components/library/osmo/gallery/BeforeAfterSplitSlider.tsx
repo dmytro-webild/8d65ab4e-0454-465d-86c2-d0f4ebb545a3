@@ -20,6 +20,10 @@ export interface BeforeAfterSplitSliderProps {
   afterContent?: ReactNode;
   beforeLabel?: string;
   afterLabel?: string;
+  beforeLabelClassName?: string;
+  afterLabelClassName?: string;
+  handleBarClassName?: string;
+  handleKnobClassName?: string;
   initial?: number;
   ariaLabel?: string;
   className?: string;
@@ -34,6 +38,10 @@ const BeforeAfterSplitSlider = ({
   afterContent,
   beforeLabel,
   afterLabel,
+  beforeLabelClassName,
+  afterLabelClassName,
+  handleBarClassName,
+  handleKnobClassName,
   initial = 50,
   ariaLabel = "Compare before and after",
   className,
@@ -119,8 +127,13 @@ const BeforeAfterSplitSlider = ({
           />
         )}
         {beforeLabel && (
-          <div className="pointer-events-none absolute left-4 top-4 z-[1] rounded-full border border-border bg-background/90 px-3 py-1 backdrop-blur-md">
-            <p className="text-[length:var(--text-label)] font-medium leading-none text-foreground">
+          <div
+            className={cn(
+              "pointer-events-none absolute left-4 top-4 z-[1] rounded-full border border-border bg-background/90 px-3 py-1 backdrop-blur-md transition-colors duration-300",
+              beforeLabelClassName,
+            )}
+          >
+            <p className="text-[length:var(--text-label)] font-medium leading-none">
               {beforeLabel}
             </p>
           </div>
@@ -142,8 +155,13 @@ const BeforeAfterSplitSlider = ({
           />
         )}
         {afterLabel && (
-          <div className="pointer-events-none absolute right-4 top-4 z-[1] rounded-full border border-white/20 bg-deep/90 px-3 py-1 backdrop-blur-md">
-            <p className="text-[length:var(--text-label)] font-medium leading-none text-secondary">
+          <div
+            className={cn(
+              "pointer-events-none absolute right-4 top-4 z-[1] rounded-full border border-white/20 bg-deep/90 px-3 py-1 text-secondary backdrop-blur-md transition-colors duration-300",
+              afterLabelClassName,
+            )}
+          >
+            <p className="text-[length:var(--text-label)] font-medium leading-none">
               {afterLabel}
             </p>
           </div>
@@ -158,9 +176,17 @@ const BeforeAfterSplitSlider = ({
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={initial}
-        className="group absolute bottom-0 left-0 top-0 z-[3] -ml-[2px] flex h-full w-[4px] cursor-ew-resize touch-none items-center justify-center bg-foreground shadow-[0_0_0_1px_color-mix(in_srgb,var(--background)_70%,transparent)] focus-visible:outline-none"
+        className={cn(
+          "group absolute bottom-0 left-0 top-0 z-[3] -ml-[2px] flex h-full w-[4px] cursor-ew-resize touch-none items-center justify-center bg-foreground shadow-[0_0_0_1px_color-mix(in_srgb,var(--background)_70%,transparent)] transition-colors duration-300 focus-visible:outline-none",
+          handleBarClassName,
+        )}
       >
-        <div className="relative flex size-11 flex-none items-center justify-center rounded-full border border-border bg-background text-foreground shadow-[0_6px_24px_rgba(20,40,32,0.18)] transition-transform duration-300 group-hover:scale-105 group-focus-visible:ring-2 group-focus-visible:ring-secondary">
+        <div
+          className={cn(
+            "relative flex size-11 flex-none items-center justify-center rounded-full border border-border bg-background text-foreground shadow-[0_6px_24px_rgba(20,40,32,0.18)] transition-all duration-300 group-hover:scale-105 group-focus-visible:ring-2 group-focus-visible:ring-secondary",
+            handleKnobClassName,
+          )}
+        >
           <div
             aria-hidden="true"
             className="absolute left-1/2 top-1/2 z-[1] size-full -translate-x-1/2 -translate-y-1/2 rounded-full border border-background/80 opacity-100 transition-all duration-[400ms] ease-[cubic-bezier(0.35,1,0.6,1)] group-hover:size-[132%] group-hover:opacity-60"
