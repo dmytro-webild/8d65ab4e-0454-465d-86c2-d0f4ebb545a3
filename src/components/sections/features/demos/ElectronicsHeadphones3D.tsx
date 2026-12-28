@@ -13,7 +13,7 @@ type ElectronicsHeadphones3DProps = {
   className?: string;
 };
 
-const FALLBACK_IMAGE = "photo://matte black luxury over ear wireless headphones on dark studio pedestal";
+const FALLBACK_IMAGE = "https://img.b2bpic.net/free-photo/still-life-wireless-cyberpunk-headphones_23-2151072204.jpg";
 
 function finishToRgb9(finish: FinishOption): number[] {
   const s = new THREE.Color(finish.shellHex);
