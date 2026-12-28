@@ -258,6 +258,8 @@ const ContactFluidForm = ({
                               {contactInfo.instagramHref && (
                                 <ButtonMagnetic
                                   href={contactInfo.instagramHref}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
                                   ariaLabel={contactInfo.instagramLabel ?? "Instagram"}
                                   className="inline-flex min-h-10 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-white/25 bg-white/[0.08] px-4 text-[length:var(--text-small)] font-semibold text-white transition-colors hover:border-secondary/60 hover:text-secondary"
                                 >
