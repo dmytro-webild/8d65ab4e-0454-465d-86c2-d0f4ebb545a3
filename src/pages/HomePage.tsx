@@ -660,8 +660,8 @@ const HOME_COPY = {
         title: "Need help?",
         description: "Speak directly with our studio.",
         button: { text: "Contact Support", href: "#contact" },
-        imageSrc: "https://img.b2bpic.net/free-photo/smiley-woman-office-holding-tablet_23-2148356266.jpg?_wi=1",
-        imageAlt: "Smiley woman at office holding tablet",
+        imageSrc: "photo://modern meeting room",
+        imageAlt: "Modern meeting room",
       },
     },
     contact: {
@@ -969,8 +969,8 @@ const HOME_COPY = {
         title: "تحتاج مساعدة؟",
         description: "تحدث مباشرة مع فريقنا.",
         button: { text: "تواصل مع الدعم", href: "#contact" },
-        imageSrc: "https://img.b2bpic.net/free-photo/smiley-woman-office-holding-tablet_23-2148356266.jpg?_wi=2",
-        imageAlt: "خبيرة استوديو تحمل جهازاً لوحياً",
+        imageSrc: "photo://modern meeting room",
+        imageAlt: "غرفة اجتماعات حديثة",
       },
     },
     contact: {
