@@ -1,10 +1,299 @@
 import HeroFluidDashboard from "@/components/sections/hero/HeroFluidDashboard";
 import IntegrationsTileGrid from "@/components/sections/features/IntegrationsTileGrid";
+import LaptopScroll, { type LaptopDashboardData } from "@/components/showcase/LaptopScroll";
 import FeaturesFluidUseCases from "@/components/sections/features/FeaturesFluidUseCases";
+import ServicesBeforeAfterSection, { type ServiceComparisonItem } from "@/components/sections/features/ServicesBeforeAfterSection";
 import PricingFluidPlans from "@/components/sections/pricing/PricingFluidPlans";
 import ProcessFluidSteps from "@/components/sections/features/ProcessFluidSteps";
 import FaqStickyAccordion from "@/components/sections/faq/FaqStickyAccordion";
 import ContactFluidForm from "@/components/sections/contact/ContactFluidForm";
+
+const STUDIO_DASHBOARD: LaptopDashboardData = {
+  appName: "R Business",
+  menuLabel: "Menu",
+  navItems: [
+    {
+      label: "Overview",
+      icon: "overview"
+    },
+    {
+      label: "Projects",
+      icon: "folder"
+    },
+    {
+      label: "Solutions",
+      icon: "globe"
+    },
+    {
+      label: "Analytics",
+      icon: "chart"
+    },
+    {
+      label: "Clients",
+      icon: "users"
+    }
+  ],
+  activeIndex: 0,
+  generalLabel: "Support",
+  generalItems: [
+    {
+      label: "Settings",
+      icon: "settings"
+    },
+    {
+      label: "Help Center",
+      icon: "help"
+    }
+  ],
+  pageTitle: "Studio Hub",
+  greeting: "Welcome to R Business",
+  subline: "Active client portals and live web deployment metrics.",
+  stats: [
+    {
+      label: "Live Projects",
+      value: "48 Active",
+      delta: "+12%",
+      points: [
+        4,
+        6,
+        5,
+        8,
+        9,
+        11,
+        14
+      ]
+    },
+    {
+      label: "System Uptime",
+      value: "99.9%",
+      delta: "+0.2%",
+      points: [
+        9,
+        9,
+        10,
+        10,
+        10,
+        10
+      ]
+    }
+  ],
+  chart: {
+    title: "Deployment Rate",
+    legend: [
+      "Launches",
+      "Target"
+    ],
+    bars: [
+      {
+        label: "Q1",
+        value: 14,
+        target: 15
+      },
+      {
+        label: "Q2",
+        value: 18,
+        target: 20
+      },
+      {
+        label: "Q3",
+        value: 22,
+        target: 20
+      },
+      {
+        label: "Q4",
+        value: 25,
+        target: 25
+      }
+    ]
+  },
+  table: {
+    title: "Recent Work",
+    columns: [
+      "Client",
+      "Status"
+    ],
+    rows: [
+      {
+        title: "Oman Trade Portal",
+        meta: "E-Commerce",
+        value: "Deployed"
+      },
+      {
+        title: "Muscat Hospitality",
+        meta: "Web App",
+        value: "In Review"
+      },
+      {
+        title: "Salalah Retail Group",
+        meta: "Smart System",
+        value: "Live"
+      }
+    ]
+  },
+  promo: {
+    title: "Custom Solutions",
+    text: "Request a tailored proposal for your business.",
+    progress: 0.95,
+    button: {
+      text: "Contact Us",
+      href: "#contact"
+    }
+  }
+};
+
+const SERVICE_ITEMS: ServiceComparisonItem[] = [
+  {
+    title: "E-Commerce",
+    heading: "High-converting online store platforms.",
+    description: "Custom storefronts with localized payment support, multi-currency display, and smooth checkout flows for Omani brands.",
+    points: [
+      "Localized payment support",
+      "Bilingual Arabic flow",
+      "Inventory sync system"
+    ],
+    panel: {
+      variant: "status",
+      icon: "shop",
+      title: "Store Orders",
+      meta: "Live Activity",
+      rows: [
+        {
+          name: "Al Muscat Craft",
+          status: "Completed",
+          tone: "done"
+        },
+        {
+          name: "Oman Luxury Shop",
+          status: "Processing",
+          tone: "pending"
+        },
+        {
+          name: "Sohar Artisans",
+          status: "Shipped",
+          tone: "done"
+        }
+      ],
+      note: "Real-time bilingual ordering active across Muscat and GCC region.",
+      action: "View store engine"
+    }
+  },
+  {
+    title: "Smart Ordering",
+    heading: "Streamlined digital ordering for dining.",
+    description: "QR-based dining menus, real-time kitchen alerts, and instant receipt generation for modern cafes and restaurants.",
+    points: [
+      "Instant QR menus",
+      "Direct kitchen alerts",
+      "Seamless checkout"
+    ],
+    panel: {
+      variant: "metrics",
+      icon: "tasks",
+      title: "Order Volume",
+      meta: "Today",
+      stats: [
+        {
+          label: "Daily orders",
+          value: "1,420",
+          delta: "+14%"
+        },
+        {
+          label: "Prep speed",
+          value: "4.2 min",
+          delta: "-1.1 min"
+        }
+      ],
+      chart: [
+        45,
+        62,
+        88,
+        95,
+        110,
+        134,
+        150
+      ],
+      chartType: "bars",
+      action: "Explore system"
+    }
+  },
+  {
+    title: "Booking Systems",
+    heading: "Automated reservations for services.",
+    description: "Calendar synchronization, client booking rules, and automated SMS reminders for appointments and reservations.",
+    points: [
+      "Automated reminders",
+      "Bilingual flow",
+      "Calendar sync"
+    ],
+    panel: {
+      variant: "timeline",
+      icon: "calendar",
+      title: "Booking Flow",
+      meta: "Schedule Sync",
+      steps: [
+        {
+          name: "Slot selected",
+          time: "10:00 AM",
+          done: true
+        },
+        {
+          name: "Details verified",
+          time: "10:01 AM",
+          done: true
+        },
+        {
+          name: "Reminder sent",
+          time: "10:02 AM",
+          done: true
+        },
+        {
+          name: "Session ready",
+          time: "11:00 AM"
+        }
+      ],
+      action: "Check workflow"
+    }
+  },
+  {
+    title: "Web Portals",
+    heading: "Tailored digital portals for enterprise.",
+    description: "Sleek corporate portals engineered with minimalist aesthetics, fluid glass visual identity, and high security.",
+    points: [
+      "Fluid visual identity",
+      "Ultra-fast rendering",
+      "Enterprise security"
+    ],
+    panel: {
+      variant: "metrics",
+      icon: "rocket",
+      title: "Performance",
+      meta: "Audit score",
+      stats: [
+        {
+          label: "Speed score",
+          value: "99/100",
+          delta: "+12 pts"
+        },
+        {
+          label: "Uptime",
+          value: "99.9%",
+          delta: "100%"
+        }
+      ],
+      chart: [
+        92,
+        94,
+        96,
+        98,
+        99,
+        99,
+        100
+      ],
+      chartType: "line",
+      action: "Review metrics"
+    }
+  }
+];
 
 export default function HomePage() {
   return (
@@ -24,138 +313,7 @@ export default function HomePage() {
             href: "#contact"
           }}
           variant="overview"
-          dashboard={{
-            appName: "R Business",
-            menuLabel: "Menu",
-            navItems: [
-              {
-                label: "Overview",
-                icon: "overview"
-              },
-              {
-                label: "Projects",
-                icon: "folder"
-              },
-              {
-                label: "Solutions",
-                icon: "globe"
-              },
-              {
-                label: "Analytics",
-                icon: "chart"
-              },
-              {
-                label: "Clients",
-                icon: "users"
-              }
-            ],
-            activeIndex: 0,
-            generalLabel: "Support",
-            generalItems: [
-              {
-                label: "Settings",
-                icon: "settings"
-              },
-              {
-                label: "Help Center",
-                icon: "help"
-              }
-            ],
-            pageTitle: "Studio Hub",
-            greeting: "Welcome to R Business",
-            subline: "Active client portals and live web deployment metrics.",
-            stats: [
-              {
-                label: "Live Projects",
-                value: "48 Active",
-                delta: "+12%",
-                points: [
-                  4,
-                  6,
-                  5,
-                  8,
-                  9,
-                  11,
-                  14
-                ]
-              },
-              {
-                label: "System Uptime",
-                value: "99.9%",
-                delta: "+0.2%",
-                points: [
-                  9,
-                  9,
-                  10,
-                  10,
-                  10,
-                  10
-                ]
-              }
-            ],
-            chart: {
-              title: "Deployment Rate",
-              legend: [
-                "Launches",
-                "Target"
-              ],
-              bars: [
-                {
-                  label: "Q1",
-                  value: 14,
-                  target: 15
-                },
-                {
-                  label: "Q2",
-                  value: 18,
-                  target: 20
-                },
-                {
-                  label: "Q3",
-                  value: 22,
-                  target: 20
-                },
-                {
-                  label: "Q4",
-                  value: 25,
-                  target: 25
-                }
-              ]
-            },
-            table: {
-              title: "Recent Work",
-              columns: [
-                "Client",
-                "Status"
-              ],
-              rows: [
-                {
-                  title: "Oman Trade Portal",
-                  meta: "E-Commerce",
-                  value: "Deployed"
-                },
-                {
-                  title: "Muscat Hospitality",
-                  meta: "Web App",
-                  value: "In Review"
-                },
-                {
-                  title: "Salalah Retail Group",
-                  meta: "Smart System",
-                  value: "Live"
-                }
-              ]
-            },
-            promo: {
-              title: "Custom Solutions",
-              text: "Request a tailored proposal for your business.",
-              progress: 0.95,
-              button: {
-                text: "Contact Us",
-                href: "#contact"
-              }
-            }
-          }}
+          dashboard={STUDIO_DASHBOARD}
           introDelay={0.2}
         />
       </div>
@@ -235,6 +393,16 @@ export default function HomePage() {
         />
       </div>
 
+      <div id="features" data-webild-section="LaptopScroll" data-webild-section-id="LaptopScroll-1" data-section="features">
+        <LaptopScroll
+          label="Studio Hub"
+          title="Active client portals and live metrics."
+          mutedTitle="live metrics."
+          description="Scroll to open the live R Business hub displaying deployment rates, uptime, and recent client launches across Oman."
+          dashboard={STUDIO_DASHBOARD}
+        />
+      </div>
+
       <div id="services" data-webild-section="FeaturesFluidUseCases" data-webild-section-id="FeaturesFluidUseCases-1" data-section="services">
         <FeaturesFluidUseCases
           label="Our Expertise"
@@ -242,159 +410,19 @@ export default function HomePage() {
           title="Comprehensive Solutions"
           mutedTitle="Solutions"
           description="From custom e-commerce to smart booking experiences, we handle the technical heavy lifting for ambitious Omani brands."
-          items={[
-            {
-              title: "E-Commerce",
-              heading: "High-converting online store platforms.",
-              description: "Custom storefronts with localized payment support, multi-currency display, and smooth checkout flows for Omani brands.",
-              points: [
-                "Localized payment support",
-                "Bilingual Arabic flow",
-                "Inventory sync system"
-              ],
-              panel: {
-                variant: "status",
-                icon: "shop",
-                title: "Store Orders",
-                meta: "Live Activity",
-                rows: [
-                  {
-                    name: "Al Muscat Craft",
-                    status: "Completed",
-                    tone: "done"
-                  },
-                  {
-                    name: "Oman Luxury Shop",
-                    status: "Processing",
-                    tone: "pending"
-                  },
-                  {
-                    name: "Sohar Artisans",
-                    status: "Shipped",
-                    tone: "done"
-                  }
-                ],
-                note: "Real-time bilingual ordering active across Muscat and GCC region.",
-                action: "View store engine"
-              }
-            },
-            {
-              title: "Smart Ordering",
-              heading: "Streamlined digital ordering for dining.",
-              description: "QR-based dining menus, real-time kitchen alerts, and instant receipt generation for modern cafes and restaurants.",
-              points: [
-                "Instant QR menus",
-                "Direct kitchen alerts",
-                "Seamless checkout"
-              ],
-              panel: {
-                variant: "metrics",
-                icon: "tasks",
-                title: "Order Volume",
-                meta: "Today",
-                stats: [
-                  {
-                    label: "Daily orders",
-                    value: "1,420",
-                    delta: "+14%"
-                  },
-                  {
-                    label: "Prep speed",
-                    value: "4.2 min",
-                    delta: "-1.1 min"
-                  }
-                ],
-                chart: [
-                  45,
-                  62,
-                  88,
-                  95,
-                  110,
-                  134,
-                  150
-                ],
-                chartType: "bars",
-                action: "Explore system"
-              }
-            },
-            {
-              title: "Booking Systems",
-              heading: "Automated reservations for services.",
-              description: "Calendar synchronization, client booking rules, and automated SMS reminders for appointments and reservations.",
-              points: [
-                "Automated reminders",
-                "Bilingual flow",
-                "Calendar sync"
-              ],
-              panel: {
-                variant: "timeline",
-                icon: "calendar",
-                title: "Booking Flow",
-                meta: "Schedule Sync",
-                steps: [
-                  {
-                    name: "Slot selected",
-                    time: "10:00 AM",
-                    done: true
-                  },
-                  {
-                    name: "Details verified",
-                    time: "10:01 AM",
-                    done: true
-                  },
-                  {
-                    name: "Reminder sent",
-                    time: "10:02 AM",
-                    done: true
-                  },
-                  {
-                    name: "Session ready",
-                    time: "11:00 AM"
-                  }
-                ],
-                action: "Check workflow"
-              }
-            },
-            {
-              title: "Web Portals",
-              heading: "Tailored digital portals for enterprise.",
-              description: "Sleek corporate portals engineered with minimalist aesthetics, fluid glass visual identity, and high security.",
-              points: [
-                "Fluid visual identity",
-                "Ultra-fast rendering",
-                "Enterprise security"
-              ],
-              panel: {
-                variant: "metrics",
-                icon: "rocket",
-                title: "Performance",
-                meta: "Audit score",
-                stats: [
-                  {
-                    label: "Speed score",
-                    value: "99/100",
-                    delta: "+12 pts"
-                  },
-                  {
-                    label: "Uptime",
-                    value: "99.9%",
-                    delta: "100%"
-                  }
-                ],
-                chart: [
-                  92,
-                  94,
-                  96,
-                  98,
-                  99,
-                  99,
-                  100
-                ],
-                chartType: "line",
-                action: "Review metrics"
-              }
-            }
-          ]}
+          items={SERVICE_ITEMS}
+        />
+      </div>
+
+      <div id="services-comparison" data-webild-section="BeforeAfterSplitSlider" data-webild-section-id="BeforeAfterSplitSlider-1" data-section="services-comparison">
+        <ServicesBeforeAfterSection
+          label="Before & After"
+          title="Legacy workflows vs. tailored platforms."
+          mutedTitle="tailored platforms."
+          description="Drag the handle to compare standard layouts with our custom digital experiences built for Omani brands."
+          beforeLabel="Before"
+          afterLabel="After"
+          items={SERVICE_ITEMS}
         />
       </div>
 
