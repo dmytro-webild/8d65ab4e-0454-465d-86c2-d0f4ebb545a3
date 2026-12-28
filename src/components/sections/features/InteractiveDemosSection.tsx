@@ -78,8 +78,8 @@ const COPY: Record<
         category: "Interactive Beverage Menu",
         summary: "Dynamic drink switcher, temperature & size selector, tasting notes, and a live pickup bag counter.",
         routePath: "rbusiness.digital / demos / cafe",
-        coverSrc: "photo://iced espresso tonic citrus glass specialty cafe dark green aesthetic",
-        coverAlt: "Signature iced espresso tonic drink preview for café demo",
+        coverSrc: "https://img.b2bpic.net/free-photo/ice-coffee_1339-3420.jpg",
+        coverAlt: "Ice coffee",
         highlights: ["Flavor switcher", "Size & temp", "Live pickup bag"],
       },
       {
@@ -90,8 +90,8 @@ const COPY: Record<
         category: "Sports Car Showroom",
         summary: "Dark studio stage with finish swatches, Tour/Sport/Track drive modes, and animated telemetry bars.",
         routePath: "rbusiness.digital / demos / automotive",
-        coverSrc: "photo://luxury dark green sports car coupe studio lighting side profile",
-        coverAlt: "Dark green sports car coupe preview for automotive demo",
+        coverSrc: "https://img.b2bpic.net/free-photo/silver-sport-coupe-driving-highway_114579-4002.jpg",
+        coverAlt: "A silver sport coupe driving in the highway.",
         highlights: ["Paint finishes", "Drive modes", "Telemetry specs"],
       },
       {
@@ -137,8 +137,8 @@ const COPY: Record<
         category: "قائمة مشروبات تفاعلية",
         summary: "تبديل سلس بين النكهات مع اختيار الحرارة والحجم ونكهات التذوق وسلة استلام مباشرة.",
         routePath: "rbusiness.digital / demos / cafe",
-        coverSrc: "photo://iced espresso tonic citrus glass specialty cafe dark green aesthetic",
-        coverAlt: "معاينة مشروب إسبريسو تونيك مثلج لنموذج المقهى",
+        coverSrc: "https://img.b2bpic.net/free-photo/high-angle-fresh-frappe-arrangement-black-cloth_23-2148623250.jpg",
+        coverAlt: "High angle fresh frappe arrangement on black cloth",
         highlights: ["تبديل النكهات", "الحرارة والحجم", "سلة استلام"],
       },
       {
@@ -149,8 +149,8 @@ const COPY: Record<
         category: "معرض سيارات فاخرة",
         summary: "صالة عرض داكنة مع اختيار الألوان وأوضاع القيادة ومؤشرات أداء متحركة.",
         routePath: "rbusiness.digital / demos / automotive",
-        coverSrc: "photo://luxury dark green sports car coupe studio lighting side profile",
-        coverAlt: "معاينة سيارة رياضية فاخرة لنموذج السيارات",
+        coverSrc: "https://img.b2bpic.net/free-photo/closeup-shot-exterior-details-modern-black-car_181624-25346.jpg",
+        coverAlt: "Closeup shot of the exterior details of a modern black car",
         highlights: ["ألوان الطلاء", "أوضاع القيادة", "مؤشرات الأداء"],
       },
       {
