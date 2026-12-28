@@ -9,7 +9,6 @@ import {
   ListChecks,
   Rocket,
   ShoppingBag,
-  Sparkle,
   type LucideIcon,
 } from "lucide-react";
 import BeforeAfterSplitSlider from "@/components/library/osmo/gallery/BeforeAfterSplitSlider";
@@ -1344,7 +1343,7 @@ export default function ServicesBeforeAfterSection({
   label = "Before & After",
   title = "Legacy workflows vs. tailored platforms.",
   mutedTitle = "tailored platforms.",
-  description = "Drag the divider to compare standard layouts with our custom digital experiences built for Omani brands.",
+  description = "Drag to compare standard templates with tailored digital platforms.",
   beforeLabel = "Before",
   afterLabel = "After",
   items,
@@ -1374,8 +1373,7 @@ export default function ServicesBeforeAfterSection({
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:items-end lg:gap-12">
           <div className="min-w-0">
             {label && (
-              <motion.div {...rise(0)} className="liquid-glass inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[length:var(--text-small)] font-semibold text-deep">
-                <Sparkle size={12} fill="currentColor" aria-hidden="true" />
+              <motion.div {...rise(0)} className="liquid-glass inline-flex items-center rounded-full px-3.5 py-1.5 text-[length:var(--text-small)] font-semibold text-deep">
                 <p>{label}</p>
               </motion.div>
             )}

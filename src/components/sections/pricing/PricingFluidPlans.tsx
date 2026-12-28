@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowRight, Check, Minus, Sparkle } from "lucide-react";
+import { ArrowRight, Check, Minus } from "lucide-react";
 import FluidPanel from "@/components/kit/FluidPanel";
 import MutedAccentTitle from "@/components/kit/MutedAccentTitle";
 import { useKitMotion } from "@/components/kit/kitMotion";
@@ -113,8 +113,7 @@ export default function PricingFluidPlans({
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:items-end lg:gap-12">
           <div className="min-w-0">
             {label && (
-              <motion.div {...rise(0)} className="liquid-glass inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[length:var(--text-small)] font-semibold text-deep">
-                <Sparkle size={12} fill="currentColor" aria-hidden="true" />
+              <motion.div {...rise(0)} className="liquid-glass inline-flex items-center rounded-full px-3.5 py-1.5 text-[length:var(--text-small)] font-semibold text-deep">
                 <p>{label}</p>
               </motion.div>
             )}

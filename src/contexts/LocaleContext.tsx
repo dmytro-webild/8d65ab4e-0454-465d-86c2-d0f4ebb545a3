@@ -24,8 +24,8 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
     document.documentElement.dir = dir;
     document.title =
       locale === "ar"
-        ? "R Business | استوديو رقمي متميز في عُمان"
-        : "R Business | Premium Digital Studio Oman";
+        ? "R Business | استوديو رقمي متميز"
+        : "R Business | Premium Digital Studio";
     try {
       window.localStorage.setItem(STORAGE_KEY, locale);
     } catch {

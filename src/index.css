@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Montserrat:wght@400;500;600;700;800&display=swap");
 @import "tailwindcss";
 @import "./styles/animations.css";
 @import "./styles/masks.css";
@@ -40,11 +40,11 @@
   --input: color-mix(in srgb, #142820 16%, transparent);
   --ring: #142820;
 
-  /* Typography — English (Manrope) */
-  --font-heading: "Manrope", "IBM Plex Sans Arabic", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-body: "Manrope", "IBM Plex Sans Arabic", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-label: "Manrope", "IBM Plex Sans Arabic", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-accent: "Manrope", "IBM Plex Sans Arabic", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  /* Typography — English (Manrope) with Montserrat Arabic fallback */
+  --font-heading: "Manrope", "Montserrat Arabic", "IBM Plex Sans Arabic", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-body: "Manrope", "Montserrat Arabic", "IBM Plex Sans Arabic", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-label: "Manrope", "Montserrat Arabic", "IBM Plex Sans Arabic", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-accent: "Manrope", "Montserrat Arabic", "IBM Plex Sans Arabic", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --heading-weight: 800;
   --heading-tracking: -0.035em;
   --heading-leading: 1.05;
@@ -79,13 +79,63 @@
   --reveal-distance: 1.5rem;
 }
 
-/* Typography — Arabic (IBM Plex Sans Arabic) */
+@font-face {
+  font-family: "Montserrat Arabic";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src:
+    url("https://cdn.jsdelivr.net/gh/typeagm/Montserrat-Arabic@master/fonts/WEB/Montserrat-Arabic-Regular.woff2") format("woff2"),
+    url("https://cdn.jsdelivr.net/gh/typeagm/Montserrat-Arabic@master/fonts/WEB/Montserrat-Arabic-Regular.woff") format("woff");
+}
+
+@font-face {
+  font-family: "Montserrat Arabic";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src:
+    url("https://cdn.jsdelivr.net/gh/typeagm/Montserrat-Arabic@master/fonts/WEB/Montserrat-Arabic-Medium.woff2") format("woff2"),
+    url("https://cdn.jsdelivr.net/gh/typeagm/Montserrat-Arabic@master/fonts/WEB/Montserrat-Arabic-Medium.woff") format("woff");
+}
+
+@font-face {
+  font-family: "Montserrat Arabic";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src:
+    url("https://cdn.jsdelivr.net/gh/typeagm/Montserrat-Arabic@master/fonts/WEB/Montserrat-Arabic-SemiBold.woff2") format("woff2"),
+    url("https://cdn.jsdelivr.net/gh/typeagm/Montserrat-Arabic@master/fonts/WEB/Montserrat-Arabic-SemiBold.woff") format("woff");
+}
+
+@font-face {
+  font-family: "Montserrat Arabic";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src:
+    url("https://cdn.jsdelivr.net/gh/typeagm/Montserrat-Arabic@master/fonts/WEB/Montserrat-Arabic-Bold.woff2") format("woff2"),
+    url("https://cdn.jsdelivr.net/gh/typeagm/Montserrat-Arabic@master/fonts/WEB/Montserrat-Arabic-Bold.woff") format("woff");
+}
+
+@font-face {
+  font-family: "Montserrat Arabic";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src:
+    url("https://cdn.jsdelivr.net/gh/typeagm/Montserrat-Arabic@master/fonts/WEB/Montserrat-Arabic-ExtraBold.woff2") format("woff2"),
+    url("https://cdn.jsdelivr.net/gh/typeagm/Montserrat-Arabic@master/fonts/WEB/Montserrat-Arabic-ExtraBold.woff") format("woff");
+}
+
+/* Typography — Arabic (Montserrat Arabic) */
 html[dir="rtl"],
 html[lang="ar"] {
-  --font-heading: "IBM Plex Sans Arabic", "Manrope", "Helvetica Neue", Arial, sans-serif;
-  --font-body: "IBM Plex Sans Arabic", "Manrope", "Helvetica Neue", Arial, sans-serif;
-  --font-label: "IBM Plex Sans Arabic", "Manrope", "Helvetica Neue", Arial, sans-serif;
-  --font-accent: "IBM Plex Sans Arabic", "Manrope", "Helvetica Neue", Arial, sans-serif;
+  --font-heading: "Montserrat Arabic", "Montserrat", "IBM Plex Sans Arabic", "Manrope", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Montserrat Arabic", "Montserrat", "IBM Plex Sans Arabic", "Manrope", "Helvetica Neue", Arial, sans-serif;
+  --font-label: "Montserrat Arabic", "Montserrat", "IBM Plex Sans Arabic", "Manrope", "Helvetica Neue", Arial, sans-serif;
+  --font-accent: "Montserrat Arabic", "Montserrat", "IBM Plex Sans Arabic", "Manrope", "Helvetica Neue", Arial, sans-serif;
   --heading-weight: 700;
   --heading-tracking: 0em;
   --heading-leading: 1.26;

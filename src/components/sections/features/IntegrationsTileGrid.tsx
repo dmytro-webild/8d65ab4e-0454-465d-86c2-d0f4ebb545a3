@@ -23,7 +23,6 @@ import {
   Plug,
   Receipt,
   ShoppingCart,
-  Sparkle,
   Table,
   Users,
   Wallet,
@@ -113,8 +112,7 @@ export default function IntegrationsTileGrid({
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:items-end lg:gap-12">
           <div className="min-w-0">
             {label && (
-              <motion.div {...rise(0)} className="liquid-glass inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[length:var(--text-small)] font-semibold text-deep">
-                <Sparkle size={12} className="text-deep" fill="currentColor" aria-hidden="true" />
+              <motion.div {...rise(0)} className="liquid-glass inline-flex items-center rounded-full px-3.5 py-1.5 text-[length:var(--text-small)] font-semibold text-deep">
                 <p>{label}</p>
               </motion.div>
             )}

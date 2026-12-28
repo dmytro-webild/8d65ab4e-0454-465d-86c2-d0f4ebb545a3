@@ -14,7 +14,6 @@ import {
   Globe,
   LayoutDashboard,
   Settings,
-  Sparkle,
   Users,
   type LucideIcon,
 } from "lucide-react";
@@ -239,7 +238,7 @@ const paintDashboardTexture = (
   const secondaryFg = read("--secondary-foreground", "#142820");
 
   const fontFamily = isRtl
-    ? '"IBM Plex Sans Arabic", "Manrope", system-ui, sans-serif'
+    ? '"Montserrat Arabic", "Montserrat", "IBM Plex Sans Arabic", "Manrope", system-ui, sans-serif'
     : '"Manrope", system-ui, sans-serif';
   const font = (weight: number, size: number) => `${weight} ${size}px ${fontFamily}`;
   const fx = (x: number, w = 0) => (isRtl ? VIRTUAL_W - x - w : x);
@@ -1121,7 +1120,25 @@ const LaptopScroll = ({
         canvasTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
       }
       if (dashboard && document.fonts?.ready) {
-        void document.fonts.ready.then(() => {
+        const fontLoads = isRtl
+          ? [
+              '400 12px "Montserrat Arabic"',
+              '500 12px "Montserrat Arabic"',
+              '600 16px "Montserrat Arabic"',
+              '700 24px "Montserrat Arabic"',
+            ]
+          : [
+              '400 12px "Manrope"',
+              '500 12px "Manrope"',
+              '600 16px "Manrope"',
+            ];
+        const waitForFonts =
+          typeof document.fonts.load === "function"
+            ? Promise.allSettled(fontLoads.map((spec) => document.fonts.load(spec))).then(
+                () => document.fonts.ready,
+              )
+            : document.fonts.ready;
+        void waitForFonts.then(() => {
           if (dead || !renderer) return;
           const nextTex = paintDashboardTexture(section, dashboard, isRtl);
           nextTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
@@ -1226,8 +1243,7 @@ const LaptopScroll = ({
           className="absolute inset-x-0 top-[clamp(4.5rem,11svh,7.5rem)] mx-auto flex w-[var(--container)] flex-col items-center text-center motion-reduce:top-[5svh]"
         >
           {label && (
-            <div className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-1.5 text-[length:var(--text-small)] text-foreground/85">
-              <Sparkle size={12} fill="currentColor" aria-hidden="true" />
+            <div className="inline-flex items-center rounded-lg border border-border bg-card px-3 py-1.5 text-[length:var(--text-small)] text-foreground/85">
               <p>{label}</p>
             </div>
           )}
