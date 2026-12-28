@@ -89,6 +89,7 @@ export default function ElectronicsStoreDemo({ locale }: { locale: DemoLocale })
   const buySectionRef = useRef<HTMLDivElement>(null);
   const chapterRefs = useRef<(HTMLDivElement | null)[]>([]);
   const scrollProgressRef = useRef<number>(0);
+  const buyScrollProgressRef = useRef<number>(0.05);
 
   const finish: FinishOption = useMemo(
     () => FLAGSHIP_FINISHES.find((f) => f.id === finishId) ?? FLAGSHIP_FINISHES[0],
@@ -302,20 +303,16 @@ export default function ElectronicsStoreDemo({ locale }: { locale: DemoLocale })
         <div className="grid gap-8 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:items-start">
           {/* Left: Selected Finish Studio Summary */}
           <div className="overflow-hidden rounded-[22px] border border-white/[0.09] bg-[#0c0e12]">
-            <div className="relative aspect-[4/3] overflow-hidden bg-[#050608]">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 transition-all duration-700"
-                style={{
-                  background: `radial-gradient(circle at 50% 45%, ${finish.glowRgba} 0%, rgba(8,10,14,0.35) 50%, #050608 100%)`,
-                }}
-              />
-              <Media
-                src="https://img.b2bpic.net/free-photo/elevated-view-black-headphone-desk-white-background_23-2148061600.jpg" alt="An elevated view of black headphone on desk over white background"
-                alt={`Vektor One in ${finish.name[locale]}`}
-                className="relative z-[1] size-full object-cover opacity-80 mix-blend-lighten"
-              />
-              <div className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-t from-[#0c0e12] via-transparent to-transparent" />
+            <div className="relative aspect-[4/3] overflow-hidden bg-[#090b0f]">
+              <div className="relative z-[1] size-full">
+                <ElectronicsHeadphones3D
+                  finish={finish}
+                  scrollProgressRef={buyScrollProgressRef}
+                  reducedMotion={reduce}
+                  fallbackAlt={`Vektor One headphones in ${finish.name[locale]}`}
+                />
+              </div>
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-16 bg-gradient-to-t from-[#0c0e12] to-transparent" />
 
               {/* Selected finish chip overlay */}
               <div className="absolute start-4 top-4 z-[3] inline-flex items-center gap-2.5 rounded-full border border-white/[0.12] bg-black/60 px-3.5 py-1.5 backdrop-blur-md">

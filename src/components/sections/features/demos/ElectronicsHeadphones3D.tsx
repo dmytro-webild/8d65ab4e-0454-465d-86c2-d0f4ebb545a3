@@ -105,6 +105,7 @@ export default function ElectronicsHeadphones3D({
     let lastTime = performance.now();
     let elapsed = 0;
     let smoothProgress = scrollProgressRef.current;
+    let inView = true;
 
     const resize = () => {
       const w = Math.max(host.clientWidth, 1);
@@ -125,6 +126,17 @@ export default function ElectronicsHeadphones3D({
     observer.observe(host);
     resize();
 
+    const intersection =
+      typeof IntersectionObserver !== "undefined"
+        ? new IntersectionObserver(
+            ([entry]) => {
+              inView = entry?.isIntersecting ?? true;
+            },
+            { rootMargin: "200px 0px" },
+          )
+        : null;
+    intersection?.observe(host);
+
     const onPointerMove = (e: PointerEvent) => {
       const rect = host.getBoundingClientRect();
       if (rect.width <= 0 || rect.height <= 0) return;
@@ -144,7 +156,7 @@ export default function ElectronicsHeadphones3D({
 
     const renderFrame = (now: number) => {
       rafId = window.requestAnimationFrame(renderFrame);
-      if (document.hidden) {
+      if (document.hidden || !inView) {
         lastTime = now;
         return;
       }
@@ -218,6 +230,7 @@ export default function ElectronicsHeadphones3D({
       cancelled = true;
       window.cancelAnimationFrame(rafId);
       observer.disconnect();
+      intersection?.disconnect();
       host.removeEventListener("pointermove", onPointerMove);
       host.removeEventListener("pointerleave", onPointerLeave);
       if (headphones) {
