@@ -24,34 +24,34 @@ const INDUSTRY_CAROUSEL_COPY = {
     nextLabel: "Next industry",
     items: [
       {
-        image: "https://img.b2bpic.net/free-photo/elegant-uber-driver-giving-taxi-ride_23-2149241770.jpg",
+        image: "https://img.b2bpic.net/free-photo/still-life-wireless-cyberpunk-headphones_23-2151072195.jpg",
         title: "Real Estate",
         subtitle: "Property showcases & booking portals",
-        alt: "Elegant uber driver giving taxi ride",
+        alt: "Still life of wireless cyberpunk headphones",
       },
       {
-        image: "https://img.b2bpic.net/free-photo/modern-led-headlight-white-car_23-2147963007.jpg",
+        image: "https://img.b2bpic.net/free-photo/customer-office-shopping-urban-abstract_1203-6481.jpg",
         title: "Architecture & Engineering",
         subtitle: "Portfolio platforms & client reviews",
-        alt: "Modern led headlight of white car",
+        alt: "customer office shopping urban abstract",
       },
       {
-        image: "https://img.b2bpic.net/free-photo/automobile-details-close-up-new-car_1303-26488.jpg",
+        image: "https://img.b2bpic.net/free-photo/composition-tablet-starfish-cocktail-headphones-plant-leaves_23-2148182531.jpg",
         title: "Corporate Businesses",
         subtitle: "Enterprise portals & digital systems",
-        alt: "Automobile details close up of new car",
+        alt: "Composition of tablet starfish cocktail headphones and plant leaves",
       },
       {
-        image: "https://img.b2bpic.net/free-photo/selective-focus-shot-low-rider-car-steering-wheel_181624-46432.jpg",
+        image: "https://img.b2bpic.net/free-photo/team-technicians-working-server-farm-using-laptops-analyze-data_482257-125909.jpg",
         title: "Consulting",
         subtitle: "Credible presence & client scheduling",
-        alt: "A selective focus shot of a low rider car steering wheel",
+        alt: "Team of technicians working in server farm using laptops to analyze data",
       },
       {
-        image: "https://img.b2bpic.net/free-photo/wicker-chair-near-white-round-table-with-coffee-cup-breakfast-smoothie-cheesecake_23-2148067145.jpg",
+        image: "https://img.b2bpic.net/free-photo/rendering-smart-home-device_23-2151039368.jpg",
         title: "Law Firms",
         subtitle: "Authoritative design & inquiry flows",
-        alt: "Wicker chair near the white round table with coffee cup; breakfast; smoothie and cheesecake",
+        alt: "Rendering of smart home device",
       },
       {
         image: "https://storage.googleapis.com/webild/users/user_3O479PwAKCuEZNArBASw1gFojtp/uploaded-1798459999535-wvgued6z.png",
@@ -60,16 +60,16 @@ const INDUSTRY_CAROUSEL_COPY = {
         alt: "Grilled spiced chicken and rice platter with hummus, flatbread, and warm lantern lighting on a dark wooden table",
       },
       {
-        image: "https://img.b2bpic.net/free-photo/closeup-spoiler-red-modern-sports-car-lights-isolated_181624-28321.jpg",
+        image: "https://img.b2bpic.net/free-photo/border-from-retro-cameras-film-cassettes_23-2147852434.jpg",
         title: "Cafés & Bakeries",
         subtitle: "Interactive menus & pickup orders",
-        alt: "Closeup of a spoiler on a red modern sports car under the lights isolated",
+        alt: "Border from retro cameras and film cassettes",
       },
       {
-        image: "https://img.b2bpic.net/free-photo/office-workers-working-together-as-team_23-2149310940.jpg",
+        image: "https://img.b2bpic.net/free-photo/blur-hospital-clinic-interior_1203-8631.jpg",
         title: "Fashion & Retail",
         subtitle: "Bilingual e-commerce & inventory sync",
-        alt: "Office workers working together as a team",
+        alt: "Blur hospital and clinic interior",
       },
     ] as LiquidGlassItem[],
   },
@@ -89,22 +89,22 @@ const INDUSTRY_CAROUSEL_COPY = {
         alt: "Modern led headlight of white automobile",
       },
       {
-        image: "https://img.b2bpic.net/free-photo/black-texture-with-white-dots_1122-963.jpg",
+        image: "https://img.b2bpic.net/free-photo/two-beautiful-women-using-laptop-online-video-call-online-toasting-with-their-friends-online-party-friends_657921-178.jpg",
         title: "العمارة والهندسة",
         subtitle: "منصات الأعمال ومراجعة المشاريع",
-        alt: "Black texture with white dots",
+        alt: "Two beautiful women using laptop for an online video call and online toasting with their friends Online party for friend",
       },
       {
-        image: "https://img.b2bpic.net/free-photo/superhero-car-vintage-style_23-2151636130.jpg",
+        image: "https://img.b2bpic.net/free-photo/still-life-tech-device_23-2150722623.jpg",
         title: "الشركات والمؤسسات",
         subtitle: "بوابات المؤسسات والأنظمة الرقمية",
-        alt: "Superhero car in vintage style",
+        alt: "Still life of tech device",
       },
       {
-        image: "https://img.b2bpic.net/free-photo/headlight-lamp-car_1339-3038.jpg",
+        image: "https://img.b2bpic.net/free-photo/empty-wooden-table-space-platform-with-blurred-shopping-mall-shopping-center-background-product-display-montage-wooden-desk-with-copy-space_1418-96.jpg",
         title: "الاستشارات",
         subtitle: "حضور رقمي موثوق وحجز الجلسات",
-        alt: "Headlight lamp car",
+        alt: "Empty wooden table space platform with blurred shopping mall or shopping center background for product display montage. ",
       },
       {
         image: "https://img.b2bpic.net/free-photo/view-3d-car-interior_23-2151138892.jpg",
@@ -119,16 +119,16 @@ const INDUSTRY_CAROUSEL_COPY = {
         alt: "طبق دجاج مشوي متبل مع أرز وحمص وخبز طازج وإضاءة فانوس دافئة على طاولة خشبية داكنة",
       },
       {
-        image: "https://img.b2bpic.net/free-photo/closeup-shot-black-side-mirror-yellow-modern-sport-car_181624-23592.jpg",
+        image: "https://img.b2bpic.net/free-photo/happy-couple-choosing-wine-grocery-store_23-2148216095.jpg",
         title: "المقاهي والمخابز",
         subtitle: "قوائم تفاعلية وطلبات استلام سريعة",
-        alt: "Closeup shot of the black side mirror of a yellow modern sport car",
+        alt: "Happy couple choosing wine in grocery store",
       },
       {
-        image: "https://img.b2bpic.net/free-photo/car-handle-close-up-photo_1303-29462.jpg",
+        image: "https://img.b2bpic.net/free-photo/bright-colorful-neon-background_23-2150689414.jpg",
         title: "الأزياء والتجزئة",
         subtitle: "متاجر إلكترونية ثنائية اللغة ومزامنة مخزون",
-        alt: "Car handle close up photo",
+        alt: "Bright colorful neon background",
       },
     ] as LiquidGlassItem[],
   },
@@ -660,8 +660,8 @@ const HOME_COPY = {
         title: "Need help?",
         description: "Speak directly with our studio.",
         button: { text: "Contact Support", href: "#contact" },
-        imageSrc: "https://img.b2bpic.net/free-photo/woman-buying-new-car-dealership_23-2148266089.jpg",
-        imageAlt: "Woman buying new car at dealership",
+        imageSrc: "https://img.b2bpic.net/free-photo/woman-with-headset-using-laptop_23-2148860621.jpg",
+        imageAlt: "Woman with headset using laptop",
       },
     },
     contact: {
@@ -969,8 +969,8 @@ const HOME_COPY = {
         title: "تحتاج مساعدة؟",
         description: "تحدث مباشرة مع فريقنا.",
         button: { text: "تواصل مع الدعم", href: "#contact" },
-        imageSrc: "https://img.b2bpic.net/free-photo/car-salesperson-dealership-signing-contract-with-clients-shaking-hands_482257-124065.jpg",
-        imageAlt: "Car salesperson in dealership signing contract with clients shaking hands",
+        imageSrc: "https://img.b2bpic.net/free-photo/customer-service-representative_23-2151933144.jpg",
+        imageAlt: "Customer service representative",
       },
     },
     contact: {
@@ -1016,52 +1016,52 @@ const HOME_COPY = {
 
 const HERO_WALL_ITEMS = [
   {
-    imageSrc: "https://img.b2bpic.net/free-photo/closeup-coffee-machine-making-espresso-drink_53876-33550.jpg",
-    imageAlt: "Closeup of coffee machine making espresso drink",
+    imageSrc: "https://img.b2bpic.net/free-photo/ebook-reader-isolated-white-background-being-held-by-male-hand_58702-6385.jpg",
+    imageAlt: "Ebook reader over isolated white background being held by a male hand",
   },
   {
-    imageSrc: "https://img.b2bpic.net/free-photo/elegant-uber-driver-giving-taxi-ride_23-2149241770.jpg",
-    imageAlt: "Elegant uber driver giving taxi ride",
+    imageSrc: "https://img.b2bpic.net/free-photo/still-life-wireless-cyberpunk-headphones_23-2151072195.jpg",
+    imageAlt: "Still life of wireless cyberpunk headphones",
   },
   {
-    imageSrc: "https://img.b2bpic.net/free-photo/abstract-light-streaks-dark-background_84443-82100.jpg",
-    imageAlt: "Abstract Light Streaks on Dark Background",
+    imageSrc: "https://img.b2bpic.net/free-photo/smiling-young-woman-with-headphones-outdoor_624325-1848.jpg",
+    imageAlt: "smiling young woman with headphones outdoor",
   },
   {
-    imageSrc: "https://img.b2bpic.net/free-photo/modern-led-headlight-white-car_23-2147963007.jpg",
-    imageAlt: "Modern led headlight of white car",
+    imageSrc: "https://img.b2bpic.net/free-photo/customer-office-shopping-urban-abstract_1203-6481.jpg",
+    imageAlt: "customer office shopping urban abstract",
   },
   {
     imageSrc: "https://img.b2bpic.net/free-photo/glass-cup-coffee-latte-piece-fabric-pampas-grass-blue-background_114579-74480.jpg",
     imageAlt: "Glass cup of coffee latte on piece of fabric next to pampas grass , on the blue background.",
   },
   {
-    imageSrc: "https://img.b2bpic.net/free-photo/person-cafe-enjoying-book_23-2150064702.jpg",
-    imageAlt: "Person in a cafe enjoying a book",
+    imageSrc: "https://img.b2bpic.net/free-photo/emotional-portrait-man-with-beard-wearing-virtual-reality-glasses-studio-pink-orange-background_343596-4656.jpg",
+    imageAlt: "Emotional portrait of a man with a beard wearing virtual reality glasses in the studio on a pink orange background",
   },
   {
     imageSrc: "https://storage.googleapis.com/webild/users/user_3O479PwAKCuEZNArBASw1gFojtp/uploaded-1798459999535-wvgued6z.png",
     imageAlt: "Hospitality and restaurant smart ordering preview",
   },
   {
-    imageSrc: "https://img.b2bpic.net/free-photo/automobile-details-close-up-new-car_1303-26488.jpg",
-    imageAlt: "Automobile details close up of new car",
+    imageSrc: "https://img.b2bpic.net/free-photo/composition-tablet-starfish-cocktail-headphones-plant-leaves_23-2148182531.jpg",
+    imageAlt: "Composition of tablet starfish cocktail headphones and plant leaves",
   },
   {
-    imageSrc: "https://img.b2bpic.net/free-photo/selective-focus-shot-low-rider-car-steering-wheel_181624-46432.jpg",
-    imageAlt: "A selective focus shot of a low rider car steering wheel",
+    imageSrc: "https://img.b2bpic.net/free-photo/team-technicians-working-server-farm-using-laptops-analyze-data_482257-125909.jpg",
+    imageAlt: "Team of technicians working in server farm using laptops to analyze data",
   },
   {
-    imageSrc: "https://img.b2bpic.net/free-photo/hong-kong-traffic-view_1359-1081.jpg",
-    imageAlt: "Hong Kong traffic view",
+    imageSrc: "https://img.b2bpic.net/free-photo/colorful-light-prisms-reflection_23-2148898145.jpg",
+    imageAlt: "Colorful light prisms reflection",
   },
   {
-    imageSrc: "https://img.b2bpic.net/free-photo/sport-car-with-black-white-autotuning-driving-forest_114579-4076.jpg",
-    imageAlt: "A sport car with black white autotuning driving to the forest.",
+    imageSrc: "https://img.b2bpic.net/free-photo/female-holding-smartphone-with-lighting-control-application_482257-8728.jpg",
+    imageAlt: "Female holding smartphone with lighting control application",
   },
   {
-    imageSrc: "https://img.b2bpic.net/free-photo/table-ready-lunch_1162-65.jpg",
-    imageAlt: "Table ready for lunch",
+    imageSrc: "https://img.b2bpic.net/free-photo/teleworker-home-office-editing-documents-mockup-laptop_482257-121888.jpg",
+    imageAlt: "Teleworker in home office editing documents on mockup laptop",
   },
 ];
 
@@ -1433,18 +1433,18 @@ export default function HomePage() {
           variant="reply"
           avatars={[
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/car-salesman-presenting-vehicle-customer_342744-707.jpg",
-              imageAlt: "Car salesman presenting vehicle to the customer",
+              imageSrc: "https://img.b2bpic.net/free-photo/young-business-typing-netbook-keyboard-listening-music_8353-5973.jpg",
+              imageAlt: "Young business typing on the netbook keyboard and listening the music.",
               initials: "JH",
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/woman-choosing-car-car-showroom_1303-15172.jpg",
-              imageAlt: "Woman choosing a car in a car showroom",
+              imageSrc: "https://img.b2bpic.net/free-photo/couple-watching-movie-streaming-service_23-2149026153.jpg",
+              imageAlt: "Couple watching a movie on streaming service",
               initials: "MP",
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/modern-empty-room_23-2150528555.jpg",
-              imageAlt: "Modern and empty room",
+              imageSrc: "https://img.b2bpic.net/free-photo/office-desk-with-computer-screen_23-2148821885.jpg",
+              imageAlt: "Office desk with computer screen",
               initials: "PK",
             },
           ]}
