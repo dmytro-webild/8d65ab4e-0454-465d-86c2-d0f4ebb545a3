@@ -20,6 +20,7 @@ export type Hero3DWallProps = {
   secondaryButton?: HeroButton;
   scrollHint?: string;
   wallItems: Marquee3DItem[];
+  wallAriaLabel?: string;
   ariaLabel?: string;
 };
 
@@ -34,6 +35,7 @@ export default function Hero3DWall({
   secondaryButton,
   scrollHint = "Explore our work",
   wallItems,
+  wallAriaLabel,
   ariaLabel,
 }: Hero3DWallProps) {
   const reduce = useReducedMotion() ?? false;
@@ -57,7 +59,7 @@ export default function Hero3DWall({
           columns={6}
           imageRatio={4 / 5}
           secondsPerImage={18}
-          ariaLabel={`${brand} project sites wall`}
+          ariaLabel={wallAriaLabel ?? `${brand} project showcase`}
           className="!h-full min-h-svh"
         />
       </div>
@@ -101,7 +103,8 @@ export default function Hero3DWall({
               <span className="inline-flex size-5 items-center justify-center rounded-full bg-[#f5f4ef] p-0.5">
                 <img
                   src={logoMarkSrc}
-                  alt={`${brand} mark`}
+                  alt=""
+                  aria-hidden="true"
                   loading="eager"
                   decoding="async"
                   className="size-3.5 object-contain"
@@ -110,7 +113,7 @@ export default function Hero3DWall({
             ) : (
               <span className="size-2 rounded-full bg-secondary shadow-[0_0_12px_rgba(197,244,164,0.8)]" aria-hidden="true" />
             )}
-            <p className="text-[length:var(--text-small)] font-semibold tracking-[0.01em] text-secondary">
+            <p className="text-[length:var(--text-small)] font-semibold tracking-[0.01em] rtl:tracking-normal text-secondary">
               {tag}
             </p>
           </motion.div>
@@ -121,7 +124,7 @@ export default function Hero3DWall({
           muted={mutedTitle}
           as="h1"
           delay={0.08}
-          className="mt-6 max-w-[15ch] text-balance text-[length:var(--text-display)] font-extrabold leading-[1.02] tracking-[-0.04em] text-foreground drop-shadow-[0_12px_36px_rgba(0,0,0,0.65)]"
+          className="mt-6 max-w-[19ch] text-balance text-[length:var(--text-display)] font-[weight:var(--heading-weight)] leading-[var(--heading-leading)] tracking-[var(--heading-tracking)] text-foreground drop-shadow-[0_12px_36px_rgba(0,0,0,0.65)]"
         />
 
         <motion.p

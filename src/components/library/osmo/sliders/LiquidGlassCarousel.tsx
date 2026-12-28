@@ -833,8 +833,9 @@ const LiquidGlassCarousel = ({
       ref={sectionRef}
       aria-label={label || title}
       onKeyDown={(e) => {
-        if (e.key === "ArrowLeft") handleStep(-1);
-        if (e.key === "ArrowRight") handleStep(1);
+        const isRtl = typeof document !== "undefined" && document.documentElement.dir === "rtl";
+        if (e.key === "ArrowLeft") handleStep(isRtl ? 1 : -1);
+        if (e.key === "ArrowRight") handleStep(isRtl ? -1 : 1);
       }}
       className={cn("relative overflow-x-clip bg-background py-[var(--section-space)] text-foreground", className)}
     >
@@ -882,23 +883,10 @@ const LiquidGlassCarousel = ({
           {current && (!canvasOn || textureFailed) && (
             <motion.div
               key={`fallback-${active}`}
-              initial={reduce ? false : { opacity: 0, scale: 0.96, y: 12 }}
-              animate={
-                reduce
-                  ? { opacity: 1, scale: 1, y: 0 }
-                  : { opacity: 1, scale: 1, y: [0, -10, 0], rotate: [-0.4, 0.4, -0.4] }
-              }
-              transition={
-                reduce
-                  ? { duration: 0.3 }
-                  : {
-                      opacity: { duration: 0.45, ease },
-                      scale: { duration: 0.45, ease },
-                      y: { duration: 5.4, repeat: Infinity, ease: "easeInOut" },
-                      rotate: { duration: 6.4, repeat: Infinity, ease: "easeInOut" },
-                    }
-              }
-              className="relative h-[86%] w-full max-w-[60rem] overflow-hidden rounded-[var(--radius-card)] border border-white/60 shadow-[0_28px_60px_-20px_rgba(20,40,32,0.38)]"
+              initial={reduce ? false : { opacity: 0, scale: 0.97, y: 10 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              transition={reduce ? { duration: 0.25 } : { duration: 0.45, ease }}
+              className="relative h-[86%] w-full max-w-[60rem] overflow-hidden rounded-[var(--radius-card)] border border-white/25 shadow-[0_28px_60px_-20px_rgba(8,18,14,0.55)]"
             >
               <img
                 src={current.image}
@@ -908,7 +896,7 @@ const LiquidGlassCarousel = ({
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-r from-deep/55 via-deep/15 to-transparent"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-r from-deep/55 via-deep/15 to-transparent rtl:bg-gradient-to-l"
               />
             </motion.div>
           )}
@@ -927,41 +915,29 @@ const LiquidGlassCarousel = ({
           </div>
         </div>
 
-        {/* Left-side floating liquid glass industry word badge in front of each assigned photo */}
+        {/* Floating liquid glass industry card anchored cleanly at the start edge */}
         {current && (
           <div
             aria-live="polite"
-            className="pointer-events-none absolute bottom-3 left-3 z-20 flex items-end pr-3 sm:inset-y-0 sm:bottom-auto sm:left-[max(1rem,calc(50%-min(44vw,26rem)))] sm:items-center sm:pr-4"
+            className="pointer-events-none absolute bottom-3 start-3 z-20 flex items-end pe-3 sm:inset-y-0 sm:bottom-auto sm:start-[max(1rem,calc(50%-min(44vw,26rem)))] sm:items-center sm:pe-4"
           >
-            <motion.div
-              animate={
-                reduce
-                  ? undefined
-                  : {
-                      y: [0, -11, 0],
-                      x: [0, 5, 0],
-                      rotate: [-0.55, 0.55, -0.55],
-                    }
-              }
-              transition={{ duration: 5.2, repeat: Infinity, ease: "easeInOut" }}
-              className="relative will-change-transform"
-            >
+            <div className="relative">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={`${active}-${current.title}`}
-                  initial={reduce ? false : { opacity: 0, x: -18, y: 10, scale: 0.94, filter: "blur(8px)" }}
+                  initial={reduce ? false : { opacity: 0, x: -14, y: 8, scale: 0.96, filter: "blur(6px)" }}
                   animate={{ opacity: 1, x: 0, y: 0, scale: 1, filter: "blur(0px)" }}
-                  exit={reduce ? { opacity: 0 } : { opacity: 0, x: 16, y: -8, scale: 0.95, filter: "blur(8px)" }}
-                  transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-                  className="liquid-glass-dark relative max-w-[min(14rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-white/30 px-3.5 py-2.5 text-start text-white shadow-[0_24px_56px_-14px_rgba(8,18,14,0.62),inset_0_1px_1px_rgba(255,255,255,0.42)] sm:max-w-[clamp(15rem,24vw,22rem)] sm:rounded-[1.5rem] sm:px-6 sm:py-5"
+                  exit={reduce ? { opacity: 0 } : { opacity: 0, x: 12, y: -6, scale: 0.97, filter: "blur(6px)" }}
+                  transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+                  className="liquid-glass-dark relative max-w-[min(14rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-white/25 px-3.5 py-2.5 text-start text-white shadow-[0_24px_56px_-14px_rgba(8,18,14,0.62),inset_0_1px_1px_rgba(255,255,255,0.36)] sm:max-w-[clamp(15rem,24vw,22rem)] sm:rounded-[1.5rem] sm:px-6 sm:py-5"
                 >
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/18 to-transparent"
+                    className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/15 to-transparent"
                   />
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute -left-8 -top-8 size-24 rounded-full bg-secondary/22 blur-2xl"
+                    className="pointer-events-none absolute -start-8 -top-8 size-24 rounded-full bg-secondary/20 blur-2xl"
                   />
                   <div className="relative z-10 flex items-center gap-2 sm:gap-2.5">
                     <span className="size-1.5 shrink-0 rounded-full bg-secondary shadow-[0_0_10px_rgba(197,244,164,0.9)] sm:size-2" aria-hidden="true" />
@@ -969,7 +945,7 @@ const LiquidGlassCarousel = ({
                       {`${String(active + 1).padStart(2, "0")} / ${String(items.length).padStart(2, "0")}`}
                     </p>
                   </div>
-                  <h3 className="relative z-10 mt-1 text-[1rem] font-extrabold leading-[1.15] tracking-[-0.025em] text-white [overflow-wrap:anywhere] sm:mt-2.5 sm:text-[clamp(1.25rem,1.9vw,1.75rem)]">
+                  <h3 className="relative z-10 mt-1 text-[1rem] font-[weight:var(--heading-weight)] leading-[var(--heading-leading)] tracking-[var(--heading-tracking)] text-white [overflow-wrap:anywhere] sm:mt-2.5 sm:text-[clamp(1.25rem,1.9vw,1.75rem)]">
                     {current.title}
                   </h3>
                   {current.subtitle && (
@@ -979,7 +955,7 @@ const LiquidGlassCarousel = ({
                   )}
                 </motion.div>
               </AnimatePresence>
-            </motion.div>
+            </div>
           </div>
         )}
       </div>

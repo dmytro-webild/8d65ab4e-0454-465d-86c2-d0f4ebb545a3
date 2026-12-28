@@ -47,6 +47,8 @@ type PricingFluidPlansProps = {
   items?: Plan[];
   comparison?: PackageComparison;
   closingCta?: ClosingCta;
+  includedLabel?: string;
+  notIncludedLabel?: string;
   className?: string;
 };
 
@@ -92,6 +94,8 @@ export default function PricingFluidPlans({
   items = DEFAULT_ITEMS,
   comparison,
   closingCta,
+  includedLabel = "Included",
+  notIncludedLabel = "Not included",
   className = "",
 }: PricingFluidPlansProps) {
   const reduce = useReducedMotion();
@@ -306,11 +310,11 @@ export default function PricingFluidPlans({
                               className={`px-4 py-4 text-center ${colIndex === featuredColIndex ? "bg-secondary/[0.04]" : ""}`}
                             >
                               {included ? (
-                                <span className="inline-grid size-6 place-items-center rounded-full bg-secondary text-deep" aria-label="Included">
+                                <span className="inline-grid size-6 place-items-center rounded-full bg-secondary text-deep" aria-label={includedLabel}>
                                   <Check size={13} strokeWidth={2.75} aria-hidden="true" />
                                 </span>
                               ) : (
-                                <span className="inline-grid size-6 place-items-center text-foreground/50" aria-label="Not included">
+                                <span className="inline-grid size-6 place-items-center text-foreground/50" aria-label={notIncludedLabel}>
                                   <Minus size={14} strokeWidth={2} aria-hidden="true" />
                                 </span>
                               )}

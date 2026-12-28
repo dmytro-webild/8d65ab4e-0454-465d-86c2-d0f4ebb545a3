@@ -688,7 +688,7 @@ const LaptopDashboardScreen = ({
         {dashboard.menuLabel && (
           <p className="mt-6 px-2 text-[11px] font-medium text-muted-foreground">{dashboard.menuLabel}</p>
         )}
-        <nav aria-label="Portal preview navigation" className="mt-2 flex flex-col gap-0.5">
+        <nav aria-label={isRtl ? "تنقل معاينة البوابة" : "Portal preview navigation"} className="mt-2 flex flex-col gap-0.5">
           {nav.map((item, i) => {
             const Icon = iconFor(item.icon);
             const active = i === activeIndex;
