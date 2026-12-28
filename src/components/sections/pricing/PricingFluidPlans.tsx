@@ -84,7 +84,7 @@ export default function PricingFluidPlans({
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:items-end lg:gap-12">
           <div className="min-w-0">
             {label && (
-              <motion.div {...rise(0)} className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-1.5 text-[length:var(--text-small)] text-foreground/85">
+              <motion.div {...rise(0)} className="liquid-glass inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[length:var(--text-small)] font-semibold text-deep">
                 <Sparkle size={12} fill="currentColor" aria-hidden="true" />
                 <p>{label}</p>
               </motion.div>
@@ -94,7 +94,7 @@ export default function PricingFluidPlans({
           {(description || button) && (
             <div className="min-w-0">
               {description && (
-                <motion.p {...rise(0.12)} className="text-balance text-[length:var(--text-body-lg)] leading-[1.55] text-muted-foreground">
+                <motion.p {...rise(0.12)} className="text-balance text-[length:var(--text-body-lg)] leading-[1.6] text-muted-foreground">
                   {description}
                 </motion.p>
               )}
@@ -102,7 +102,7 @@ export default function PricingFluidPlans({
                 <motion.div {...rise(0.18)} className="mt-6">
                   <a href={button.href} className="btn-primary">
                     {button.text}
-                    <ArrowRight size={14} aria-hidden="true" />
+                    <ArrowRight size={14} aria-hidden="true" className="rtl:rotate-180" />
                   </a>
                 </motion.div>
               )}
@@ -135,27 +135,27 @@ export default function PricingFluidPlans({
                   <motion.div
                     variants={{ hide: { opacity: 0, y: 12, scale: 0.96 }, show: { opacity: 1, y: 0, scale: 1 } }}
                     transition={{ duration: base, ease, delay: 0.2 + index * 0.05 }}
-                    className="rounded-full border border-white/15 bg-black/30 px-3 py-1 text-white backdrop-blur-md"
+                    className="liquid-glass-dark rounded-full px-3.5 py-1 text-secondary"
                   >
-                    <p className="whitespace-nowrap text-[length:var(--text-small)] font-medium leading-[1.4]">{plan.name}</p>
+                    <p className="whitespace-nowrap text-[length:var(--text-small)] font-semibold leading-[1.4]">{plan.name}</p>
                   </motion.div>
                   <motion.div
                     variants={{ hide: { opacity: 0, y: 24, scale: 0.96 }, show: { opacity: 1, y: 0, scale: 1 } }}
                     transition={{ duration: base, ease, delay: 0.25 + index * 0.05 }}
-                    className="flex max-w-full items-baseline gap-1.5 rounded-[var(--radius)] border border-white/15 bg-black/30 px-4 py-2.5 text-white backdrop-blur-md"
+                    className="liquid-glass-dark flex max-w-full items-baseline gap-2 rounded-[var(--radius)] px-4 py-2.5 text-white"
                   >
-                    <p className="whitespace-nowrap text-[length:var(--text-h1)] font-medium leading-none tracking-[-0.04em] tabular-nums">{plan.price}</p>
-                    {plan.period && <p className="whitespace-nowrap text-[length:var(--text-small)] text-white/65">{plan.period}</p>}
+                    <p className="whitespace-nowrap text-[length:var(--text-h1)] font-bold leading-none tracking-[-0.03em] tabular-nums">{plan.price}</p>
+                    {plan.period && <p className="whitespace-nowrap text-[length:var(--text-small)] text-secondary/85">{plan.period}</p>}
                   </motion.div>
                 </FluidPanel>
               </motion.div>
 
-              <div className="flex flex-1 flex-col px-3 pb-4 pt-5">
+              <div className="flex flex-1 flex-col px-3 pb-4 pt-5 text-start">
                 {plan.description && (
                   <motion.p
                     variants={{ hide: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0 } }}
                     transition={{ duration: base, ease, delay: 0.15 + index * 0.05 }}
-                    className="text-balance text-[length:var(--text-body)] leading-[1.55] text-muted-foreground"
+                    className="text-balance text-[length:var(--text-body)] leading-[1.6] text-muted-foreground"
                   >
                     {plan.description}
                   </motion.p>
@@ -163,7 +163,7 @@ export default function PricingFluidPlans({
                 <div className="relative mt-5 h-px">
                   <motion.div
                     aria-hidden="true"
-                    className="absolute inset-0 origin-left bg-border"
+                    className="absolute inset-0 origin-left bg-border rtl:origin-right"
                     variants={{ hide: { scaleX: 0 }, show: { scaleX: 1 } }}
                     transition={{ duration: 0.8, ease, delay: 0.2 + index * 0.05 }}
                   />
@@ -177,16 +177,16 @@ export default function PricingFluidPlans({
                         transition={{ duration: fast + 0.2, ease, delay: 0.2 + index * 0.05 + row * 0.04 }}
                         className="flex items-start gap-3"
                       >
-                        <div aria-hidden="true" className="grid size-5 shrink-0 place-items-center rounded-full bg-foreground/[0.08] text-foreground">
-                          <Check size={12} />
+                        <div aria-hidden="true" className="grid size-5 shrink-0 place-items-center rounded-full bg-secondary text-deep">
+                          <Check size={12} strokeWidth={2.5} />
                         </div>
-                        <p className="min-w-0 text-[length:var(--text-small)] leading-[1.45] text-foreground/85">{feature}</p>
+                        <p className="min-w-0 text-[length:var(--text-small)] font-medium leading-[1.45] text-foreground/90">{feature}</p>
                       </motion.li>
                     ))}
                   </ul>
                 )}
                 {plan.button && (
-                  <a href={plan.button.href} className="btn-primary mt-auto w-full">
+                  <a href={plan.button.href} className={`${index === 1 ? "btn-secondary" : "btn-primary"} mt-auto w-full`}>
                     {plan.button.text}
                   </a>
                 )}

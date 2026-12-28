@@ -4,8 +4,13 @@ import {
   ArrowRight,
   BarChart3,
   BookOpen,
+  Briefcase,
+  Building2,
   Calendar,
+  Camera,
+  Car,
   Cloud,
+  Coffee,
   CreditCard,
   Database,
   FileText,
@@ -14,6 +19,7 @@ import {
   LayoutGrid,
   Mail,
   MessageSquare,
+  Package,
   Plug,
   Receipt,
   ShoppingCart,
@@ -59,6 +65,12 @@ const ICONS: Record<string, LucideIcon> = {
   file: FileText,
   zap: Zap,
   globe: Globe,
+  coffee: Coffee,
+  building: Building2,
+  briefcase: Briefcase,
+  car: Car,
+  package: Package,
+  camera: Camera,
 };
 
 const DEFAULT_ITEMS: Integration[] = [
@@ -101,8 +113,8 @@ export default function IntegrationsTileGrid({
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:items-end lg:gap-12">
           <div className="min-w-0">
             {label && (
-              <motion.div {...rise(0)} className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-1.5 text-[length:var(--text-small)] text-foreground/85">
-                <Sparkle size={12} fill="currentColor" aria-hidden="true" />
+              <motion.div {...rise(0)} className="liquid-glass inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[length:var(--text-small)] font-semibold text-deep">
+                <Sparkle size={12} className="text-deep" fill="currentColor" aria-hidden="true" />
                 <p>{label}</p>
               </motion.div>
             )}
@@ -111,7 +123,7 @@ export default function IntegrationsTileGrid({
           {(description || button) && (
             <div className="min-w-0">
               {description && (
-                <motion.p {...rise(0.12)} className="text-balance text-[length:var(--text-body-lg)] leading-[1.55] text-muted-foreground">
+                <motion.p {...rise(0.12)} className="text-balance text-[length:var(--text-body-lg)] leading-[1.6] text-muted-foreground">
                   {description}
                 </motion.p>
               )}
@@ -119,7 +131,7 @@ export default function IntegrationsTileGrid({
                 <motion.div {...rise(0.18)} className="mt-6">
                   <a href={button.href} className="btn-primary">
                     {button.text}
-                    <ArrowRight size={14} aria-hidden="true" />
+                    <ArrowRight size={14} aria-hidden="true" className="rtl:rotate-180" />
                   </a>
                 </motion.div>
               )}
@@ -135,24 +147,24 @@ export default function IntegrationsTileGrid({
             className="flex snap-x snap-mandatory gap-[var(--gap)] overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:grid lg:snap-none lg:grid-cols-4 lg:overflow-visible xl:grid-cols-6"
           >
             {items.map((item, index) => {
-              const Icon = ICONS[item.icon ?? ""] ?? Plug;
-              const light = index % 2 === 0;
+              const Icon = ICONS[(item.icon ?? "").toLowerCase()] ?? Plug;
+              const dark = index % 2 === 0;
               return (
                 <li key={`${item.name}-${index}`} className="w-[70%] min-w-0 shrink-0 snap-start [perspective:900px] lg:w-auto">
                   <motion.div
                     variants={{ hide: { rotateX: -70, opacity: 0 }, show: { rotateX: 0, opacity: 1 } }}
                     transition={{ duration: base, ease, delay: 0.1 + index * 0.04 }}
                     style={{ transformOrigin: "50% 0%" }}
-                    className="kit-card flex h-full min-h-[clamp(9.5rem,14vw,12rem)] flex-col justify-between gap-6 p-[clamp(1rem,1.8vw,1.5rem)]"
+                    className="kit-card group flex h-full min-h-[clamp(9.5rem,14vw,12rem)] flex-col justify-between gap-6 p-[clamp(1rem,1.8vw,1.5rem)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-deep/20 hover:shadow-[0_18px_36px_-18px_rgba(20,40,32,0.18)]"
                   >
                     <div
                       aria-hidden="true"
-                      className={`grid size-10 place-items-center rounded-lg ${light ? "bg-foreground text-background" : "border border-border bg-secondary text-foreground"}`}
+                      className={`grid size-10 place-items-center rounded-xl transition-transform duration-300 group-hover:scale-105 ${dark ? "bg-deep text-secondary" : "border border-deep/12 bg-secondary text-deep"}`}
                     >
-                      <Icon size={16} />
+                      <Icon size={17} />
                     </div>
-                    <div className="min-w-0">
-                      <p className="text-[length:var(--text-body)] font-medium leading-[1.3] text-foreground [overflow-wrap:anywhere]">{item.name}</p>
+                    <div className="min-w-0 text-start">
+                      <p className="text-[length:var(--text-body)] font-semibold leading-[1.3] text-foreground [overflow-wrap:anywhere]">{item.name}</p>
                       {item.category && (
                         <p className="mt-1 text-[length:var(--text-small)] leading-[1.35] text-muted-foreground [overflow-wrap:anywhere]">{item.category}</p>
                       )}

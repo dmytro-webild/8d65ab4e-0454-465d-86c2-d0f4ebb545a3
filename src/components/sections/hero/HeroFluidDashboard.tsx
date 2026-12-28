@@ -18,7 +18,6 @@ import {
   MessageSquare,
   Settings,
   ShoppingCart,
-  Sparkle,
   Star,
   Users,
   Wallet,
@@ -64,6 +63,7 @@ type HeroFluidDashboardProps = {
   secondaryButton?: Button;
   variant?: "overview" | "board" | "chart";
   dashboard?: Dashboard;
+  logoMarkSrc?: string;
   introDelay?: number;
   className?: string;
 };
@@ -167,6 +167,7 @@ export default function HeroFluidDashboard({
   secondaryButton = { text: "View demo", href: "#contact" },
   variant = "overview",
   dashboard,
+  logoMarkSrc,
   introDelay = 0,
   className = "",
 }: HeroFluidDashboardProps) {
@@ -253,15 +254,15 @@ export default function HeroFluidDashboard({
 
   return (
     <section ref={ref} aria-label="Hero" className={`relative min-h-svh overflow-x-clip lg:flex lg:items-center ${className}`}>
-      <motion.div style={reduce ? undefined : { y: textY, opacity: textFade }} className="relative z-10 mx-auto w-[var(--container)] pb-10 pt-[7rem] lg:pb-3 lg:pt-[5rem]">
-        <div className="lg:w-[47%] lg:pr-[clamp(1rem,3vw,3rem)]">
-          <motion.div {...rise(0)} className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-1.5 text-foreground/85">
-            <Sparkle aria-hidden="true" size={12} fill="currentColor" />
-            <p className="text-[length:var(--text-small)] leading-none">{tag}</p>
+      <motion.div style={reduce ? undefined : { y: textY, opacity: textFade }} className="relative z-10 mx-auto w-[var(--container)] pb-10 pt-[7.5rem] lg:pb-4 lg:pt-[5.5rem]">
+        <div className="lg:w-[47%] lg:pe-[clamp(1rem,3vw,3rem)]">
+          <motion.div {...rise(0)} className="liquid-glass inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-deep">
+            <span className="size-1.5 rounded-full bg-secondary ring-2 ring-deep/15" aria-hidden="true" />
+            <p className="text-[length:var(--text-small)] font-semibold leading-none">{tag}</p>
           </motion.div>
-          <MutedAccentTitle as="h1" text={title} muted={mutedTitle} play delay={introDelay + 0.1} className="mt-6 max-w-[16ch] text-[length:calc(var(--text-display)*0.84)]" />
+          <MutedAccentTitle as="h1" text={title} muted={mutedTitle} play delay={introDelay + 0.1} className="mt-6 max-w-[15ch] text-[length:calc(var(--text-display)*0.86)] font-extrabold text-foreground" />
           {description && (
-            <motion.p {...rise(2)} className="mt-6 max-w-[34rem] text-balance text-[length:var(--text-body-lg)] leading-[1.55] text-muted-foreground">
+            <motion.p {...rise(2)} className="mt-6 max-w-[34rem] text-balance text-[length:var(--text-body-lg)] leading-[1.6] text-muted-foreground">
               {description}
             </motion.p>
           )}
@@ -287,9 +288,9 @@ export default function HeroFluidDashboard({
           initial={reduce ? false : { opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.9, ease, delay: introDelay }}
-          className="h-[calc(var(--fit-h,46rem)*0.62+2.5rem)] w-full lg:absolute lg:bottom-3 lg:left-[calc((100%-var(--container))/2+var(--container)*0.5)] lg:right-0 lg:top-[5rem] lg:h-auto lg:w-auto"
+          className="h-[calc(var(--fit-h,46rem)*0.62+2.5rem)] w-full lg:absolute lg:bottom-3 lg:start-[calc((100%-var(--container))/2+var(--container)*0.5)] lg:end-0 lg:top-[5.25rem] lg:h-auto lg:w-auto"
         >
-        <FluidPanel seed={3} className="size-full rounded-[var(--radius-card)] lg:rounded-r-none">
+        <FluidPanel seed={3} className="size-full rounded-[var(--radius-card)] lg:rounded-e-none">
           <motion.div
             style={reduce ? undefined : ({ rotateX: tilt, scale: shrink, y: lift, transformPerspective: 1400 } as unknown as MotionStyle)}
             className="absolute inset-0 origin-top will-change-transform"
@@ -298,33 +299,44 @@ export default function HeroFluidDashboard({
               style={reduce ? undefined : { rotateX: mouseRotateX, rotateY: mouseRotateY, transformPerspective: 1600 }}
               className="absolute inset-0 will-change-transform"
             >
-            <div ref={winRef} aria-hidden="true" className={`absolute left-[1.25rem] top-[1.25rem] ${fit ? "h-auto" : "h-[46rem]"} w-[40rem] origin-top-left scale-[0.62] lg:left-[11%] lg:top-[11%] lg:h-[50rem] lg:w-[64rem] lg:scale-[0.8] xl:scale-100`}>
+            <div ref={winRef} aria-hidden="true" className={`absolute start-[1.25rem] top-[1.25rem] ${fit ? "h-auto" : "h-[46rem]"} w-[40rem] origin-top-left rtl:origin-top-right scale-[0.62] lg:start-[11%] lg:top-[11%] lg:h-[50rem] lg:w-[64rem] lg:scale-[0.8] xl:scale-100`}>
               <motion.div
                 initial={reduce ? false : { opacity: 0, y: 24, scale: 0.96 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 transition={{ duration: slow * 0.9, ease, delay: settle }}
-                className="flex size-full overflow-hidden rounded-xl border border-foreground/10 bg-background/95 text-foreground"
+                className="flex size-full overflow-hidden rounded-2xl border border-white/60 bg-background/95 text-foreground shadow-[0_28px_60px_-20px_rgba(8,18,14,0.45)] backdrop-blur-xl"
               >
-                <div className="hidden w-[15rem] shrink-0 flex-col border-r border-foreground/10 p-4 lg:flex">
+                <div className="hidden w-[15rem] shrink-0 flex-col border-e border-deep/10 bg-card/70 p-4 lg:flex">
                   {d.appName && (
-                    <div className="flex items-center gap-2 px-2 pt-2">
-                      <svg aria-hidden="true" viewBox="0 0 20 20" className="size-4 fill-current">
-                        <rect x="1" y="1" width="7.5" height="7.5" rx="1.5" />
-                        <rect x="1" y="11.5" width="7.5" height="7.5" rx="1.5" />
-                        <rect x="11.5" y="11.5" width="7.5" height="7.5" rx="1.5" />
-                      </svg>
-                      <p className="text-[length:var(--text-body-lg)] font-medium leading-none tracking-[-0.03em]">{d.appName}</p>
+                    <div className="flex items-center gap-2.5 px-2 pt-2">
+                      {logoMarkSrc ? (
+                        <div className="grid size-7 shrink-0 place-items-center rounded-lg bg-deep p-1.5">
+                          <img src={logoMarkSrc} alt="" className="size-full object-contain" />
+                        </div>
+                      ) : (
+                        <svg aria-hidden="true" viewBox="0 0 20 20" className="size-4 fill-deep">
+                          <rect x="1" y="1" width="7.5" height="7.5" rx="1.5" />
+                          <rect x="1" y="11.5" width="7.5" height="7.5" rx="1.5" />
+                          <rect x="11.5" y="11.5" width="7.5" height="7.5" rx="1.5" />
+                        </svg>
+                      )}
+                      <p className="text-[length:var(--text-body-lg)] font-bold leading-none tracking-[-0.03em] text-deep">{d.appName}</p>
                     </div>
                   )}
-                  {d.menuLabel && <p className="mt-7 px-2 text-[length:var(--text-label)] text-muted-foreground">{d.menuLabel}</p>}
+                  {d.menuLabel && <p className="mt-7 px-2 text-[length:var(--text-label)] font-medium text-muted-foreground">{d.menuLabel}</p>}
                   {nav.length > 0 && (
                     <div className="mt-2 flex flex-col gap-0.5">
                       {nav.map((item, i) => {
                         const Icon = iconFor(item.icon);
+                        const isActive = i === activeIndex;
                         return (
-                          <motion.div key={`${item.label}-${i}`} {...widget(i * 0.5)} className={`flex items-center gap-3 rounded-lg px-2 py-2.5 ${i === activeIndex ? "bg-foreground/[0.07]" : ""}`}>
-                            <Icon aria-hidden="true" size={15} className="shrink-0 text-foreground/80" />
-                            <p className="truncate text-[length:var(--text-small)] leading-none pb-[0.2em] -mb-[0.2em]">{item.label}</p>
+                          <motion.div
+                            key={`${item.label}-${i}`}
+                            {...widget(i * 0.5)}
+                            className={`flex items-center gap-3 rounded-lg px-2.5 py-2.5 ${isActive ? "bg-deep text-primary-foreground" : "text-foreground/80"}`}
+                          >
+                            <Icon aria-hidden="true" size={15} className={`shrink-0 ${isActive ? "text-secondary" : "text-muted-foreground"}`} />
+                            <p className="truncate text-[length:var(--text-small)] font-medium leading-none pb-[0.2em] -mb-[0.2em]">{item.label}</p>
                           </motion.div>
                         );
                       })}
@@ -332,14 +344,14 @@ export default function HeroFluidDashboard({
                   )}
                   {general.length > 0 && (
                     <>
-                      <div className="mx-2 mt-4 h-px bg-foreground/10" />
-                      {d.generalLabel && <p className="mt-5 px-2 text-[length:var(--text-label)] text-muted-foreground">{d.generalLabel}</p>}
+                      <div className="mx-2 mt-4 h-px bg-deep/10" />
+                      {d.generalLabel && <p className="mt-5 px-2 text-[length:var(--text-label)] font-medium text-muted-foreground">{d.generalLabel}</p>}
                       <div className="mt-2 flex flex-col gap-0.5">
                         {general.map((item, i) => {
                           const Icon = iconFor(item.icon);
                           return (
-                            <div key={`${item.label}-${i}`} className="flex items-center gap-3 rounded-lg px-2 py-2.5">
-                              <Icon aria-hidden="true" size={15} className="shrink-0 text-foreground/80" />
+                            <div key={`${item.label}-${i}`} className="flex items-center gap-3 rounded-lg px-2.5 py-2.5">
+                              <Icon aria-hidden="true" size={15} className="shrink-0 text-muted-foreground" />
                               <p className="truncate text-[length:var(--text-small)] leading-none pb-[0.2em] -mb-[0.2em]">{item.label}</p>
                             </div>
                           );
@@ -348,22 +360,22 @@ export default function HeroFluidDashboard({
                     </>
                   )}
                   {d.promo && (
-                    <motion.div {...widget(5)} className="mt-auto rounded-[var(--radius)] border border-foreground/10 bg-card p-4">
-                      <p className="text-[length:var(--text-small)] font-medium">{d.promo.title}</p>
+                    <motion.div {...widget(5)} className="mt-auto rounded-[var(--radius)] bg-deep p-4 text-primary-foreground">
+                      <p className="text-[length:var(--text-small)] font-semibold">{d.promo.title}</p>
                       {d.promo.progress !== undefined && (
-                        <div className="mt-3 h-1 overflow-hidden rounded-full bg-foreground/20">
+                        <div className="mt-3 h-1 overflow-hidden rounded-full bg-white/20">
                           <motion.div
                             initial={reduce ? false : { scaleX: 0 }}
                             animate={{ scaleX: Math.min(1, Math.max(0, d.promo.progress)) }}
                             transition={{ duration: slow, ease, delay: settle + 0.8 }}
-                            className="h-full origin-left rounded-full bg-foreground"
+                            className="h-full origin-left rtl:origin-right rounded-full bg-secondary"
                           />
                         </div>
                       )}
-                      {d.promo.text && <p className="mt-3 text-[length:var(--text-label)] leading-[1.45] text-muted-foreground">{d.promo.text}</p>}
+                      {d.promo.text && <p className="mt-3 text-[length:var(--text-label)] leading-[1.45] text-primary-foreground/75">{d.promo.text}</p>}
                       {d.promo.button && (
-                        <a href={d.promo.button.href} tabIndex={-1} className="mt-3 flex h-9 items-center justify-center whitespace-nowrap rounded-lg bg-foreground px-3 text-background">
-                          <p className="text-[length:var(--text-small)] font-medium">{d.promo.button.text}</p>
+                        <a href={d.promo.button.href} tabIndex={-1} className="mt-3 flex h-9 items-center justify-center whitespace-nowrap rounded-full bg-secondary px-3 text-deep">
+                          <p className="text-[length:var(--text-small)] font-semibold">{d.promo.button.text}</p>
                         </a>
                       )}
                     </motion.div>
@@ -564,24 +576,24 @@ export default function HeroFluidDashboard({
                                     initial={reduce ? false : { scale: 0.8, opacity: 0 }}
                                     animate={{ scale: 1, opacity: 1 }}
                                     transition={{ duration: base, ease, delay: settle + 0.6 + i * 0.08 }}
-                                    className="shrink-0 rounded-full bg-foreground/10 px-2 py-0.5 text-[length:var(--text-label)] tabular-nums"
+                                    className="shrink-0 rounded-full bg-secondary px-2.5 py-0.5 text-[length:var(--text-label)] font-semibold text-deep tabular-nums"
                                   >
                                     {stat.delta}
                                   </motion.p>
                                 )}
                               </div>
                               <div className="mt-4 flex items-end justify-between gap-4">
-                                <div className="flex whitespace-nowrap text-[length:var(--text-h2)] font-medium leading-none tracking-[-0.03em] tabular-nums">
+                                <div className="flex whitespace-nowrap text-[length:var(--text-h2)] font-bold leading-none tracking-[-0.03em] tabular-nums text-deep">
                                   <CountValue value={whole} delay={settle + 0.4 + i * 0.1} />
                                   {cents && <p className="text-muted-foreground">{cents}</p>}
                                 </div>
                                 {stat.points && stat.points.length > 1 && (
-                                  <svg aria-hidden="true" viewBox="0 0 100 40" preserveAspectRatio="none" className="h-9 w-[7.5rem] shrink-0 overflow-visible text-foreground">
+                                  <svg aria-hidden="true" viewBox="0 0 100 40" preserveAspectRatio="none" className="h-9 w-[7.5rem] shrink-0 overflow-visible text-deep">
                                     <motion.path
                                       d={sparkPath(stat.points)}
                                       fill="none"
                                       stroke="currentColor"
-                                      strokeWidth="2"
+                                      strokeWidth="2.2"
                                       strokeLinecap="round"
                                       strokeLinejoin="round"
                                       vectorEffect="non-scaling-stroke"
@@ -599,14 +611,14 @@ export default function HeroFluidDashboard({
                     )}
 
                     {variant === "overview" && d.chart && bars.length > 0 && (
-                      <motion.div {...widget(3)} className="mb-3 rounded-[var(--radius)] border border-foreground/10 bg-card p-5">
+                      <motion.div {...widget(3)} className="mb-3 rounded-[var(--radius)] border border-deep/10 bg-card p-5">
                         <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-                          <p className="text-[length:var(--text-body)] font-medium">{d.chart.title}</p>
+                          <p className="text-[length:var(--text-body)] font-semibold text-deep">{d.chart.title}</p>
                           {legend.length > 0 && (
                             <div className="flex items-center gap-4 text-[length:var(--text-label)] text-muted-foreground">
                               {legend.slice(0, 2).map((item, i) => (
                                 <div key={`${item}-${i}`} className="flex items-center gap-1.5">
-                                  <div aria-hidden="true" className={`size-2 rounded-sm ${i === 0 ? "bg-foreground" : "bg-foreground/25"}`} />
+                                  <div aria-hidden="true" className={`size-2 rounded-sm ${i === 0 ? "bg-deep" : "bg-deep/20"}`} />
                                   <p>{item}</p>
                                 </div>
                               ))}
@@ -614,7 +626,7 @@ export default function HeroFluidDashboard({
                           )}
                         </div>
                         <div className="mt-5 flex gap-4">
-                          <div className="flex h-[11rem] flex-col justify-between text-right text-[length:var(--text-label)] leading-none text-muted-foreground tabular-nums">
+                          <div className="flex h-[11rem] flex-col justify-between text-end text-[length:var(--text-label)] leading-none text-muted-foreground tabular-nums">
                             {ticks.map((tick, i) => (
                               <p key={`${tick}-${i}`}>{compact.format(tick)}</p>
                             ))}
@@ -629,7 +641,7 @@ export default function HeroFluidDashboard({
                                       animate={{ scaleY: 1 }}
                                       transition={{ duration: slow, ease, delay: settle + 0.45 + i * 0.06 }}
                                       style={{ height: `${(bar.target / max) * 100}%` } as CSSProperties}
-                                      className="absolute inset-x-0 bottom-0 origin-bottom rounded-md bg-foreground/20"
+                                      className="absolute inset-x-0 bottom-0 origin-bottom rounded-md bg-deep/12"
                                     />
                                   )}
                                   <motion.div
@@ -637,7 +649,7 @@ export default function HeroFluidDashboard({
                                     animate={{ scaleY: 1 }}
                                     transition={{ duration: slow, ease, delay: settle + 0.6 + i * 0.06 }}
                                     style={{ height: `${(bar.value / max) * 100}%` } as CSSProperties}
-                                    className="absolute inset-x-0 bottom-0 origin-bottom rounded-md bg-foreground"
+                                    className={`absolute inset-x-0 bottom-0 origin-bottom rounded-md ${i === bars.length - 1 ? "bg-deep" : "bg-deep/80"}`}
                                   />
                                 </div>
                               ))}

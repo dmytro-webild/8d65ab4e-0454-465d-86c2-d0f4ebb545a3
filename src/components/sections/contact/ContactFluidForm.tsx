@@ -92,36 +92,36 @@ const ContactFluidForm = ({
     <section aria-label={ariaLabel ?? title} className={cn("relative py-[var(--section-space)] text-foreground", className)}>
       <div className="mx-auto w-[var(--container)]">
         {tag && (
-          <motion.div {...rise(0)} className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-1.5 text-foreground/85">
+          <motion.div {...rise(0)} className="liquid-glass inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-deep">
             <Sparkle aria-hidden="true" size={12} fill="currentColor" />
-            <p className="text-[length:var(--text-small)]">{tag}</p>
+            <p className="text-[length:var(--text-small)] font-semibold">{tag}</p>
           </motion.div>
         )}
         <MutedAccentTitle text={title} muted={mutedTitle} as="h2" className="mt-5 max-w-[18ch] text-[length:var(--text-h1)] [overflow-wrap:anywhere]" />
         <div className="mt-[clamp(2rem,4vw,3.5rem)] grid gap-[var(--gap)] lg:grid-cols-2">
-          <motion.form {...rise(0.1)} onSubmit={form.onSubmit} className="kit-card flex flex-col gap-5 p-6">
+          <motion.form {...rise(0.1)} onSubmit={form.onSubmit} className="kit-card flex flex-col gap-5 p-6 sm:p-7">
             {form.honeypot}
             <div className="grid gap-5 sm:grid-cols-2">
-              <label className="flex flex-col gap-2 text-[length:var(--text-small)] text-muted-foreground">
+              <label className="flex flex-col gap-2 text-start text-[length:var(--text-small)] font-medium text-muted-foreground">
                 {nameLabel}
-                <input type="text" name="name" autoComplete="name" placeholder={placeholders?.name ?? "Your name"} className="h-11 w-full rounded-lg border border-border bg-background px-3 text-[length:var(--text-body)] text-foreground placeholder:text-muted-foreground focus:border-foreground/40 focus:outline-none" />
+                <input type="text" name="name" autoComplete="name" placeholder={placeholders?.name ?? "Your name"} className="h-11 w-full rounded-xl border border-deep/12 bg-background/70 px-3.5 text-start text-[length:var(--text-body)] text-foreground placeholder:text-muted-foreground/75 focus:border-deep/45 focus:bg-card focus:outline-none" />
               </label>
-              <label className="flex flex-col gap-2 text-[length:var(--text-small)] text-muted-foreground">
+              <label className="flex flex-col gap-2 text-start text-[length:var(--text-small)] font-medium text-muted-foreground">
                 {emailLabel}
-                <input type="email" name="email" autoComplete="email" placeholder="you@email.com" className="h-11 w-full rounded-lg border border-border bg-background px-3 text-[length:var(--text-body)] text-foreground placeholder:text-muted-foreground focus:border-foreground/40 focus:outline-none" />
+                <input type="email" name="email" autoComplete="email" placeholder="you@email.com" className="h-11 w-full rounded-xl border border-deep/12 bg-background/70 px-3.5 text-start text-[length:var(--text-body)] text-foreground placeholder:text-muted-foreground/75 focus:border-deep/45 focus:bg-card focus:outline-none" />
               </label>
             </div>
-            <label className="flex flex-col gap-2 text-[length:var(--text-small)] text-muted-foreground">
+            <label className="flex flex-col gap-2 text-start text-[length:var(--text-small)] font-medium text-muted-foreground">
               {companyLabel}
-              <input type="text" name="company" autoComplete="organization" placeholder={placeholders?.company ?? "Your company"} className="h-11 w-full rounded-lg border border-border bg-background px-3 text-[length:var(--text-body)] text-foreground placeholder:text-muted-foreground focus:border-foreground/40 focus:outline-none" />
+              <input type="text" name="company" autoComplete="organization" placeholder={placeholders?.company ?? "Your company"} className="h-11 w-full rounded-xl border border-deep/12 bg-background/70 px-3.5 text-start text-[length:var(--text-body)] text-foreground placeholder:text-muted-foreground/75 focus:border-deep/45 focus:bg-card focus:outline-none" />
             </label>
-            <label className="flex flex-1 flex-col gap-2 text-[length:var(--text-small)] text-muted-foreground">
+            <label className="flex flex-1 flex-col gap-2 text-start text-[length:var(--text-small)] font-medium text-muted-foreground">
               {messageLabel}
-              <textarea name="message" rows={5} placeholder={placeholders?.message ?? "Tell us a little about your team"} className="min-h-32 w-full flex-1 resize-none rounded-lg border border-border bg-background px-3 py-3 text-[length:var(--text-body)] text-foreground placeholder:text-muted-foreground focus:border-foreground/40 focus:outline-none" />
+              <textarea name="message" rows={5} placeholder={placeholders?.message ?? "Tell us a little about your team"} className="min-h-32 w-full flex-1 resize-none rounded-xl border border-deep/12 bg-background/70 px-3.5 py-3 text-start text-[length:var(--text-body)] text-foreground placeholder:text-muted-foreground/75 focus:border-deep/45 focus:bg-card focus:outline-none" />
             </label>
             <button type="submit" disabled={form.sent || form.sending} aria-live="polite" className="btn-primary w-full">
               {form.sent ? successText : form.sending ? sendingText : form.failed ? errorText : submitText}
-              <ArrowRight size={14} aria-hidden="true" />
+              <ArrowRight size={14} aria-hidden="true" className="rtl:rotate-180" />
             </button>
           </motion.form>
           <motion.div
@@ -142,8 +142,8 @@ const ContactFluidForm = ({
                 <motion.div
                   variants={{ hide: { opacity: 0, y: 24, scale: 0.96 }, show: { opacity: 1, y: 0, scale: 1, transition: { duration: base, ease, delay: 0.2, delayChildren: 0.3, staggerChildren: 0.06 } } }}
                   className={cn(
-                    "rounded-[var(--radius)] border border-white/15 bg-black/30 p-3 text-white backdrop-blur-md",
-                    variant === "reply" ? "flex w-max max-w-full items-center gap-3" : "flex w-full max-w-[21rem] flex-col gap-3",
+                    "liquid-glass-dark rounded-full p-3 text-white",
+                    variant === "reply" ? "flex w-max max-w-full items-center gap-3.5 pe-5" : "flex w-full max-w-[21rem] flex-col gap-3 rounded-[var(--radius)]",
                   )}
                 >
                   {variant === "reply" && (
@@ -154,18 +154,23 @@ const ContactFluidForm = ({
                             <motion.div
                               key={index}
                               variants={pop}
-                              className="-ml-2 flex size-8 items-center justify-center overflow-hidden rounded-full border-2 border-black/40 bg-white text-black first:ml-0"
+                              className="-ms-2 flex size-9 items-center justify-center overflow-hidden rounded-full border-2 border-deep bg-white text-deep first:ms-0"
                             >
                               {avatar.imageSrc ? (
                                 <Media src={avatar.imageSrc} alt={avatar.imageAlt ?? ""} loading="lazy" decoding="async" className="size-full object-cover saturate-[0.9]" />
                               ) : (
-                                <p className="text-[length:var(--text-label)] font-medium leading-none">{avatar.initials}</p>
+                                <p className="text-[length:var(--text-label)] font-semibold leading-none">{avatar.initials}</p>
                               )}
                             </motion.div>
                           ))}
                         </div>
                       )}
-                      {note && <motion.p variants={row} className="whitespace-nowrap text-[length:var(--text-small)] leading-[1.3]">{note}</motion.p>}
+                      {note && (
+                        <motion.div variants={row} className="flex items-center gap-2 whitespace-nowrap text-[length:var(--text-small)] font-medium leading-[1.3]">
+                          <span className="size-2 rounded-full bg-secondary" aria-hidden="true" />
+                          <p>{note}</p>
+                        </motion.div>
+                      )}
                     </>
                   )}
                   {variant === "calendar" && (

@@ -67,7 +67,7 @@ const BeforeAfterSplitSlider = ({
 
       const setPositions = (value: number) => {
         width = wrap.getBoundingClientRect().width;
-        gsap.set(handle, { x: (value / 100) * width, left: 0 });
+        gsap.set(handle, { x: (value / 100) * width, left: 0, right: "auto" });
         apply(value);
       };
 
@@ -170,6 +170,7 @@ const BeforeAfterSplitSlider = ({
 
       <div
         ref={handleRef}
+        dir="ltr"
         role="slider"
         tabIndex={0}
         aria-label={ariaLabel}
@@ -177,7 +178,7 @@ const BeforeAfterSplitSlider = ({
         aria-valuemax={100}
         aria-valuenow={initial}
         className={cn(
-          "group absolute bottom-0 left-0 top-0 z-[3] -ml-[2px] flex h-full w-[4px] cursor-ew-resize touch-none items-center justify-center bg-foreground shadow-[0_0_0_1px_color-mix(in_srgb,var(--background)_70%,transparent)] transition-colors duration-300 focus-visible:outline-none",
+          "group absolute bottom-0 left-0 right-auto top-0 z-[3] -ml-[2px] flex h-full w-[4px] cursor-ew-resize touch-none items-center justify-center bg-foreground shadow-[0_0_0_1px_color-mix(in_srgb,var(--background)_70%,transparent)] transition-colors duration-300 focus-visible:outline-none",
           handleBarClassName,
         )}
       >

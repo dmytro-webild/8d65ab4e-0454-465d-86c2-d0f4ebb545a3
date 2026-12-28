@@ -415,7 +415,7 @@ export default function FeaturesFluidUseCases({
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:items-end lg:gap-12">
           <div className="min-w-0">
             {label && (
-              <motion.div {...rise(0)} className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-1.5 text-[length:var(--text-small)] text-foreground/85">
+              <motion.div {...rise(0)} className="liquid-glass inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[length:var(--text-small)] font-semibold text-deep">
                 <Sparkle size={12} fill="currentColor" aria-hidden="true" />
                 <p>{label}</p>
               </motion.div>
@@ -425,7 +425,7 @@ export default function FeaturesFluidUseCases({
           {(description || button) && (
             <div className="min-w-0">
               {description && (
-                <motion.p {...rise(0.12)} className="text-balance text-[length:var(--text-body-lg)] leading-[1.55] text-muted-foreground">
+                <motion.p {...rise(0.12)} className="text-balance text-[length:var(--text-body-lg)] leading-[1.6] text-muted-foreground">
                   {description}
                 </motion.p>
               )}
@@ -433,7 +433,7 @@ export default function FeaturesFluidUseCases({
                 <motion.div {...rise(0.18)} className="mt-6">
                   <a href={button.href} className="btn-primary">
                     {button.text}
-                    <ArrowRight size={14} aria-hidden="true" />
+                    <ArrowRight size={14} aria-hidden="true" className="rtl:rotate-180" />
                   </a>
                 </motion.div>
               )}
@@ -459,7 +459,7 @@ export default function FeaturesFluidUseCases({
                   {index > 0 && (
                     <motion.div
                       aria-hidden="true"
-                      className="absolute inset-x-0 top-0 h-px origin-left bg-border"
+                      className="absolute inset-x-0 top-0 h-px origin-left bg-border rtl:origin-right"
                       variants={{ hide: { scaleX: 0 }, show: { scaleX: 1 } }}
                       transition={{ duration: 0.8, ease, delay: 0.2 + index * 0.05 }}
                     />
@@ -468,32 +468,34 @@ export default function FeaturesFluidUseCases({
                     type="button"
                     onClick={() => select(index)}
                     aria-expanded={open}
-                    className="flex w-full items-center gap-[clamp(1rem,2.5vw,2rem)] py-[clamp(1.1rem,1.8vw,1.5rem)] text-left"
+                    className="flex w-full items-center gap-[clamp(1rem,2.5vw,2rem)] py-[clamp(1.1rem,1.8vw,1.5rem)] text-start"
                   >
-                    <p aria-hidden="true" className="w-6 shrink-0 text-[length:var(--text-small)] tabular-nums text-muted-foreground">{String(index + 1).padStart(2, "0")}</p>
-                    <p className={`min-w-0 flex-1 text-[length:var(--text-body-lg)] font-medium leading-[1.3] tracking-[-0.01em] transition-colors duration-300 [overflow-wrap:anywhere] ${open ? "text-foreground" : "text-foreground/80"}`}>
+                    <p aria-hidden="true" className="w-6 shrink-0 text-[length:var(--text-small)] font-semibold tabular-nums text-muted-foreground">{String(index + 1).padStart(2, "0")}</p>
+                    <p className={`min-w-0 flex-1 text-[length:var(--text-body-lg)] font-semibold leading-[1.3] tracking-[-0.01em] transition-colors duration-300 [overflow-wrap:anywhere] ${open ? "text-deep" : "text-foreground/75"}`}>
                       {item.title}
                     </p>
                     <div
                       aria-hidden="true"
-                      className={`size-2 shrink-0 rounded-full border transition-colors duration-300 ${open ? "border-foreground bg-foreground" : "border-muted-foreground bg-transparent"}`}
+                      className={`size-2.5 shrink-0 rounded-full border transition-colors duration-300 ${open ? "border-deep bg-secondary ring-2 ring-deep/15" : "border-muted-foreground bg-transparent"}`}
                     />
                   </button>
                   <div className={`grid transition-[grid-template-rows] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
                     <div className="min-h-0 overflow-hidden">
-                      <div className={`pb-[clamp(1.25rem,2vw,1.75rem)] pl-[calc(1.5rem+clamp(1rem,2.5vw,2rem))] transition-[opacity,transform] duration-300 ease-out ${open ? "translate-y-0 opacity-100 delay-150" : "-translate-y-1 opacity-0"}`}>
+                      <div className={`pb-[clamp(1.25rem,2vw,1.75rem)] ps-[calc(1.5rem+clamp(1rem,2.5vw,2rem))] text-start transition-[opacity,transform] duration-300 ease-out ${open ? "translate-y-0 opacity-100 delay-150" : "-translate-y-1 opacity-0"}`}>
                         {item.heading && (
-                          <h3 className="text-balance text-[length:var(--text-h3)] font-medium leading-[1.2] tracking-[-0.02em]">{item.heading}</h3>
+                          <h3 className="text-balance text-[length:var(--text-h3)] font-bold leading-[1.25] tracking-[-0.02em] text-deep">{item.heading}</h3>
                         )}
                         {item.description && (
-                          <p className="mt-3 max-w-[46ch] text-balance text-[length:var(--text-body)] leading-[1.55] text-muted-foreground">{item.description}</p>
+                          <p className="mt-3 max-w-[46ch] text-balance text-[length:var(--text-body)] leading-[1.6] text-muted-foreground">{item.description}</p>
                         )}
                         {item.points && item.points.length > 0 && (
                           <ul className="mt-5 flex flex-col gap-2.5">
                             {item.points.map((point) => (
                               <li key={point} className="flex items-start gap-2.5">
-                                <Check size={14} className="mt-[0.3em] shrink-0 text-foreground/80" aria-hidden="true" />
-                                <p className="text-[length:var(--text-small)] leading-[1.45] text-foreground/85">{point}</p>
+                                <div className="mt-[0.15em] grid size-4 shrink-0 place-items-center rounded-full bg-secondary text-deep" aria-hidden="true">
+                                  <Check size={10} strokeWidth={2.75} />
+                                </div>
+                                <p className="text-[length:var(--text-small)] font-medium leading-[1.45] text-foreground/90">{point}</p>
                               </li>
                             ))}
                           </ul>
@@ -528,7 +530,7 @@ export default function FeaturesFluidUseCases({
                       show: { opacity: 1, y: 0 },
                     }}
                     transition={{ duration: base, ease, delay: 0.45 }}
-                    className="grid w-full max-w-[26rem] rounded-[var(--radius)] border border-white/15 bg-black/30 p-[clamp(0.875rem,1.6vw,1.25rem)] text-white backdrop-blur-md"
+                    className="liquid-glass-dark grid w-full max-w-[26rem] rounded-[var(--radius)] p-[clamp(0.875rem,1.6vw,1.25rem)] text-white"
                   >
                     {items.map((item, index) =>
                       item.panel ? (

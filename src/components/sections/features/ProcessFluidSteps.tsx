@@ -819,11 +819,11 @@ const StepCard = ({ step, index }: { step: Step; index: number }) => {
           </div>
         </motion.div>
       </motion.div>
-      <div className="flex flex-1 flex-col px-3 pb-4 pt-6">
-        <p aria-hidden="true" className="text-[length:var(--text-small)] tabular-nums text-muted-foreground">{String(index + 1).padStart(2, "0")}</p>
-        <h3 className="mt-4 text-balance text-[length:var(--text-h3)] font-medium tracking-[-0.02em] [overflow-wrap:anywhere]">{step.title}</h3>
+      <div className="flex flex-1 flex-col px-3 pb-4 pt-6 text-start">
+        <p aria-hidden="true" className="text-[length:var(--text-small)] font-semibold tabular-nums text-muted-foreground">{String(index + 1).padStart(2, "0")}</p>
+        <h3 className="mt-3 text-balance text-[length:var(--text-h3)] font-bold tracking-[-0.02em] text-deep [overflow-wrap:anywhere]">{step.title}</h3>
         {step.description && (
-          <p className="mt-3 text-balance text-[length:var(--text-body)] leading-[1.55] text-muted-foreground">{step.description}</p>
+          <p className="mt-2.5 text-balance text-[length:var(--text-body)] leading-[1.6] text-muted-foreground">{step.description}</p>
         )}
       </div>
     </li>
@@ -854,9 +854,9 @@ export default function ProcessFluidSteps({
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:items-end lg:gap-12">
           <div className="min-w-0">
             {tag && (
-              <motion.div {...follow(0)} className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-1.5 text-foreground/85">
+              <motion.div {...follow(0)} className="liquid-glass inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-deep">
                 <Sparkle aria-hidden="true" size={12} fill="currentColor" />
-                <p className="text-[length:var(--text-small)]">{tag}</p>
+                <p className="text-[length:var(--text-small)] font-semibold">{tag}</p>
               </motion.div>
             )}
             <MutedAccentTitle text={title} muted={mutedTitle} as="h2" className="mt-5 max-w-[18ch] text-[length:var(--text-h1)] [overflow-wrap:anywhere]" />
@@ -864,7 +864,7 @@ export default function ProcessFluidSteps({
           {(description || primaryButton) && (
             <div className="min-w-0">
               {description && (
-                <motion.p {...follow(0.12)} className="text-balance text-[length:var(--text-body-lg)] leading-[1.55] text-muted-foreground">
+                <motion.p {...follow(0.12)} className="text-balance text-[length:var(--text-body-lg)] leading-[1.6] text-muted-foreground">
                   {description}
                 </motion.p>
               )}
@@ -872,7 +872,7 @@ export default function ProcessFluidSteps({
                 <motion.div {...follow(0.18)} className="mt-6">
                   <a href={primaryButton.href} className="btn-primary">
                     {primaryButton.text}
-                    <ArrowRight aria-hidden="true" size={14} />
+                    <ArrowRight aria-hidden="true" size={14} className="rtl:rotate-180" />
                   </a>
                 </motion.div>
               )}

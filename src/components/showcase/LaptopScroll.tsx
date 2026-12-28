@@ -23,6 +23,7 @@ import { localModelSrc } from "@/components/kit/localModelSrc";
 import { useWebildHold } from "@/components/kit/webildReady";
 import { createRenderer, releaseRenderer } from "@/components/kit/webgl";
 import MutedAccentTitle from "@/components/kit/MutedAccentTitle";
+import { useLocale } from "@/contexts/locale";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -111,9 +112,13 @@ const axisTicks = (max: number) => {
   return Array.from({ length: count + 1 }, (_, i) => Number(((count - i) * step).toPrecision(12)));
 };
 
-const statusToneClass = (value?: string) => {
+const isLiveStatus = (value?: string) => {
   const v = (value ?? "").toLowerCase();
-  if (v.includes("live") || v.includes("deploy")) {
+  return v.includes("live") || v.includes("deploy") || v.includes("مباشر") || v.includes("تم الإطلاق");
+};
+
+const statusToneClass = (value?: string) => {
+  if (isLiveStatus(value)) {
     return "bg-secondary text-secondary-foreground";
   }
   return "bg-foreground/10 text-foreground";
@@ -215,19 +220,33 @@ const wrapCanvasText = (ctx: CanvasRenderingContext2D, text: string, maxWidth: n
   return lines;
 };
 
-const paintDashboardTexture = (el: Element, dashboard: LaptopDashboardData): THREE.CanvasTexture => {
+const paintDashboardTexture = (
+  el: Element,
+  dashboard: LaptopDashboardData,
+  isRtl: boolean,
+): THREE.CanvasTexture => {
   const styles = getComputedStyle(el);
   const read = (token: string, fallback: string) => styles.getPropertyValue(token).trim() || fallback;
   const bg = read("--background", "#f5f4ef");
   const fg = read("--foreground", "#191919");
-  const card = read("--card", "#ecebe7");
-  const mutedFg = read("--muted-foreground", "#666664");
-  const border = read("--border", "#d9d8d4");
+  const card = read("--card", "#ffffff");
+  const mutedFg = read("--muted-foreground", "#557065");
+  const border = read("--border", "#d6ddd7");
   const accent = read("--accent", "#142820");
   const deep = read("--deep", accent);
   const primaryFg = read("--primary-foreground", bg);
   const secondary = read("--secondary", "#c5f4a4");
-  const secondaryFg = read("--secondary-foreground", "#191919");
+  const secondaryFg = read("--secondary-foreground", "#142820");
+
+  const fontFamily = isRtl
+    ? '"IBM Plex Sans Arabic", "Manrope", system-ui, sans-serif'
+    : '"Manrope", system-ui, sans-serif';
+  const font = (weight: number, size: number) => `${weight} ${size}px ${fontFamily}`;
+  const fx = (x: number, w = 0) => (isRtl ? VIRTUAL_W - x - w : x);
+  const tx = (x: number) => (isRtl ? VIRTUAL_W - x : x);
+  const alignStart: CanvasTextAlign = isRtl ? "right" : "left";
+  const alignEnd: CanvasTextAlign = isRtl ? "left" : "right";
+  const dirAttr: CanvasDirection = isRtl ? "rtl" : "ltr";
 
   const canvas = document.createElement("canvas");
   canvas.width = VIRTUAL_W * 1.5;
@@ -235,12 +254,15 @@ const paintDashboardTexture = (el: Element, dashboard: LaptopDashboardData): THR
   const ctx = canvas.getContext("2d");
   if (!ctx) return new THREE.CanvasTexture(canvas);
   ctx.scale(1.5, 1.5);
+  ctx.direction = dirAttr;
+  ctx.textAlign = alignStart;
 
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, VIRTUAL_W, VIRTUAL_H);
 
-  // Subtle ambient wash at top-right inside dashboard
-  const glow = ctx.createRadialGradient(VIRTUAL_W - 80, 40, 20, VIRTUAL_W - 80, 40, 360);
+  // Subtle ambient wash at top-end inside dashboard
+  const glowX = tx(VIRTUAL_W - 80);
+  const glow = ctx.createRadialGradient(glowX, 40, 20, glowX, 40, 360);
   glow.addColorStop(0, "rgba(197, 244, 164, 0.18)");
   glow.addColorStop(1, "rgba(197, 244, 164, 0)");
   ctx.fillStyle = glow;
@@ -249,27 +271,28 @@ const paintDashboardTexture = (el: Element, dashboard: LaptopDashboardData): THR
   // Sidebar
   const sidebarW = 208;
   ctx.fillStyle = card;
-  ctx.fillRect(0, 0, sidebarW, VIRTUAL_H);
+  ctx.fillRect(fx(0, sidebarW), 0, sidebarW, VIRTUAL_H);
   ctx.fillStyle = border;
-  ctx.fillRect(sidebarW, 0, 1, VIRTUAL_H);
+  ctx.fillRect(fx(sidebarW, 1), 0, 1, VIRTUAL_H);
 
   // Brand mark
   ctx.fillStyle = accent;
-  roundRect(ctx, 22, 22, 8, 8, 2);
+  roundRect(ctx, fx(22, 8), 22, 8, 8, 2);
   ctx.fill();
-  roundRect(ctx, 22, 33, 8, 8, 2);
+  roundRect(ctx, fx(22, 8), 33, 8, 8, 2);
   ctx.fill();
-  roundRect(ctx, 33, 33, 8, 8, 2);
+  roundRect(ctx, fx(33, 8), 33, 8, 8, 2);
   ctx.fill();
 
   ctx.fillStyle = fg;
-  ctx.font = '600 16px "Plus Jakarta Sans", system-ui, sans-serif';
-  ctx.fillText(dashboard.appName ?? "Studio", 50, 37);
+  ctx.font = font(600, 16);
+  ctx.textAlign = alignStart;
+  ctx.fillText(dashboard.appName ?? "Studio", tx(50), 37);
 
   if (dashboard.menuLabel) {
     ctx.fillStyle = mutedFg;
-    ctx.font = '500 11px "Plus Jakarta Sans", system-ui, sans-serif';
-    ctx.fillText(dashboard.menuLabel, 24, 72);
+    ctx.font = font(500, 11);
+    ctx.fillText(dashboard.menuLabel, tx(24), 72);
   }
 
   const navItems = dashboard.navItems ?? [];
@@ -278,35 +301,37 @@ const paintDashboardTexture = (el: Element, dashboard: LaptopDashboardData): THR
     const y = 84 + i * 34;
     if (i === activeIndex) {
       ctx.fillStyle = deep;
-      roundRect(ctx, 14, y, sidebarW - 28, 30, 7);
+      roundRect(ctx, fx(14, sidebarW - 28), y, sidebarW - 28, 30, 7);
       ctx.fill();
       ctx.fillStyle = secondary;
       ctx.beginPath();
-      ctx.arc(28, y + 15, 3, 0, Math.PI * 2);
+      ctx.arc(tx(28), y + 15, 3, 0, Math.PI * 2);
       ctx.fill();
       ctx.fillStyle = primaryFg;
     } else {
       ctx.fillStyle = mutedFg;
       ctx.beginPath();
-      ctx.arc(28, y + 15, 2.5, 0, Math.PI * 2);
+      ctx.arc(tx(28), y + 15, 2.5, 0, Math.PI * 2);
       ctx.fill();
       ctx.fillStyle = fg;
     }
-    ctx.font = '500 12.5px "Plus Jakarta Sans", system-ui, sans-serif';
-    ctx.fillText(item.label, 42, y + 19);
+    ctx.font = font(500, 12.5);
+    ctx.textAlign = alignStart;
+    ctx.fillText(item.label, tx(42), y + 19);
   });
 
   const generalItems = dashboard.generalItems ?? [];
   if (generalItems.length > 0) {
     const dividerY = 84 + Math.min(5, navItems.length) * 34 + 12;
     ctx.fillStyle = border;
-    ctx.fillRect(22, dividerY, sidebarW - 44, 1);
+    ctx.fillRect(fx(22, sidebarW - 44), dividerY, sidebarW - 44, 1);
 
     let gy = dividerY + 20;
     if (dashboard.generalLabel) {
       ctx.fillStyle = mutedFg;
-      ctx.font = '500 11px "Plus Jakarta Sans", system-ui, sans-serif';
-      ctx.fillText(dashboard.generalLabel, 24, gy);
+      ctx.font = font(500, 11);
+      ctx.textAlign = alignStart;
+      ctx.fillText(dashboard.generalLabel, tx(24), gy);
       gy += 10;
     }
 
@@ -314,12 +339,13 @@ const paintDashboardTexture = (el: Element, dashboard: LaptopDashboardData): THR
       const y = gy + i * 30;
       ctx.fillStyle = mutedFg;
       ctx.beginPath();
-      ctx.arc(28, y + 14, 2.5, 0, Math.PI * 2);
+      ctx.arc(tx(28), y + 14, 2.5, 0, Math.PI * 2);
       ctx.fill();
       ctx.fillStyle = fg;
       ctx.globalAlpha = 0.75;
-      ctx.font = '400 12px "Plus Jakarta Sans", system-ui, sans-serif';
-      ctx.fillText(item.label, 42, y + 18);
+      ctx.font = font(400, 12);
+      ctx.textAlign = alignStart;
+      ctx.fillText(item.label, tx(42), y + 18);
       ctx.globalAlpha = 1;
     });
   }
@@ -328,76 +354,88 @@ const paintDashboardTexture = (el: Element, dashboard: LaptopDashboardData): THR
     const promoH = 136;
     const py = VIRTUAL_H - promoH - 14;
     ctx.fillStyle = deep;
-    roundRect(ctx, 14, py, sidebarW - 28, promoH, 10);
+    roundRect(ctx, fx(14, sidebarW - 28), py, sidebarW - 28, promoH, 10);
     ctx.fill();
     ctx.fillStyle = primaryFg;
-    ctx.font = '600 12.5px "Plus Jakarta Sans", system-ui, sans-serif';
-    ctx.fillText(dashboard.promo.title, 28, py + 26);
+    ctx.font = font(600, 12.5);
+    ctx.textAlign = alignStart;
+    ctx.fillText(dashboard.promo.title, tx(28), py + 26);
 
     let textTopY = py + 52;
     if (dashboard.promo.progress !== undefined) {
+      const trackW = sidebarW - 56;
       ctx.fillStyle = "rgba(245,244,239,0.22)";
-      roundRect(ctx, 28, py + 38, sidebarW - 56, 4, 2);
+      roundRect(ctx, fx(28, trackW), py + 38, trackW, 4, 2);
       ctx.fill();
       ctx.fillStyle = secondary;
       const p = Math.min(1, Math.max(0, dashboard.promo.progress));
-      roundRect(ctx, 28, py + 38, (sidebarW - 56) * p, 4, 2);
+      const fillW = trackW * p;
+      roundRect(ctx, fx(28, fillW), py + 38, fillW, 4, 2);
       ctx.fill();
       textTopY = py + 58;
     }
 
     if (dashboard.promo.text) {
       ctx.fillStyle = "rgba(255,255,255,0.7)";
-      ctx.font = '400 10.5px "Plus Jakarta Sans", system-ui, sans-serif';
+      ctx.font = font(400, 10.5);
+      ctx.textAlign = alignStart;
       const lines = wrapCanvasText(ctx, dashboard.promo.text, sidebarW - 56).slice(0, 2);
       lines.forEach((line, i) => {
-        ctx.fillText(line, 28, textTopY + i * 14.5);
+        ctx.fillText(line, tx(28), textTopY + i * 14.5);
       });
     }
 
     if (dashboard.promo.button) {
+      const btnW = sidebarW - 56;
+      const btnX = fx(28, btnW);
       ctx.fillStyle = secondary;
-      roundRect(ctx, 28, py + promoH - 42, sidebarW - 56, 28, 7);
+      roundRect(ctx, btnX, py + promoH - 42, btnW, 28, 7);
       ctx.fill();
       ctx.fillStyle = secondaryFg;
-      ctx.font = '600 11.5px "Plus Jakarta Sans", system-ui, sans-serif';
+      ctx.font = font(600, 11.5);
       ctx.textAlign = "center";
-      ctx.fillText(dashboard.promo.button.text, 28 + (sidebarW - 56) / 2, py + promoH - 24);
-      ctx.textAlign = "left";
+      ctx.fillText(dashboard.promo.button.text, btnX + btnW / 2, py + promoH - 24);
+      ctx.textAlign = alignStart;
     }
   }
 
   // Top bar
   ctx.fillStyle = border;
-  ctx.fillRect(sidebarW + 1, 52, VIRTUAL_W - sidebarW, 1);
+  ctx.fillRect(fx(sidebarW + 1, VIRTUAL_W - sidebarW), 52, VIRTUAL_W - sidebarW, 1);
   ctx.fillStyle = fg;
-  ctx.font = '600 13px "Plus Jakarta Sans", system-ui, sans-serif';
-  ctx.fillText(dashboard.pageTitle ?? "", sidebarW + 28, 32);
+  ctx.font = font(600, 13);
+  ctx.textAlign = alignStart;
+  ctx.fillText(dashboard.pageTitle ?? "", tx(sidebarW + 28), 32);
 
   // Live indicator pill
+  const liveLabel = isRtl ? "مباشر" : "Live";
+  ctx.font = font(500, 10.5);
+  const livePillW = Math.max(74, Math.ceil(ctx.measureText(liveLabel).width) + 34);
+  const livePillLocalX = VIRTUAL_W - 28 - livePillW;
   ctx.fillStyle = card;
-  roundRect(ctx, VIRTUAL_W - 102, 16, 74, 22, 11);
+  roundRect(ctx, fx(livePillLocalX, livePillW), 16, livePillW, 22, 11);
   ctx.fill();
   ctx.fillStyle = accent;
   ctx.beginPath();
-  ctx.arc(VIRTUAL_W - 88, 27, 3.5, 0, Math.PI * 2);
+  ctx.arc(tx(livePillLocalX + 14), 27, 3.5, 0, Math.PI * 2);
   ctx.fill();
   ctx.fillStyle = fg;
-  ctx.font = '500 10.5px "Plus Jakarta Sans", system-ui, sans-serif';
-  ctx.fillText("Live", VIRTUAL_W - 77, 31);
+  ctx.textAlign = alignStart;
+  ctx.fillText(liveLabel, tx(livePillLocalX + 25), 31);
 
   // Greeting
   const contentX = sidebarW + 28;
   const contentW = VIRTUAL_W - sidebarW - 56;
+  ctx.textAlign = alignStart;
   if (dashboard.greeting) {
     ctx.fillStyle = fg;
-    ctx.font = '400 30px "Plus Jakarta Sans", system-ui, sans-serif';
-    ctx.fillText(dashboard.greeting, contentX, 94);
+    ctx.font = font(isRtl ? 500 : 400, isRtl ? 28 : 30);
+    ctx.fillText(dashboard.greeting, tx(contentX), 94);
   }
   if (dashboard.subline) {
     ctx.fillStyle = mutedFg;
-    ctx.font = '400 12.5px "Plus Jakarta Sans", system-ui, sans-serif';
-    ctx.fillText(dashboard.subline, contentX, 116);
+    ctx.font = font(400, 12.5);
+    ctx.fillText(dashboard.subline, tx(contentX), 116);
   }
 
   // Stats
@@ -406,44 +444,51 @@ const paintDashboardTexture = (el: Element, dashboard: LaptopDashboardData): THR
   const statW = (contentW - statGap) / Math.max(1, stats.length);
   stats.forEach((stat, i) => {
     const sx = contentX + i * (statW + statGap);
+    const cardX = fx(sx, statW);
     const sy = 132;
     ctx.fillStyle = card;
-    roundRect(ctx, sx, sy, statW, 102, 12);
+    roundRect(ctx, cardX, sy, statW, 102, 12);
     ctx.fill();
     ctx.strokeStyle = border;
     ctx.lineWidth = 1;
-    roundRect(ctx, sx, sy, statW, 102, 12);
+    roundRect(ctx, cardX, sy, statW, 102, 12);
     ctx.stroke();
 
     ctx.fillStyle = mutedFg;
-    ctx.font = '500 12px "Plus Jakarta Sans", system-ui, sans-serif';
-    ctx.fillText(stat.label, sx + 18, sy + 28);
+    ctx.font = font(500, 12);
+    ctx.textAlign = alignStart;
+    ctx.fillText(stat.label, tx(sx + 18), sy + 28);
 
     if (stat.delta) {
+      const deltaX = fx(sx + statW - 64, 48);
       ctx.fillStyle = secondary;
-      roundRect(ctx, sx + statW - 64, sy + 14, 48, 22, 11);
+      roundRect(ctx, deltaX, sy + 14, 48, 22, 11);
       ctx.fill();
       ctx.fillStyle = secondaryFg;
-      ctx.font = '600 10.5px "Plus Jakarta Sans", system-ui, sans-serif';
+      ctx.font = font(600, 10.5);
       ctx.textAlign = "center";
-      ctx.fillText(stat.delta, sx + statW - 40, sy + 29);
-      ctx.textAlign = "left";
+      if (!/[\u0600-\u06FF]/.test(stat.delta)) ctx.direction = "ltr";
+      ctx.fillText(stat.delta, deltaX + 24, sy + 29);
+      ctx.direction = dirAttr;
+      ctx.textAlign = alignStart;
     }
 
     ctx.fillStyle = fg;
-    ctx.font = '600 28px "Plus Jakarta Sans", system-ui, sans-serif';
-    ctx.fillText(stat.value, sx + 18, sy + 74);
+    ctx.font = font(600, isRtl ? 24 : 28);
+    ctx.textAlign = alignStart;
+    ctx.fillText(stat.value, tx(sx + 18), sy + 74);
 
     if (stat.points && stat.points.length > 1) {
       const min = Math.min(...stat.points);
       const span = Math.max(...stat.points) - min || 1;
+      const sparkX = fx(sx + statW - 116, 96);
       ctx.strokeStyle = accent;
       ctx.lineWidth = 2.2;
       ctx.lineJoin = "round";
       ctx.lineCap = "round";
       ctx.beginPath();
       stat.points.forEach((pt, idx) => {
-        const px = sx + statW - 116 + (idx / (stat.points!.length - 1)) * 96;
+        const px = sparkX + (idx / (stat.points!.length - 1)) * 96;
         const py = sy + 78 - ((pt - min) / span) * 28;
         if (idx === 0) ctx.moveTo(px, py);
         else ctx.lineTo(px, py);
@@ -461,34 +506,37 @@ const paintDashboardTexture = (el: Element, dashboard: LaptopDashboardData): THR
 
   // Chart card
   if (dashboard.chart) {
+    const chartCardX = fx(contentX, chartW);
     ctx.fillStyle = card;
-    roundRect(ctx, contentX, lowerY, chartW, lowerH, 12);
+    roundRect(ctx, chartCardX, lowerY, chartW, lowerH, 12);
     ctx.fill();
     ctx.strokeStyle = border;
-    roundRect(ctx, contentX, lowerY, chartW, lowerH, 12);
+    roundRect(ctx, chartCardX, lowerY, chartW, lowerH, 12);
     ctx.stroke();
 
     ctx.fillStyle = fg;
-    ctx.font = '600 14px "Plus Jakarta Sans", system-ui, sans-serif';
-    ctx.fillText(dashboard.chart.title, contentX + 18, lowerY + 28);
+    ctx.font = font(600, 14);
+    ctx.textAlign = alignStart;
+    ctx.fillText(dashboard.chart.title, tx(contentX + 18), lowerY + 28);
 
     if (dashboard.chart.legend && dashboard.chart.legend.length > 0) {
       const legendItems = dashboard.chart.legend.slice(0, 2);
-      ctx.font = '400 10.5px "Plus Jakarta Sans", system-ui, sans-serif';
+      ctx.font = font(400, 10.5);
       let cursorX = contentX + chartW - 18;
       for (let i = legendItems.length - 1; i >= 0; i--) {
         const labelText = legendItems[i];
         const textW = ctx.measureText(labelText).width;
-        const textX = cursorX - textW;
+        const textLocalX = cursorX - textW;
         ctx.fillStyle = mutedFg;
         ctx.textAlign = "left";
-        ctx.fillText(labelText, textX, lowerY + 27);
-        const swatchX = textX - 14;
+        ctx.fillText(labelText, fx(textLocalX, textW), lowerY + 27);
+        const swatchLocalX = textLocalX - 14;
         ctx.fillStyle = i === 0 ? accent : border;
-        roundRect(ctx, swatchX, lowerY + 19.5, 8, 8, 2);
+        roundRect(ctx, fx(swatchLocalX, 8), lowerY + 19.5, 8, 8, 2);
         ctx.fill();
-        cursorX = swatchX - 12;
+        cursorX = swatchLocalX - 12;
       }
+      ctx.textAlign = alignStart;
     }
 
     const bars = dashboard.chart.bars;
@@ -503,22 +551,22 @@ const paintDashboardTexture = (el: Element, dashboard: LaptopDashboardData): THR
 
     // Y-axis ticks
     ctx.fillStyle = mutedFg;
-    ctx.font = '400 10px "Plus Jakarta Sans", system-ui, sans-serif';
-    ctx.textAlign = "right";
+    ctx.font = font(400, 10);
+    ctx.textAlign = alignEnd;
     const tickDenominator = Math.max(1, ticks.length - 1);
     ticks.forEach((tick, i) => {
       const ty = areaY + (i / tickDenominator) * areaH + 3;
-      ctx.fillText(String(tick), contentX + 18 + yAxisW, ty);
+      ctx.fillText(String(tick), tx(contentX + 18 + yAxisW), ty);
     });
-    ctx.textAlign = "left";
+    ctx.textAlign = alignStart;
 
     // Baseline under bars
     ctx.fillStyle = border;
-    ctx.fillRect(areaX, areaY + areaH, areaW, 1);
+    ctx.fillRect(fx(areaX, areaW), areaY + areaH, areaW, 1);
 
     bars.forEach((bar, i) => {
-      const bx = areaX + i * slotW + slotW * 0.12;
       const bw = slotW * 0.76;
+      const bx = fx(areaX + i * slotW + slotW * 0.12, bw);
       if (bar.target !== undefined) {
         const th = (bar.target / maxVal) * areaH;
         ctx.fillStyle = border;
@@ -534,62 +582,67 @@ const paintDashboardTexture = (el: Element, dashboard: LaptopDashboardData): THR
       ctx.restore();
 
       ctx.fillStyle = mutedFg;
-      ctx.font = '500 11px "Plus Jakarta Sans", system-ui, sans-serif';
+      ctx.font = font(500, 11);
       ctx.textAlign = "center";
       ctx.fillText(bar.label, bx + bw / 2, areaY + areaH + 22);
-      ctx.textAlign = "left";
+      ctx.textAlign = alignStart;
     });
   }
 
   // Table card
   if (dashboard.table) {
+    const tableCardX = fx(tableX, tableW);
     ctx.fillStyle = card;
-    roundRect(ctx, tableX, lowerY, tableW, lowerH, 12);
+    roundRect(ctx, tableCardX, lowerY, tableW, lowerH, 12);
     ctx.fill();
     ctx.strokeStyle = border;
-    roundRect(ctx, tableX, lowerY, tableW, lowerH, 12);
+    roundRect(ctx, tableCardX, lowerY, tableW, lowerH, 12);
     ctx.stroke();
 
     ctx.fillStyle = fg;
-    ctx.font = '600 14px "Plus Jakarta Sans", system-ui, sans-serif';
-    ctx.fillText(dashboard.table.title, tableX + 18, lowerY + 28);
+    ctx.font = font(600, 14);
+    ctx.textAlign = alignStart;
+    ctx.fillText(dashboard.table.title, tx(tableX + 18), lowerY + 28);
 
     dashboard.table.rows.forEach((row, i) => {
       const ry = lowerY + 56 + i * 76;
       ctx.strokeStyle = border;
       ctx.beginPath();
-      ctx.moveTo(tableX, ry - 10);
-      ctx.lineTo(tableX + tableW, ry - 10);
+      ctx.moveTo(tableCardX, ry - 10);
+      ctx.lineTo(tableCardX + tableW, ry - 10);
       ctx.stroke();
 
+      const avatarX = fx(tableX + 18, 30);
       ctx.fillStyle = accent;
-      roundRect(ctx, tableX + 18, ry + 6, 30, 30, 8);
+      roundRect(ctx, avatarX, ry + 6, 30, 30, 8);
       ctx.fill();
       ctx.fillStyle = secondary;
-      ctx.font = '600 12px "Plus Jakarta Sans", system-ui, sans-serif';
+      ctx.font = font(600, 12);
       ctx.textAlign = "center";
-      ctx.fillText(row.title.charAt(0), tableX + 33, ry + 25);
-      ctx.textAlign = "left";
+      ctx.fillText(row.title.charAt(0), avatarX + 15, ry + 25);
+      ctx.textAlign = alignStart;
 
       ctx.fillStyle = fg;
-      ctx.font = '500 12px "Plus Jakarta Sans", system-ui, sans-serif';
-      ctx.fillText(row.title, tableX + 58, ry + 18);
+      ctx.font = font(500, 12);
+      ctx.fillText(row.title, tx(tableX + 58), ry + 18);
       if (row.meta) {
         ctx.fillStyle = mutedFg;
-        ctx.font = '400 10.5px "Plus Jakarta Sans", system-ui, sans-serif';
-        ctx.fillText(row.meta, tableX + 58, ry + 34);
+        ctx.font = font(400, 10.5);
+        ctx.fillText(row.meta, tx(tableX + 58), ry + 34);
       }
 
       if (row.value) {
-        const isLive = row.value.toLowerCase().includes("live") || row.value.toLowerCase().includes("deploy");
+        const isLive = isLiveStatus(row.value);
+        ctx.font = font(500, 10);
+        const pillW = Math.max(68, Math.ceil(ctx.measureText(row.value).width) + 20);
+        const pillX = fx(tableX + tableW - 16 - pillW, pillW);
         ctx.fillStyle = isLive ? secondary : bg;
-        roundRect(ctx, tableX + tableW - 84, ry + 11, 68, 22, 11);
+        roundRect(ctx, pillX, ry + 11, pillW, 22, 11);
         ctx.fill();
         ctx.fillStyle = isLive ? secondaryFg : fg;
-        ctx.font = '500 10px "Plus Jakarta Sans", system-ui, sans-serif';
         ctx.textAlign = "center";
-        ctx.fillText(row.value, tableX + tableW - 50, ry + 25);
-        ctx.textAlign = "left";
+        ctx.fillText(row.value, pillX + pillW / 2, ry + 25);
+        ctx.textAlign = alignStart;
       }
     });
   }
@@ -600,7 +653,13 @@ const paintDashboardTexture = (el: Element, dashboard: LaptopDashboardData): THR
   return tex;
 };
 
-const LaptopDashboardScreen = ({ dashboard }: { dashboard: LaptopDashboardData }) => {
+const LaptopDashboardScreen = ({
+  dashboard,
+  isRtl,
+}: {
+  dashboard: LaptopDashboardData;
+  isRtl: boolean;
+}) => {
   const nav = dashboard.navItems ?? [];
   const activeIndex = dashboard.activeIndex ?? 0;
   const general = dashboard.generalItems ?? [];
@@ -613,9 +672,9 @@ const LaptopDashboardScreen = ({ dashboard }: { dashboard: LaptopDashboardData }
   return (
     <div
       style={{ width: `${VIRTUAL_W}px`, height: `${VIRTUAL_H}px` }}
-      className="flex origin-top-left select-none overflow-hidden bg-background text-foreground"
+      className="absolute left-0 top-0 flex origin-top-left select-none overflow-hidden bg-background text-foreground"
     >
-      <aside className="flex w-[208px] shrink-0 flex-col border-r border-border bg-card p-3.5">
+      <aside className="flex w-[208px] shrink-0 flex-col border-e border-border bg-card p-3.5">
         {dashboard.appName && (
           <div className="flex items-center gap-2 px-2 pt-1.5">
             <svg aria-hidden="true" viewBox="0 0 20 20" className="size-4 fill-accent">
@@ -702,7 +761,7 @@ const LaptopDashboardScreen = ({ dashboard }: { dashboard: LaptopDashboardData }
           <p className="text-[13px] font-semibold text-foreground">{dashboard.pageTitle}</p>
           <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-2.5 py-1">
             <span className="size-1.5 rounded-full bg-accent" aria-hidden="true" />
-            <p className="text-[10.5px] font-medium text-foreground">Live</p>
+            <p className="text-[10.5px] font-medium text-foreground">{isRtl ? "مباشر" : "Live"}</p>
           </div>
         </div>
 
@@ -728,7 +787,10 @@ const LaptopDashboardScreen = ({ dashboard }: { dashboard: LaptopDashboardData }
                   <div className="flex items-center justify-between gap-2">
                     <p className="text-[12px] font-medium text-muted-foreground">{stat.label}</p>
                     {stat.delta && (
-                      <p className="rounded-full bg-secondary px-2 py-0.5 text-[10.5px] font-semibold tabular-nums text-secondary-foreground">
+                      <p
+                        dir={/[\u0600-\u06FF]/.test(stat.delta) ? undefined : "ltr"}
+                        className="rounded-full bg-secondary px-2 py-0.5 text-[10.5px] font-semibold tabular-nums text-secondary-foreground"
+                      >
                         {stat.delta}
                       </p>
                     )}
@@ -773,7 +835,7 @@ const LaptopDashboardScreen = ({ dashboard }: { dashboard: LaptopDashboardData }
                   )}
                 </div>
                 <div className="mt-4 flex min-h-0 flex-1 gap-3">
-                  <div className="flex flex-col justify-between pb-6 text-right text-[10px] tabular-nums text-muted-foreground">
+                  <div className="flex flex-col justify-between pb-6 text-end text-[10px] tabular-nums text-muted-foreground">
                     {ticks.map((tick, i) => (
                       <p key={`${tick}-${i}`}>{tick}</p>
                     ))}
@@ -862,6 +924,7 @@ const LaptopScroll = ({
   dashboard,
   className,
 }: LaptopScrollProps) => {
+  const { isRtl } = useLocale();
   const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const headerRef = useRef<HTMLDivElement>(null);
@@ -899,7 +962,7 @@ const LaptopScroll = ({
     let canvasTex: THREE.CanvasTexture | null = null;
     let mediaTex: THREE.Texture | null = null;
     if (dashboard) {
-      canvasTex = paintDashboardTexture(section, dashboard);
+      canvasTex = paintDashboardTexture(section, dashboard, isRtl);
     } else if (media) {
       mediaTex = video ? new THREE.VideoTexture(video) : new THREE.Texture(media as HTMLImageElement);
       mediaTex.colorSpace = THREE.SRGBColorSpace;
@@ -1057,6 +1120,20 @@ const LaptopScroll = ({
       if (canvasTex) {
         canvasTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
       }
+      if (dashboard && document.fonts?.ready) {
+        void document.fonts.ready.then(() => {
+          if (dead || !renderer) return;
+          const nextTex = paintDashboardTexture(section, dashboard, isRtl);
+          nextTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+          const prevTex = canvasTex;
+          canvasTex = nextTex;
+          displayMaterial.map = nextTex;
+          displayMaterial.needsUpdate = true;
+          prevTex?.dispose();
+          drawn = -1;
+          render();
+        });
+      }
       environment = studioLight(renderer);
       scene.environment = environment.texture;
       new GLTFLoader()
@@ -1130,7 +1207,7 @@ const LaptopScroll = ({
       environment?.dispose();
       releaseRenderer(renderer);
     };
-  }, [imageSrc, videoSrc, dashboard, ready]);
+  }, [imageSrc, videoSrc, dashboard, isRtl, ready]);
 
   return (
     <section
@@ -1171,7 +1248,7 @@ const LaptopScroll = ({
 
         <div ref={screenRef} className="absolute overflow-hidden bg-background opacity-0">
           {dashboard ? (
-            <LaptopDashboardScreen dashboard={dashboard} />
+            <LaptopDashboardScreen dashboard={dashboard} isRtl={isRtl} />
           ) : videoSrc ? (
             <video src={videoSrc} crossOrigin="anonymous" aria-label={imageAlt || title} muted loop playsInline preload="auto" className="h-full w-full object-cover" />
           ) : (
