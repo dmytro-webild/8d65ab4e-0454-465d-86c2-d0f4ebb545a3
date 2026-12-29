@@ -651,7 +651,7 @@ const HOME_COPY = {
         title: "Need help?",
         description: "Speak directly with our studio.",
         button: { text: "Contact Support", href: "#contact" },
-        imageSrc: "https://img.b2bpic.net/free-photo/woman-with-headset-using-laptop_23-2148860621.jpg",
+        imageSrc: "https://storage.googleapis.com/webild/users/user_3O479PwAKCuEZNArBASw1gFojtp/uploaded-1798538964886-rzriwqq4.png",
         imageAlt: "Woman with headset using laptop",
       },
     },
