@@ -636,7 +636,7 @@ const HOME_COPY = {
         },
         {
           question: "How long does a project take?",
-          answer: "Typically 4 to 8 weeks, depending on scope.",
+          answer: "Typically 1 to 8 weeks, depending on scope.",
         },
         {
           question: "Can we integrate online payments?",
