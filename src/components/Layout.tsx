@@ -60,7 +60,7 @@ const COPY = {
         links: [
           { text: "Worldwide", href: "#contact" },
           { text: "+968 96569962", href: "tel:+96896569962", dir: "ltr" as const },
-          { text: "Contact@rbusiness.digital", href: "mailto:Contact@rbusiness.digital", dir: "ltr" as const },
+          { text: "contact@rbusiness.digital", href: "mailto:contact@rbusiness.digital", dir: "ltr" as const },
           { text: "WhatsApp", href: "https://wa.link/x2sov8", external: true },
           { text: "Start a Project", href: "#contact" },
         ],
@@ -134,7 +134,7 @@ const COPY = {
         links: [
           { text: "حول العالم", href: "#contact" },
           { text: "+968 96569962", href: "tel:+96896569962", dir: "ltr" as const },
-          { text: "Contact@rbusiness.digital", href: "mailto:Contact@rbusiness.digital", dir: "ltr" as const },
+          { text: "contact@rbusiness.digital", href: "mailto:contact@rbusiness.digital", dir: "ltr" as const },
           { text: "واتساب", href: "https://wa.link/x2sov8", external: true },
           { text: "ابدأ مشروعاً", href: "#contact" },
         ],
