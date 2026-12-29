@@ -15,7 +15,7 @@ import { useLocale } from "@/contexts/locale";
 const INDUSTRY_CAROUSEL_COPY = {
   en: {
     label: "Industry Showcase",
-    title: "Whether you lead in any sector.",
+    title: "Whether you lead in any sector",
     mutedTitle: "any sector.",
     description:
       "Explore how custom digital experiences look across every industry we serve — crafted to elevate trust, bookings, and growth.",
@@ -395,7 +395,7 @@ const HOME_COPY = {
   en: {
     hero: {
       tag: "Premier Digital Studio",
-      title: "Exceptional websites. Smarter businesses.",
+      title: "Exceptional websites Smarter businesses",
       mutedTitle: "Smarter businesses.",
       description: "Bespoke websites and smart systems for ambitious brands worldwide.",
       primaryButton: { text: "View Solutions", href: "#services" },
@@ -424,9 +424,9 @@ const HOME_COPY = {
     },
     laptop: {
       label: "Studio Hub",
-      title: "Active portals and live metrics.",
+      title: "Active portals and live metrics",
       mutedTitle: "live metrics.",
-      description: "Scroll to explore deployment rates, uptime, and global launches.",
+      description: "Scroll to explore deployment rates, uptime, and global launches (Demo)",
     },
     services: {
       label: "Our Expertise",
@@ -526,7 +526,7 @@ const HOME_COPY = {
         ],
       },
       closingCta: {
-        title: "Every business is different. Your website should be too.",
+        title: "Every business is different. Your website should be too",
         description: "Share your goals. We'll craft the right digital solution.",
         button: { text: "Let's Build Together", href: "#contact" },
       },
@@ -624,7 +624,7 @@ const HOME_COPY = {
     },
     faq: {
       label: "Questions?",
-      title: "Clear answers before you launch.",
+      title: "Clear answers before you launch",
       mutedTitle: "before you launch.",
       description: "Key details about our process, platforms, and timelines.",
       items: [
@@ -1051,7 +1051,7 @@ const HERO_WALL_ITEMS = [
 const WORK_REEL_COPY = {
   en: {
     tag: "Work Reel",
-    title: "Craft in motion across every screen.",
+    title: "Craft in motion across every screen",
     mutedTitle: "every screen.",
     description:
       "A closer look at how R Business turns brand ambition into bespoke web experiences, e-commerce storefronts, and connected digital systems.",
