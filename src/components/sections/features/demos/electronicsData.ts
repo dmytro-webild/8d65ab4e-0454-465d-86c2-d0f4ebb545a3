@@ -138,7 +138,7 @@ export const SCROLL_CHAPTERS: ScrollChapter[] = [
     eyebrow: { en: "Vektor One · Reference Wireless", ar: "فيكتور ون · لاسلكي مرجعي" },
     title: {
       en: "Sound sculpted in dark aluminium.",
-      ar: "صوت منحوت في الألمنيوم الداكن.",
+      ar: "صوت منحوت في الألمنيوم الداكن",
     },
     body: {
       en: "Custom 40 mm planar-magnetic drivers, adaptive hybrid noise cancellation, and zero-fatigue acoustic knit engineered for hours of pure listening.",
@@ -444,7 +444,7 @@ export const ELECTRONICS_COPY = {
     swatchSelect: "اللون المختار",
     buySection: {
       eyebrow: "التخصيص والطلب",
-      title: "امتلك Vektor One باللمسة التي تناسبك.",
+      title: "امتلك Vektor One باللمسة التي تناسبك",
       sub: "شحن سريع مجاني حول العالم وتجربة استماع لمدة 30 يوماً.",
       finishLabel: "1. اللون",
       editionLabel: "2. الباقة",
