@@ -358,7 +358,7 @@ export const ELECTRONICS_COPY = {
     swatchSelect: "Selected finish",
     buySection: {
       eyebrow: "Configure & Order",
-      title: "Make Vektor One yours.",
+      title: "Make Vektor One yours",
       sub: "Free express worldwide shipping and 30-day studio trial on every order.",
       finishLabel: "1. Finish",
       editionLabel: "2. Edition",
